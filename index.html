@@ -172,6 +172,9 @@ button{cursor:pointer}
 .돌이{width:28px;height:28px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--fg);animation:돌기 .9s linear infinite;margin-bottom:8px}
 @keyframes 돌기{to{transform:rotate(360deg)}}
 .숨김{display:none!important}
+/* 상자 안 한글 글씨 세로 정가운데 보정: 애플 한글 글꼴은 잉크가 줄 상자 가운데보다 약 0.04em 위에 있어서 그만큼 내린다(2026-11-28 픽셀로 재서 맞춤) */
+/* 큰 단추의 한글 잉크가 줄 상자 가운데보다 1px 위에 있어서 내린다(2026-11-28 픽셀로 재서 맞춤, 작은 글씨는 이미 가운데) */
+.btn{padding-top:1px!important}.btn2{padding-top:1.5px!important}
 </style>
 </head>
 <body>
