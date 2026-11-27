@@ -13,6 +13,7 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="아이콘_180.png">
+<link rel="icon" href="아이콘_180.png">
 <title>딸깍</title>
 <style>
 :root{--bg:#F2F2F7;--card:#FFFFFF;--fg:#1C1C1E;--sub:#6C6C70;--sub2:#8E8E93;--line:#E5E5EA;--blue:#007AFF;--green:#34C759;
@@ -384,8 +385,8 @@ function 새폼(카테고리, 편집 = null) {
   <button class="btn" id="변환단추" data-act="변환" ${막힘 ? 'disabled' : ''}>${esc(단추)}</button>`;
 };
 function 자료칸(x) {
-  const 그림 = x.서버썸 ? `<img src="${esc(주소(x.서버썸))}" alt="">` :
-    x.영상 ? `<video src="${x.url}#t=0.1" muted playsinline preload="metadata"></video>` : `<img src="${x.url}" alt="">`;
+  const 그림 = x.서버썸 ? `<img src="${esc(주소(x.서버썸))}" alt="">` : x.썸url ? `<img src="${x.썸url}" alt="">` :
+    x.영상 ? `<video src="${x.url}#t=0.1" muted playsinline preload="metadata"></video>` : `<img src="${x.url}" alt="" onerror="this.style.opacity=0">`;
   let 덮개 = '';
   if (x.상태 === '오류') 덮개 = `<div class="덮개 빨">${esc(x.오류 || '쓸 수 없음')}</div>`;
   else if (x.상태 === '올리는중' || x.상태 === '대기') 덮개 = `<div class="덮개">${x.크기 ? Math.floor(100 * x.받음 / x.크기) : 0}%</div>`;
@@ -470,12 +471,24 @@ const 올리개 = {
     for (let i = 0; i < 240 && x.상태 === '올리는중'; i++) {
       const s = r && (r.상태 === 'ok' || r.상태 === 'bad') ? r : await api('uploads/' + x.올림id).catch(() => null);
       r = null;
-      if (s && s.상태 === 'ok') { x.상태 = '완료'; 자료새로(); return; }
+      if (s && s.상태 === 'ok') { x.상태 = '완료'; 자료새로(); 썸바꾸기(x); return; }
       if (s && s.상태 === 'bad') { x.상태 = '오류'; x.오류 = s.오류 || '쓸 수 없는 파일'; 자료새로(); return; }
       await 쉼(800);
     }
   },
 };
+async function 썸바꾸기(x) {
+  const el = document.getElementById('자료_' + x.lid);
+  const img = el && el.querySelector('img');
+  if (!x.영상 && img && img.naturalWidth > 0) return;          // 브라우저가 이미 잘 그린 사진은 그대로
+  try {
+    const b = await api(`uploads/${x.올림id}/thumb`, { blob: true });
+    x.썸url = URL.createObjectURL(b);
+    const 칸 = document.getElementById('자료_' + x.lid);
+    const 그림 = 칸 && 칸.querySelector('img,video');
+    if (그림) 그림.outerHTML = `<img src="${x.썸url}" alt="">`;
+  } catch (e) { /* 미리보기만 못 바꿈 */ }
+}
 document.addEventListener('visibilitychange', () => { if (!document.hidden && 앱.폼) 올리개.돌기(); });
 window.addEventListener('online', () => { if (앱.폼) 올리개.돌기(); });
 
@@ -495,7 +508,7 @@ function 멈추기소리() { const a = $('#소리'); if (a) { a.pause(); } 앱.�
   const s = 앱.폼.설정, 보기 = v.보기 || '자막';
   const 높이 = Math.round(100 * s.자막위치 / 1920);
   const 스 = (앱.설정표.스타일 || []).map(x => `<button class="스타일칸" data-act="스타일" data-n="${esc(x.이름)}" aria-pressed="${s.자막 === x.이름}">
-      <img src="${esc(주소(x.미리보기))}" alt="${esc(x.이름)} 미리보기" loading="lazy"><span>${esc(x.이름)}${s.자막 === x.이름 ? 아이콘.체크 : ''}</span></button>`).join('');
+      <img src="${esc(주소(x.미리보기))}" alt="${esc(x.이름)} 미리보기"><span>${esc(x.이름)}${s.자막 === x.이름 ? 아이콘.체크 : ''}</span></button>`).join('');
   return 막대('자막', 앱.폼.c.이름) + `
     <div class="폰틀"><img id="미리그림" alt="자막 미리보기"><i class="불러옴" id="불러옴"></i></div>
     <div class="seg" style="grid-template-columns:1fr 1fr;width:240px;align-self:center">
