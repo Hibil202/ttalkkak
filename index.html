@@ -101,6 +101,13 @@ input::placeholder,textarea::placeholder{color:var(--ph);opacity:1}
 button.줄:active{background:var(--fill2)}
 .줄+.줄::before,.줄+.칸::before,.칸+.줄::before,.칸+.칸::before{content:"";position:absolute;left:16px;right:0;top:0;border-top:.5px solid var(--line)}
 .칸{display:flex;flex-direction:column;gap:12px;padding:14px 16px 16px;position:relative}
+.칸머리{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:17px;min-height:31px}
+.흐림{transition:opacity .25s}
+.배경음칸.꺼짐 .흐림{opacity:.35;pointer-events:none}
+.펼침{display:grid;grid-template-rows:0fr;margin-top:-12px;transition:grid-template-rows .28s ease,opacity .25s}
+.펼침.열림{grid-template-rows:1fr}
+.펼침>div{overflow:hidden;min-height:0}
+.펼침 .글상자{margin-top:12px}
 .줄 .값{display:inline-flex;align-items:center;gap:8px;color:var(--sub);font-size:17px;min-width:0}
 .줄 .값 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .줄 label,.줄>span:first-child{flex-shrink:0}
@@ -749,9 +756,9 @@ function 새폼(카테고리, 편집 = null) {
     <div class="줄"><span>나레이션</span>${스위치('켜기', s.나레이션, '나레이션', 'data-k="나레이션"')}</div>
     ${손글씨 ? '' : `<div class="줄"><span>말 자막</span>${스위치('켜기', s.자막표시, '말 자막', 'data-k="자막표시"')}</div>
     <button class="줄" data-act="자막"><span>자막 모양</span><span class="값"><span>${esc(s.자막)}${s.자막줄 === '두줄' ? ' · 두 줄' : ''} · ${s.자막크기}</span>${아이콘.다음}</span></button>`}
-    <div class="줄"><span>배경음</span>${스위치('켜기', s.배경음, '배경음', 'data-k="배경음"')}</div>
-    ${s.배경음 ? `<div class="칸">${나눔('배경음모드', [['자동', '배경음 자동'], ['직접', '직접 적기']], s.배경음모드 === '직접' ? '직접' : '자동')}
-      ${s.배경음모드 === '직접' ? `<textarea class="글상자" data-설정="배경음요청" rows="1" placeholder="잔잔한 피아노, 카페 느낌">${esc(s.배경음요청 || '')}</textarea>` : ''}</div>` : ''}
+    <div class="칸 배경음칸${s.배경음 ? '' : ' 꺼짐'}"><div class="칸머리"><span>배경음</span>${스위치('켜기', s.배경음, '배경음', 'data-k="배경음"')}</div>
+      <div class="흐림">${나눔('배경음모드', [['자동', '배경음 자동'], ['직접', '직접 적기']], s.배경음모드 === '직접' ? '직접' : '자동')}</div>
+      <div class="펼침 흐림${s.배경음모드 === '직접' ? ' 열림' : ''}"><div><textarea class="글상자" data-설정="배경음요청" rows="1" placeholder="잔잔한 피아노, 카페 느낌">${esc(s.배경음요청 || '')}</textarea></div></div></div>
     <div class="줄"><span style="display:flex;align-items:center">효과음${정보단추('효과음')}</span>${스위치('켜기', s.효과음, '효과음', 'data-k="효과음"')}</div>
     ${손글씨 ? '' : `<div class="줄"><span style="display:flex;align-items:center">화면 효과${정보단추('효과')}</span>${스위치('켜기', s.효과, '화면 효과', 'data-k="효과"')}</div>
     <div class="줄"><span style="display:flex;align-items:center">원래 소리${정보단추('원래소리')}</span>${스위치('켜기', s.원래소리켬, '원래 소리', 'data-k="원래소리켬"')}</div>`}
@@ -1241,10 +1248,10 @@ const 행동 = {
   켜기: t => {
     const k = t.dataset.k; 앱.폼.설정[k] = !앱.폼.설정[k]; 앱.폼.프리셋 = null;
     t.setAttribute('aria-checked', 앱.폼.설정[k]);
-    if (k === '배경음') setTimeout(() => 다시그리기(), 220);
+    if (k === '배경음') t.closest('.배경음칸').classList.toggle('꺼짐', !앱.폼.설정[k]);
   },
   길이: t => { 앱.폼.설정.길이 = +t.dataset.v; 앱.폼.프리셋 = null; 나눔칠(t); },
-  배경음모드: t => { 앱.폼.설정.배경음모드 = t.dataset.v; 나눔칠(t); setTimeout(() => 다시그리기(), 200); },
+  배경음모드: t => { 앱.폼.설정.배경음모드 = t.dataset.v; 나눔칠(t); t.closest('.배경음칸').querySelector('.펼침').classList.toggle('열림', t.dataset.v === '직접'); },
   자막줄: t => { 앱.폼.설정.자막줄 = t.dataset.v; 앱.폼.프리셋 = null; 나눔칠(t); 자막무대그리기(); },
   목소리: () => 가기('목소리'),
   목소리고름: t => {
