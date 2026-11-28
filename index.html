@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="딸깍">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#F7F5F3">
+<meta name="theme-color" content="#F2F4F6">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="아이콘_180.png">
 <link rel="icon" href="아이콘_180.png">
@@ -17,13 +17,13 @@
 <style>
 :root{
   color-scheme:light;
-  --bg:#F7F5F3;--card:#FFFFFF;--fg:#29262E;--sub:#8F8A96;--sub2:#BDB8C3;--ph:#CFCAD4;--line:rgba(41,38,46,.08);
-  --accent:#FF6F8E;--accentText:#E85A7A;--accentSoft:#FFF0F3;
-  --blue:#E85A7A;--green:#2FBF85;--greenSoft:#E7F7EF;--red:#EE5A6C;--redSoft:#FFEFF1;--orange:#EE9445;--orangeSoft:#FFF4E7;
-  --fill:rgba(41,38,46,.06);--fill2:rgba(41,38,46,.035);
-  --btn:linear-gradient(135deg,#FF9F7E 0%,#FF6F8E 58%,#FF84B4 100%);--btnFg:#FFFFFF;
-  --bar:rgba(247,245,243,.82);--sheet:#FFFFFF;--shadow:0 1px 2px rgba(41,38,46,.04),0 10px 28px rgba(41,38,46,.06);
-  --ease:cubic-bezier(.32,.72,0,1);--warn:#FFF5EC;--warnFg:#A8642A;--r:20px;
+  --bg:#F2F4F6;--card:#FFFFFF;--fg:#191F28;--sub:#6B7684;--sub2:#B0B8C1;--ph:#C4CBD3;--line:rgba(0,27,55,.08);
+  --accent:#3182F6;--accentText:#1B64DA;--accentSoft:#E8F3FF;--accentDown:#1B64DA;
+  --blue:#3182F6;--green:#0EAD69;--greenSoft:#E3F6EC;--red:#F04452;--redSoft:#FFEEEF;--orange:#F5860F;--orangeSoft:#FFF2E2;
+  --fill:rgba(0,27,55,.06);--fill2:rgba(0,27,55,.035);
+  --btn:#3182F6;--btnFg:#FFFFFF;
+  --bar:rgba(242,244,246,.86);--sheet:#FFFFFF;--shadow:0 1px 2px rgba(0,27,55,.04);
+  --ease:cubic-bezier(.32,.72,0,1);--warn:#FFF6E8;--warnFg:#A35F12;--r:20px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);
@@ -52,8 +52,8 @@ input::placeholder,textarea::placeholder{color:var(--ph);opacity:1}
 .바 .뒤:active{opacity:.4}
 .바 .제목{font-size:17px;font-weight:600;max-width:58vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 .바 .오른{justify-self:end;padding-right:8px}
-.큰제목{display:flex;align-items:flex-end;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 18px) 4px 2px}
-.큰제목 h1{margin:0;font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.1;background:var(--btn);-webkit-background-clip:text;background-clip:text;color:transparent}
+.큰제목{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 14px) 4px 0;min-height:calc(env(safe-area-inset-top) + 52px)}
+.큰제목 h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--accent)}
 .동글{width:38px;height:38px;border-radius:50%;border:none;background:var(--fill);display:inline-flex;align-items:center;justify-content:center;padding:0;color:var(--fg);transition:transform .15s,opacity .15s}
 .동글:active{transform:scale(.92);opacity:.7}
 
@@ -100,10 +100,10 @@ input[type=range].밀기::-moz-range-thumb{width:28px;height:28px;border:none;bo
 .밀기머리 b{font-size:15px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums}
 
 /* ── 단추 */
-.단추{display:flex;align-items:center;justify-content:center;gap:8px;height:56px;border-radius:var(--r);border:none;background:var(--btn);color:var(--btnFg);
-  font-size:17px;font-weight:700;width:100%;padding:1px 18px 0;transition:transform .15s var(--ease),opacity .2s,box-shadow .2s;box-shadow:0 10px 24px rgba(255,111,142,.28)}
-.단추:active{transform:scale(.98)}
-.단추[disabled]{opacity:.35;box-shadow:none;filter:saturate(.4)}
+.단추{display:flex;align-items:center;justify-content:center;gap:8px;height:56px;border-radius:16px;border:none;background:var(--btn);color:var(--btnFg);
+  font-size:17px;font-weight:700;width:100%;padding:1px 18px 0;transition:transform .15s var(--ease),opacity .2s,background .15s}
+.단추:active{transform:scale(.98);background:var(--accentDown)}
+.단추[disabled]{opacity:1;background:#D6DCE3;color:#fff}
 .보조{display:flex;align-items:center;justify-content:center;gap:6px;height:50px;border-radius:16px;border:none;background:var(--card);color:var(--blue);
   font-size:16px;font-weight:600;width:100%;padding:1.5px 12px 0;box-shadow:var(--shadow);transition:transform .15s var(--ease)}
 .보조:active{transform:scale(.97)}
@@ -111,22 +111,26 @@ input[type=range].밀기::-moz-range-thumb{width:28px;height:28px;border:none;bo
 .보조.투명{background:transparent;box-shadow:none}
 .둘{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .아래바{position:sticky;bottom:0;z-index:15;margin:0 -16px;padding:14px 16px calc(env(safe-area-inset-bottom) + 14px);
-  background:linear-gradient(to top,var(--bg) 62%,rgba(247,245,243,0))}
+  background:linear-gradient(to top,var(--bg) 62%,rgba(242,244,246,0))}
 .칩들{display:flex;gap:8px;flex-wrap:wrap}
 .칩{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:1px 15px 0;border-radius:999px;border:none;font-size:15px;font-weight:500;
   background:var(--card);box-shadow:var(--shadow);transition:transform .15s var(--ease),background .2s}
 .칩:active{transform:scale(.95)}
-.칩.켬{background:var(--btn);color:var(--btnFg);box-shadow:0 6px 14px rgba(255,111,142,.25)}
+.칩.켬{background:var(--accent);color:#fff;box-shadow:none}
 .칩.점선{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--blue)}
 .작은칩{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:1px 11px 0;border-radius:999px;background:var(--fill);font-size:13px;font-weight:500;color:var(--sub)}
 
 /* ── 홈 */
 .카드판{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.카드{position:relative;display:block;height:176px;border-radius:26px;overflow:hidden;background:#F1EDE9;border:none;padding:0;box-shadow:var(--shadow);transition:transform .2s var(--ease)}
-.카드:active{transform:scale(.97)}
-.카드 img{width:100%;height:100%;object-fit:cover;display:block}
-.카드 span{position:absolute;left:12px;bottom:12px;z-index:1;display:flex;align-items:center;justify-content:center;height:32px;padding:1px 14px 0;
-  border-radius:999px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:15px;font-weight:700;color:var(--fg);letter-spacing:-.01em;box-shadow:0 4px 12px rgba(41,38,46,.08)}
+.카드{position:relative;display:flex;flex-direction:column;align-items:flex-start;height:164px;border-radius:24px;background:var(--card);border:none;
+  padding:20px 18px 16px;text-align:left;box-shadow:var(--shadow);transition:transform .2s var(--ease),background .2s}
+.카드:active{transform:scale(.97);background:#F9FAFB}
+.카드 b{font-size:28px;font-weight:800;letter-spacing:-.045em;line-height:1.1;color:var(--fg)}
+.카드 small{font-size:14px;font-weight:500;color:var(--sub);margin-top:7px;letter-spacing:-.02em}
+.카드 i{position:absolute;right:16px;bottom:16px;width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:var(--t);color:var(--c)}
+.인사{padding:6px 4px 0}
+.인사 h2{margin:0;font-size:26px;font-weight:800;letter-spacing:-.045em;line-height:1.3}
+.인사 p{margin:8px 0 0;font-size:15px;color:var(--sub);letter-spacing:-.02em}
 .행{position:relative;overflow:hidden;background:var(--card)}
 .행+.행::before{content:"";position:absolute;left:80px;right:0;top:0;border-top:.5px solid var(--line);z-index:2}
 .행뒤{position:absolute;top:0;bottom:0;right:0;display:flex;gap:6px;padding:9px 10px 9px 0;align-items:stretch}
@@ -183,7 +187,7 @@ input[type=range].밀기::-moz-range-thumb{width:28px;height:28px;border:none;bo
 
 /* ── 미리보기 무대(자막) */
 .무대띠{position:sticky;top:calc(env(safe-area-inset-top) + 50px);z-index:12;margin:0 -16px;padding:6px 0 12px;display:flex;justify-content:center;
-  background:linear-gradient(to bottom,var(--bg) 88%,rgba(247,245,243,0))}
+  background:linear-gradient(to bottom,var(--bg) 88%,rgba(242,244,246,0))}
 .무대띠 .화면틀{width:min(46vw,205px)}
 .화면틀{position:relative;align-self:center;width:min(66vw,290px);aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#0B0B0C;
   box-shadow:0 20px 50px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.08);-webkit-user-select:none;user-select:none;flex-shrink:0}
@@ -212,7 +216,7 @@ input[type=range].밀기::-moz-range-thumb{width:28px;height:28px;border:none;bo
 .자막칩:active{transform:scale(.96)}
 .자막칩 small{font-size:11px;color:var(--sub);font-variant-numeric:tabular-nums}
 .자막칩 span{font-size:15px;font-weight:500;max-width:174px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.자막칩.켬{background:var(--btn);color:var(--btnFg)}
+.자막칩.켬{background:var(--accent);color:#fff}
 .자막칩.켬 small{color:inherit;opacity:.6}
 .자막칩 .점{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--blue);margin-left:4px;vertical-align:1px}
 .색들{display:flex;gap:10px;flex-wrap:wrap}
@@ -245,9 +249,9 @@ input[type=range].밀기::-moz-range-thumb{width:28px;height:28px;border:none;bo
 .알림글.빨{background:var(--redSoft);color:var(--red)}
 .알림글.연{background:var(--card);color:var(--sub);box-shadow:var(--shadow)}
 /* 지금 만드는 중인 글: 빛이 옆으로 흐름 */
-.빛{background:linear-gradient(100deg,var(--fg) 0%,var(--fg) 38%,#FF9F7E 48%,#FF6F8E 52%,var(--fg) 62%,var(--fg) 100%);background-size:250% 100%;
+.빛{background:linear-gradient(100deg,var(--fg) 0%,var(--fg) 38%,#3182F6 47%,#8EC2FF 53%,var(--fg) 62%,var(--fg) 100%);background-size:250% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent!important;animation:빛흐름 2.2s linear infinite}
-small.빛,.흐린빛{background:linear-gradient(100deg,var(--sub) 0%,var(--sub) 38%,#FF9F7E 48%,#FF6F8E 52%,var(--sub) 62%,var(--sub) 100%);background-size:250% 100%;
+small.빛,.흐린빛{background:linear-gradient(100deg,var(--sub) 0%,var(--sub) 38%,#3182F6 47%,#8EC2FF 53%,var(--sub) 62%,var(--sub) 100%);background-size:250% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent!important;animation:빛흐름 2.2s linear infinite}
 @keyframes 빛흐름{from{background-position:100% 0}to{background-position:-150% 0}}
 .알림글 b{display:block;margin-bottom:2px}
@@ -269,7 +273,7 @@ small.빛,.흐린빛{background:linear-gradient(100deg,var(--sub) 0%,var(--sub) 
 .시트 .손잡이{width:36px;height:5px;border-radius:3px;background:var(--fill);margin:0 auto 14px}
 .시트 h3{margin:0 0 14px;font-size:20px;font-weight:700;text-align:center}
 #토스트{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px);transform:translate(-50%,16px) scale(.96);opacity:0;z-index:80;
-  background:rgba(41,38,46,.84);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#fff;border-radius:999px;padding:1px 18px 0;height:42px;
+  background:rgba(25,31,40,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#fff;border-radius:999px;padding:1px 18px 0;height:42px;
   display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;transition:all .35s var(--ease);pointer-events:none;white-space:nowrap}
 #토스트.켬{opacity:1;transform:translate(-50%,0) scale(1)}
 #끊김{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translate(-50%,-70px);z-index:70;transition:transform .4s var(--ease);
@@ -330,7 +334,7 @@ function 토스트(글) {
 }
 function 고리(퍼, 크기 = 148, 두께 = 9, 반 = 64) {
   const 둘레 = 2 * Math.PI * 반;
-  return `<svg viewBox="0 0 ${크기} ${크기}"><defs><linearGradient id="고리색" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9F7E"/><stop offset=".6" stop-color="#FF6F8E"/><stop offset="1" stop-color="#FF84B4"/></linearGradient></defs><circle class="틀" cx="${크기 / 2}" cy="${크기 / 2}" r="${반}" stroke-width="${두께}"/>
+  return `<svg viewBox="0 0 ${크기} ${크기}"><defs><linearGradient id="고리색" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#72AEFF"/><stop offset="1" stop-color="#2B74F0"/></linearGradient></defs><circle class="틀" cx="${크기 / 2}" cy="${크기 / 2}" r="${반}" stroke-width="${두께}"/>
     <circle class="값" cx="${크기 / 2}" cy="${크기 / 2}" r="${반}" stroke-width="${두께}" stroke-dasharray="${둘레}" stroke-dashoffset="${둘레 * (1 - 퍼 / 100)}"/></svg>`;
 }
 function 오류보내기(글) {
@@ -542,13 +546,27 @@ const 미리글 = { 쇼핑: '이 가격 실화예요?', 맛집: '국물 진짜 �
 const 미리강조 = { 쇼핑: '실화', 맛집: '미쳤어요', 브이로그: '여유로운', 노트: '꼭' };
 
 /* ── 홈 ── */
+// 카테고리 카드: 큰 이름 + 한 줄 소개 + 색 상징(그림 대신)
+const 카드꼴 = {
+  쇼핑: { 소개: '제품 리뷰 쇼츠', c: '#3182F6', t: '#E8F3FF',
+    그림: '<svg width="31" height="31" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 8.2h14.8l-1.05 11.1a2 2 0 0 1-2 1.8H7.65a2 2 0 0 1-2-1.8z" fill="currentColor"/><path d="M8.6 10.6V7.4a3.4 3.4 0 0 1 6.8 0v3.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="8.6" cy="11" r="1.05" fill="#fff"/><circle cx="15.4" cy="11" r="1.05" fill="#fff"/></svg>' },
+  맛집: { 소개: '음식·가게 소개 쇼츠', c: '#F5760F', t: '#FFF1E3',
+    그림: '<svg width="33" height="33" viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(0 -.45)"><path d="M13.2 10.4L19.6 3.6M15.6 11.2l5.6-5.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M2.8 11.6h18.4c0 4.6-4.1 8.2-9.2 8.2s-9.2-3.6-9.2-8.2z" fill="currentColor"/><path d="M9 21h6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></g></svg>' },
+  브이로그: { 소개: '하루 기록 쇼츠', c: '#0EAD69', t: '#E3F6EC',
+    그림: '<svg width="33" height="33" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="6.4" width="13.4" height="11.2" rx="3" fill="currentColor"/><path d="M17.2 10.6l4.4-2.7v8.2l-4.4-2.7z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><circle cx="6.6" cy="10.4" r="1.35" fill="#fff"/></svg>' },
+  노트: { 소개: '손글씨 설명 쇼츠', c: '#7B5CF5', t: '#F0ECFF',
+    그림: '<svg width="31" height="31" viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(1.95 0)"><rect x="4.2" y="2.8" width="14" height="18.4" rx="2.6" fill="currentColor"/><path d="M8.4 8h6M8.4 11.6h6M8.4 15.2h3.6" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><path d="M4.2 6.6h-1.4M4.2 12h-1.4M4.2 17.4h-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g></svg>' },
+};
 화면.홈 = () => {
   const 나 = 앱.나 || {};
-  const 카드 = (앱.설정표 ? 앱.설정표.카테고리 : []).map(c =>
-    `<button class="카드${c.이름 === '노트' ? ' 밝은' : ''}" data-act="새작업" data-c="${esc(c.이름)}"><img src="카드_${esc(c.이름)}.jpg" alt=""><span>${esc(c.이름)}</span></button>`).join('');
-  return `<div class="큰제목"><h1>딸깍</h1><div style="display:flex;gap:8px;align-items:center;padding-bottom:2px">
+  const 카드 = (앱.설정표 ? 앱.설정표.카테고리 : []).map(c => {
+    const k = 카드꼴[c.이름] || { 소개: '쇼츠', c: '#3182F6', t: '#E8F3FF', 그림: '' };
+    return `<button class="카드" data-act="새작업" data-c="${esc(c.이름)}" style="--c:${k.c};--t:${k.t}"><b>${esc(c.이름)}</b><small>${esc(k.소개)}</small><i>${k.그림}</i></button>`;
+  }).join('');
+  return `<div class="큰제목"><h1>딸깍</h1><div style="display:flex;gap:8px;align-items:center">
       <span class="작은칩" id="음성칩">${음성칩글(나)}</span>
       <button class="동글" data-act="설정" aria-label="설정">${아이콘.설정}</button></div></div>
+    <div class="인사"><h2>어떤 쇼츠를 만들까요?</h2><p>사진·영상만 올리면 대본·목소리·자막까지 알아서 만들어요</p></div>
     <div class="카드판">${카드}</div>
     <div id="작업목록" style="display:flex;flex-direction:column;gap:22px">${작업목록글()}</div>`;
 };
