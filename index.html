@@ -9,24 +9,22 @@
 <meta name="apple-mobile-web-app-title" content="딸깍">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F7F5F3">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="아이콘_180.png">
 <link rel="icon" href="아이콘_180.png">
 <title>딸깍</title>
 <style>
 :root{
-  --bg:#F2F2F7;--card:#FFFFFF;--fg:#1C1C1E;--sub:#8A8A8E;--sub2:#AEAEB2;--ph:#C7C7CC;--line:rgba(60,60,67,.13);
-  --blue:#007AFF;--green:#34C759;--red:#FF3B30;--orange:#FF9500;--fill:rgba(118,118,128,.12);--fill2:rgba(118,118,128,.07);
-  --btn:#1C1C1E;--btnFg:#FFFFFF;--bar:rgba(242,242,247,.78);--sheet:#FFFFFF;--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);
-  --ease:cubic-bezier(.32,.72,0,1);--warn:#FFF4E0;--warnFg:#8A5300;--r:18px;
+  color-scheme:light;
+  --bg:#F7F5F3;--card:#FFFFFF;--fg:#29262E;--sub:#8F8A96;--sub2:#BDB8C3;--ph:#CFCAD4;--line:rgba(41,38,46,.08);
+  --accent:#FF6F8E;--accentText:#E85A7A;--accentSoft:#FFF0F3;
+  --blue:#E85A7A;--green:#2FBF85;--greenSoft:#E7F7EF;--red:#EE5A6C;--redSoft:#FFEFF1;--orange:#EE9445;--orangeSoft:#FFF4E7;
+  --fill:rgba(41,38,46,.06);--fill2:rgba(41,38,46,.035);
+  --btn:linear-gradient(135deg,#FF9F7E 0%,#FF6F8E 58%,#FF84B4 100%);--btnFg:#FFFFFF;
+  --bar:rgba(247,245,243,.82);--sheet:#FFFFFF;--shadow:0 1px 2px rgba(41,38,46,.04),0 10px 28px rgba(41,38,46,.06);
+  --ease:cubic-bezier(.32,.72,0,1);--warn:#FFF5EC;--warnFg:#A8642A;--r:20px;
 }
-@media (prefers-color-scheme: dark){:root{
-  --bg:#000000;--card:#1C1C1E;--fg:#F5F5F7;--sub:#8D8D93;--sub2:#636366;--ph:#4A4A4E;--line:rgba(84,84,88,.55);
-  --blue:#0A84FF;--green:#30D158;--red:#FF453A;--orange:#FF9F0A;--fill:rgba(118,118,128,.24);--fill2:rgba(118,118,128,.14);
-  --btn:#F5F5F7;--btnFg:#000000;--bar:rgba(0,0,0,.72);--sheet:#1C1C1E;--shadow:none;--warn:#33270F;--warnFg:#FFCF7A;
-}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
@@ -55,7 +53,7 @@ input::placeholder,textarea::placeholder{color:var(--ph);opacity:1}
 .바 .제목{font-size:17px;font-weight:600;max-width:58vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 .바 .오른{justify-self:end;padding-right:8px}
 .큰제목{display:flex;align-items:flex-end;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 18px) 4px 2px}
-.큰제목 h1{margin:0;font-size:34px;font-weight:700;letter-spacing:-.025em;line-height:1.05}
+.큰제목 h1{margin:0;font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.1;background:var(--btn);-webkit-background-clip:text;background-clip:text;color:transparent}
 .동글{width:38px;height:38px;border-radius:50%;border:none;background:var(--fill);display:inline-flex;align-items:center;justify-content:center;padding:0;color:var(--fg);transition:transform .15s,opacity .15s}
 .동글:active{transform:scale(.92);opacity:.7}
 
@@ -81,13 +79,12 @@ button.줄:active{background:var(--fill2)}
 
 /* ── 스위치·나눔단추·밀기 */
 .sw{position:relative;width:51px;height:31px;border-radius:999px;border:none;padding:0;flex-shrink:0;background:var(--fill);transition:background .25s var(--ease)}
-.sw[aria-checked=true]{background:var(--green)}
+.sw[aria-checked=true]{background:var(--accent)}
 .sw i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.16);transition:transform .3s var(--ease)}
 .sw[aria-checked=true] i{transform:translateX(20px)}
 .seg{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--fill);border-radius:10px;padding:2px;isolation:isolate}
 .seg .표{position:absolute;top:2px;bottom:2px;left:2px;width:calc((100% - 4px) / var(--n));border-radius:8px;background:var(--card);
   box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04);transform:translateX(calc(100% * var(--i)));transition:transform .32s var(--ease);z-index:-1}
-@media (prefers-color-scheme: dark){.seg .표{background:#636366}}
 .seg button{height:32px;border:none;background:transparent;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center;padding:1px 0 0}
 .seg button[aria-pressed=true]{font-weight:600}
 input[type=range].밀기{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:0;touch-action:pan-y}
@@ -104,9 +101,9 @@ input[type=range].밀기::-moz-range-thumb{width:28px;height:28px;border:none;bo
 
 /* ── 단추 */
 .단추{display:flex;align-items:center;justify-content:center;gap:8px;height:56px;border-radius:var(--r);border:none;background:var(--btn);color:var(--btnFg);
-  font-size:17px;font-weight:600;width:100%;padding:1px 18px 0;transition:transform .15s var(--ease),opacity .2s}
+  font-size:17px;font-weight:700;width:100%;padding:1px 18px 0;transition:transform .15s var(--ease),opacity .2s,box-shadow .2s;box-shadow:0 10px 24px rgba(255,111,142,.28)}
 .단추:active{transform:scale(.98)}
-.단추[disabled]{opacity:.28}
+.단추[disabled]{opacity:.35;box-shadow:none;filter:saturate(.4)}
 .보조{display:flex;align-items:center;justify-content:center;gap:6px;height:50px;border-radius:16px;border:none;background:var(--card);color:var(--blue);
   font-size:16px;font-weight:600;width:100%;padding:1.5px 12px 0;box-shadow:var(--shadow);transition:transform .15s var(--ease)}
 .보조:active{transform:scale(.97)}
@@ -114,31 +111,27 @@ input[type=range].밀기::-moz-range-thumb{width:28px;height:28px;border:none;bo
 .보조.투명{background:transparent;box-shadow:none}
 .둘{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .아래바{position:sticky;bottom:0;z-index:15;margin:0 -16px;padding:14px 16px calc(env(safe-area-inset-bottom) + 14px);
-  background:linear-gradient(to top,var(--bg) 62%,rgba(0,0,0,0))}
-@media (prefers-color-scheme: light){.아래바{background:linear-gradient(to top,var(--bg) 62%,rgba(242,242,247,0))}}
+  background:linear-gradient(to top,var(--bg) 62%,rgba(247,245,243,0))}
 .칩들{display:flex;gap:8px;flex-wrap:wrap}
 .칩{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:1px 15px 0;border-radius:999px;border:none;font-size:15px;font-weight:500;
   background:var(--card);box-shadow:var(--shadow);transition:transform .15s var(--ease),background .2s}
 .칩:active{transform:scale(.95)}
-.칩.켬{background:var(--btn);color:var(--btnFg)}
+.칩.켬{background:var(--btn);color:var(--btnFg);box-shadow:0 6px 14px rgba(255,111,142,.25)}
 .칩.점선{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--blue)}
 .작은칩{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:1px 11px 0;border-radius:999px;background:var(--fill);font-size:13px;font-weight:500;color:var(--sub)}
 
 /* ── 홈 */
 .카드판{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.카드{position:relative;display:block;height:172px;border-radius:24px;overflow:hidden;background:#111;border:none;padding:0;box-shadow:var(--shadow);transition:transform .2s var(--ease)}
+.카드{position:relative;display:block;height:176px;border-radius:26px;overflow:hidden;background:#F1EDE9;border:none;padding:0;box-shadow:var(--shadow);transition:transform .2s var(--ease)}
 .카드:active{transform:scale(.97)}
 .카드 img{width:100%;height:100%;object-fit:cover;display:block}
-.카드::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.5),rgba(0,0,0,0) 55%)}
-.카드 span{position:absolute;left:16px;bottom:13px;z-index:1;font-size:21px;font-weight:700;color:#fff;letter-spacing:-.02em}
-.카드.밝은{background:#FAF6EC}
-.카드.밝은::after{display:none}
-.카드.밝은 span{color:#1C1C1E}
-.행{position:relative;overflow:hidden}
+.카드 span{position:absolute;left:12px;bottom:12px;z-index:1;display:flex;align-items:center;justify-content:center;height:32px;padding:1px 14px 0;
+  border-radius:999px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:15px;font-weight:700;color:var(--fg);letter-spacing:-.01em;box-shadow:0 4px 12px rgba(41,38,46,.08)}
+.행{position:relative;overflow:hidden;background:var(--card)}
 .행+.행::before{content:"";position:absolute;left:80px;right:0;top:0;border-top:.5px solid var(--line);z-index:2}
-.행뒤{position:absolute;top:0;bottom:0;right:0;display:flex}
-.행뒤 button{width:78px;border:none;color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;padding:1px 0 0}
-.행뒤 .멈춤{background:var(--orange)}.행뒤 .삭제{background:var(--red)}
+.행뒤{position:absolute;top:0;bottom:0;right:0;display:flex;gap:6px;padding:9px 10px 9px 0;align-items:stretch}
+.행뒤 button{width:70px;border:none;border-radius:14px;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:1px 0 0}
+.행뒤 .멈춤{background:var(--orangeSoft);color:var(--orange)}.행뒤 .삭제{background:var(--redSoft);color:var(--red)}
 .행앞{position:relative;z-index:1;display:flex;align-items:center;gap:12px;min-height:72px;padding:10px 14px;background:var(--card);
   width:100%;border:none;text-align:left;touch-action:pan-y;transition:transform .32s var(--ease)}
 .행앞.끌림{transition:none}
@@ -147,13 +140,13 @@ input[type=range].밀기::-moz-range-thumb{width:28px;height:28px;border:none;bo
 .행앞 .글 b{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .행앞 .글 small{font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .알약{display:inline-flex;align-items:center;justify-content:center;height:26px;padding:1px 10px 0;border-radius:999px;font-size:12px;font-weight:600;flex-shrink:0}
-.알약.검{background:var(--btn);color:var(--btnFg)}.알약.초{background:rgba(52,199,89,.15);color:var(--green)}
-.알약.빨{background:rgba(255,59,48,.12);color:var(--red)}.알약.회{background:var(--fill);color:var(--sub)}
+.알약.검{background:var(--accentSoft);color:var(--accentText)}.알약.초{background:var(--greenSoft);color:var(--green)}
+.알약.빨{background:var(--redSoft);color:var(--red)}.알약.회{background:var(--fill);color:var(--sub)}
 .빈{padding:26px 16px;font-size:15px;color:var(--sub);text-align:center;line-height:1.6}
 .작은고리{width:30px;height:30px;flex-shrink:0}
 .작은고리 circle{fill:none;stroke-width:3}
 .작은고리 .틀{stroke:var(--fill)}
-.작은고리 .값{stroke:var(--fg);stroke-linecap:round;transition:stroke-dashoffset .8s var(--ease)}
+.작은고리 .값{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .8s var(--ease)}
 
 /* ── 자료 */
 .자료줄{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px;scrollbar-width:none;scroll-snap-type:x proximity}
@@ -190,8 +183,7 @@ input[type=range].밀기::-moz-range-thumb{width:28px;height:28px;border:none;bo
 
 /* ── 미리보기 무대(자막) */
 .무대띠{position:sticky;top:calc(env(safe-area-inset-top) + 50px);z-index:12;margin:0 -16px;padding:6px 0 12px;display:flex;justify-content:center;
-  background:linear-gradient(to bottom,var(--bg) 88%,rgba(0,0,0,0))}
-@media (prefers-color-scheme: light){.무대띠{background:linear-gradient(to bottom,var(--bg) 88%,rgba(242,242,247,0))}}
+  background:linear-gradient(to bottom,var(--bg) 88%,rgba(247,245,243,0))}
 .무대띠 .화면틀{width:min(46vw,205px)}
 .화면틀{position:relative;align-self:center;width:min(66vw,290px);aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#0B0B0C;
   box-shadow:0 20px 50px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.08);-webkit-user-select:none;user-select:none;flex-shrink:0}
@@ -236,7 +228,7 @@ input[type=range].밀기::-moz-range-thumb{width:28px;height:28px;border:none;bo
 .고리 svg{width:148px;height:148px;transform:rotate(-90deg)}
 .고리 circle{fill:none}
 .고리 .틀{stroke:var(--fill)}
-.고리 .값{stroke:var(--fg);stroke-linecap:round;transition:stroke-dashoffset .9s var(--ease)}
+.고리 .값{stroke:url(#고리색);stroke-linecap:round}
 .고리 .수{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .고리 .수 small{font-size:18px;font-weight:600;margin-left:1px;margin-top:10px;color:var(--sub)}
 .흐림{font-size:15px;color:var(--sub);text-align:center}
@@ -244,13 +236,20 @@ input[type=range].밀기::-moz-range-thumb{width:28px;height:28px;border:none;bo
 .단계+.단계::before{content:"";position:absolute;left:53px;right:0;top:0;border-top:.5px solid var(--line)}
 .점{width:24px;height:24px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:background .3s}
 .점.완료{background:var(--green)}
-.점.진행중{box-shadow:inset 0 0 0 2.5px var(--fg)}
-.점.진행중 i{width:8px;height:8px;border-radius:50%;background:var(--fg);animation:숨 1.3s ease-in-out infinite}
+.점.진행중{box-shadow:inset 0 0 0 2.5px var(--accent)}
+.점.진행중 i{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:숨 1.3s ease-in-out infinite}
 .점.남음{box-shadow:inset 0 0 0 2px var(--line)}
 .점.대기{background:var(--orange)}.점.실패{background:var(--red)}
 @keyframes 숨{50%{transform:scale(.55);opacity:.4}}
 .알림글{border-radius:var(--r);padding:14px 16px;font-size:15px;line-height:1.55;background:var(--warn);color:var(--warnFg)}
-.알림글.빨{background:rgba(255,59,48,.1);color:var(--red)}
+.알림글.빨{background:var(--redSoft);color:var(--red)}
+.알림글.연{background:var(--card);color:var(--sub);box-shadow:var(--shadow)}
+/* 지금 만드는 중인 글: 빛이 옆으로 흐름 */
+.빛{background:linear-gradient(100deg,var(--fg) 0%,var(--fg) 38%,#FF9F7E 48%,#FF6F8E 52%,var(--fg) 62%,var(--fg) 100%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent!important;animation:빛흐름 2.2s linear infinite}
+small.빛,.흐린빛{background:linear-gradient(100deg,var(--sub) 0%,var(--sub) 38%,#FF9F7E 48%,#FF6F8E 52%,var(--sub) 62%,var(--sub) 100%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent!important;animation:빛흐름 2.2s linear infinite}
+@keyframes 빛흐름{from{background-position:100% 0}to{background-position:-150% 0}}
 .알림글 b{display:block;margin-bottom:2px}
 .영상틀{position:relative;width:min(70vw,300px);aspect-ratio:9/16;align-self:center;border-radius:26px;overflow:hidden;background:#000;box-shadow:0 20px 50px rgba(0,0,0,.2);flex-shrink:0}
 .영상틀 video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
@@ -270,7 +269,7 @@ input[type=range].밀기::-moz-range-thumb{width:28px;height:28px;border:none;bo
 .시트 .손잡이{width:36px;height:5px;border-radius:3px;background:var(--fill);margin:0 auto 14px}
 .시트 h3{margin:0 0 14px;font-size:20px;font-weight:700;text-align:center}
 #토스트{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px);transform:translate(-50%,16px) scale(.96);opacity:0;z-index:80;
-  background:rgba(30,30,32,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#fff;border-radius:999px;padding:1px 18px 0;height:42px;
+  background:rgba(41,38,46,.84);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#fff;border-radius:999px;padding:1px 18px 0;height:42px;
   display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;transition:all .35s var(--ease);pointer-events:none;white-space:nowrap}
 #토스트.켬{opacity:1;transform:translate(-50%,0) scale(1)}
 #끊김{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translate(-50%,-70px);z-index:70;transition:transform .4s var(--ease);
@@ -331,7 +330,7 @@ function 토스트(글) {
 }
 function 고리(퍼, 크기 = 148, 두께 = 9, 반 = 64) {
   const 둘레 = 2 * Math.PI * 반;
-  return `<svg viewBox="0 0 ${크기} ${크기}"><circle class="틀" cx="${크기 / 2}" cy="${크기 / 2}" r="${반}" stroke-width="${두께}"/>
+  return `<svg viewBox="0 0 ${크기} ${크기}"><defs><linearGradient id="고리색" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9F7E"/><stop offset=".6" stop-color="#FF6F8E"/><stop offset="1" stop-color="#FF84B4"/></linearGradient></defs><circle class="틀" cx="${크기 / 2}" cy="${크기 / 2}" r="${반}" stroke-width="${두께}"/>
     <circle class="값" cx="${크기 / 2}" cy="${크기 / 2}" r="${반}" stroke-width="${두께}" stroke-dasharray="${둘레}" stroke-dashoffset="${둘레 * (1 - 퍼 / 100)}"/></svg>`;
 }
 function 오류보내기(글) {
@@ -504,9 +503,9 @@ function 두줄(글, 최대 = 10) {
   for (let i = 1; i < w.length; i++) { const d = Math.abs(w.slice(0, i).join(' ').length - w.slice(i).join(' ').length); if (d < 차) { 차 = d; 고른 = i; } }
   return [w.slice(0, 고른).join(' '), w.slice(고른).join(' ')];
 }
-function 강조칠(글, 강조, 색) {
+function 강조칠(글, 강조, 꾸밈) {
   let h = esc(글);
-  (강조 || []).filter(Boolean).sort((a, b) => b.length - a.length).forEach(e => { h = h.split(esc(e)).join(`<span style="color:${색}">${esc(e)}</span>`); });
+  (강조 || []).filter(Boolean).sort((a, b) => b.length - a.length).forEach(e => { h = h.split(esc(e)).join(`<span style="${꾸밈}">${esc(e)}</span>`); });
   return h;
 }
 // el(.자막)에 글을 그린다. px = 1080 폭 영상 기준 실제 글자 크기, 비 = 화면틀 폭 / 1080
@@ -517,9 +516,11 @@ function 자막그리기(el, 명세, 글, { px, 비, 색, 강조 = [], 크게 = 
   let css = `font-family:'딸깍_${글꼴}',-apple-system,sans-serif;color:${색 || 명세.색 || '#fff'};`;
   if (테) css += `-webkit-text-stroke:${Math.max(.6, 테[1] * 2 * 비)}px ${테[0]};paint-order:stroke fill;`;
   if (그) css += `text-shadow:${그[2] * 비}px ${그[3] * 비}px ${Math.max(1, 그[1] * 비 * 1.4)}px ${그[0]};`;
-  const 강조색 = 명세.강조색 && !색 ? 명세.강조색 : null;
+  let 강조꾸밈 = null;                      // 강조박스: 핵심 단어 뒤 노란 상자 / 포인트: 핵심 단어 색만
+  if (명세.강조상자) { const b = 명세.강조상자; 강조꾸밈 = `display:inline-block;background:${b[0]};color:${명세.강조글색 || '#111'};-webkit-text-stroke:0;text-shadow:none;border-radius:${b[1] * 비}px;padding:${b[3] * 비}px ${b[2] * 비}px;margin:0 ${b[2] * 비 * .15}px;line-height:1.05`; }
+  else if (명세.강조색 && !색) 강조꾸밈 = `color:${명세.강조색}`;
   el.innerHTML = 줄들.map(줄 => {
-    const 안 = 강조색 ? 강조칠(줄, 강조, 강조색) : esc(줄);
+    const 안 = 강조꾸밈 ? 강조칠(줄, 강조, 강조꾸밈) : esc(줄);
     if (상) return `<span class="줄글" style="margin:${줄들.length > 1 ? 4 * 비 : 0}px 0"><span class="상자" style="${css}background:${상[0]};border-radius:${상[1] * 비}px;padding:${상[3] * 비}px ${상[2] * 비}px;box-shadow:0 ${3 * 비}px ${6 * 비}px rgba(0,0,0,.2)">${안}</span></span>`;
     return `<span class="줄글" style="${css}">${안}</span>`;
   }).join('');
@@ -538,6 +539,7 @@ function 맞추기(el, 비) {            // 영상처럼 화면 폭(820/1080)보
 const 화면 = {}, 후처리 = {};
 const 이름크게글 = { 쇼핑: '제품명·가격 크게', 맛집: '가게·가격 크게' };
 const 미리글 = { 쇼핑: '이 가격 실화예요?', 맛집: '국물 진짜 미쳤어요', 브이로그: '오늘은 여유로운 하루', 노트: '이건 꼭 알아 두세요' };
+const 미리강조 = { 쇼핑: '실화', 맛집: '미쳤어요', 브이로그: '여유로운', 노트: '꼭' };
 
 /* ── 홈 ── */
 화면.홈 = () => {
@@ -552,7 +554,7 @@ const 미리글 = { 쇼핑: '이 가격 실화예요?', 맛집: '국물 진짜 �
 };
 function 음성칩글(나) { return 나.음성막힘 ? '음성 ' + esc(나.음성막힘.replace(/^오늘 /, '')) + '부터' : '음성 ' + esc(나.음성 || ''); }
 function 작업목록글() {
-  const 도는 = 앱.작업들.filter(j => ['running', 'queued', 'waiting', 'stopped', 'failed'].includes(j.상태));
+  const 도는 = 앱.작업들.filter(j => ['running', 'queued', 'waiting', 'stopped', 'failed', 'uploading'].includes(j.상태));
   const 끝 = 앱.작업들.filter(j => ['review', 'done'].includes(j.상태));
   if (!앱.작업들.length) return `<div class="묶음"><div class="머리">내 작업</div><div class="판"><div class="빈">아직 만든 영상이 없어요<br>위에서 카테고리를 골라 시작해 보세요</div></div></div>`;
   let h = '';
@@ -568,12 +570,14 @@ function 작업줄(j) {
   else if (j.상태 === 'waiting') 오른 = '<span class="알약 회">대기</span>';
   else if (j.상태 === 'stopped') 오른 = '<span class="알약 회">멈춤</span>';
   else if (j.상태 === 'running') { const 둘레 = 2 * Math.PI * 12; 오른 = `<svg class="작은고리" viewBox="0 0 30 30" style="transform:rotate(-90deg)"><circle class="틀" cx="15" cy="15" r="12"/><circle class="값" cx="15" cy="15" r="12" stroke-dasharray="${둘레}" stroke-dashoffset="${둘레 * (1 - j.진행 / 100)}"/></svg>`; }
+  else if (j.상태 === 'uploading') 오른 = `<span class="알약 검">올리는 중</span>`;
   else 오른 = `<span class="알약 회">${j.차례 ? j.차례 + '번째' : '차례'}</span>`;
-  const 아래 = j.상태 === 'running' ? `${j.표시} · ${j.진행}%` : ['waiting', 'failed'].includes(j.상태) ? j.표시 : (j.카테고리 + ' · ' + 날짜글(j.만든));
-  const 멈춤 = ['running', 'queued', 'waiting'].includes(j.상태) ? `<button class="멈춤" data-act="줄멈춤" data-id="${j.id}">멈추기</button>` : '';
+  const 아래 = j.상태 === 'running' ? `${j.표시} · ${j.진행}%` : j.상태 === 'uploading' ? `사진·영상 올리는 중 · ${j.진행}%` : ['waiting', 'failed'].includes(j.상태) ? j.표시 : (j.카테고리 + ' · ' + 날짜글(j.만든));
+  const 빛 = ['running', 'uploading'].includes(j.상태) ? ' class="빛"' : '';
+  const 멈춤 = ['running', 'queued', 'waiting', 'uploading'].includes(j.상태) ? `<button class="멈춤" data-act="줄멈춤" data-id="${j.id}">멈추기</button>` : '';
   return `<div class="행" data-id="${j.id}"><div class="행뒤">${멈춤}<button class="삭제" data-act="줄삭제" data-id="${j.id}">삭제</button></div>
     <button class="행앞" data-act="작업열기" data-id="${j.id}"><img class="썸" src="${esc(주소(j.썸))}" alt="" onerror="this.style.visibility='hidden'">
-    <span class="글"><b>${esc(j.제목)}</b><small>${esc(아래)}</small></span>${오른}</button></div>`;
+    <span class="글"><b>${esc(j.제목)}</b><small${빛}>${esc(아래)}</small></span>${오른}</button></div>`;
 }
 function 날짜글(iso) {
   try { const d = new Date(iso), 오늘 = new Date();
@@ -637,7 +641,7 @@ function 새폼(카테고리, 편집 = null) {
   const [단추글, 막힘] = 변환상태();
   return 막대(폼.편집 ? '설정 고치기' : c.이름, 폼.편집 ? '검수' : '홈') + `
   <div class="묶음"><div class="머리">사진·영상${정보단추('자료')}<span class="오른" id="자료수">${자료수글()}</span></div>
-    ${정보창('자료', '개수·용량 제한 없이 올릴 수 있어요. 긴 영상은 좋은 부분만 골라 쓰고, 올리다 끊겨도 다시 열면 이어서 올라가요. 아이클라우드에만 있는 영상은 아이폰이 먼저 받아 오느라 잠깐 걸려요.' + (폼.편집 ? ' 설정 고치기에서는 자료를 바꿀 수 없어요.' : ''))}
+    ${정보창('자료', '개수·용량 제한 없이 올릴 수 있어요. 긴 영상은 좋은 부분만 골라 써요. 사진 고르는 화면 맨 위 \'옵션\'에서 \'현재\'를 고르면 아이폰이 영상을 바꾸지 않아 훨씬 빨리 넘어와요(화질은 어느 쪽이든 그대로예요). 변환을 누르면 올라가는 동안 진행 화면에서 보여 드려요.' + (폼.편집 ? ' 설정 고치기에서는 자료를 바꿀 수 없어요.' : ''))}
     <div class="자료줄" id="자료줄">${자료}</div></div>
   <div class="묶음"><div class="머리">내용</div><div class="판">${글칸}${링크}</div></div>
   <div class="묶음"><div class="머리">설명${정보단추('설명')}</div>${정보창('설명', '담고 싶은 내용·상황·말투를 마음껏 적어 주세요. 대본에 꼭 반영해요.')}
@@ -650,17 +654,20 @@ function 새폼(카테고리, 편집 = null) {
   ${손글씨 ? '' : `<div class="묶음"><div class="머리">자막</div><div class="판">
     <div class="줄"><span>말 자막</span>${스위치('켜기', s.자막표시, '말 자막', 'data-k="자막표시"')}</div>
     <button class="줄" data-act="자막"><span>스타일·크기</span><span class="값"><span>${esc(s.자막)} · ${s.자막크기}</span>${아이콘.다음}</span></button>
-    ${이름크게글[c.이름] ? `<div class="줄"><span>${esc(이름크게글[c.이름])}</span>${스위치('켜기', s.이름표시, '이름 크게', 'data-k="이름표시"')}</div>` : ''}
   </div></div>`}
   <div class="묶음"><div class="머리">배경음</div><div class="판">
     <div class="줄"><span>배경음</span>${스위치('켜기', s.배경음, '배경음', 'data-k="배경음"')}</div>
     ${s.배경음 ? `<div class="칸">${나눔('배경음모드', [['자동', '자동'], ['직접', '직접 적기']], s.배경음모드 === '직접' ? '직접' : '자동')}
       ${s.배경음모드 === '직접' ? `<textarea class="글상자" data-설정="배경음요청" rows="1" placeholder="잔잔한 피아노, 카페 느낌">${esc(s.배경음요청 || '')}</textarea>` : ''}</div>` : ''}
   </div></div>
-  ${(손글씨 && c.이름 !== '쇼핑' && c.이름 !== '맛집') ? '' : `<div class="판">
-    ${손글씨 ? '' : `<div class="줄"><span>화면 효과</span>${스위치('켜기', s.효과, '화면 효과', 'data-k="효과"')}</div>
-    <div class="줄"><span>원래 소리</span>${스위치('켜기', s.원래소리켬, '원래 소리', 'data-k="원래소리켬"')}</div>`}
-    ${c.이름 === '쇼핑' || c.이름 === '맛집' ? `<div class="줄"><span>광고 표시</span>${스위치('켜기', s.제휴광고, '광고 표시', 'data-k="제휴광고"')}</div>` : ''}
+  ${(손글씨 && c.이름 !== '쇼핑' && c.이름 !== '맛집') ? '' : `<div class="묶음"><div class="판">
+    ${손글씨 ? '' : `<div class="줄"><span style="display:flex;align-items:center">화면 효과${정보단추('효과')}</span>${스위치('켜기', s.효과, '화면 효과', 'data-k="효과"')}</div>
+    <div class="줄"><span style="display:flex;align-items:center">원래 소리${정보단추('원래소리')}</span>${스위치('켜기', s.원래소리켬, '원래 소리', 'data-k="원래소리켬"')}</div>`}
+    ${c.이름 === '쇼핑' || c.이름 === '맛집' ? `<div class="줄"><span style="display:flex;align-items:center">광고 표시${정보단추('광고')}</span>${스위치('켜기', s.제휴광고, '광고 표시', 'data-k="제휴광고"')}</div>` : ''}
+  </div>
+  ${정보창('효과', '사진이 가만히 있지 않게 천천히 확대·이동하고, 감정 문장에서 화면을 확 당기는 움직임이에요. 끄면 천천히 확대만 해요.')}
+  ${정보창('원래소리', '올린 영상에 담긴 소리(가게 소리, 말소리 등)를 나레이션 뒤에 작게 깔아요. 끄면 나레이션과 배경음만 나와요.')}
+  ${정보창('광고', '쿠팡 파트너스 같은 제휴 링크로 수수료를 받는 영상이면 켜 주세요. 영상 왼쪽 위에 \'광고 · 제휴 링크 포함\'이 붙고, 설명란 맨 위에 광고 문구가 들어가요(법으로 꼭 표시해야 해요). 제휴 링크가 없으면 꺼 두세요.')}
   </div>`}
   <div class="묶음"><div class="머리">프리셋</div><div class="칩들">${프리셋}<button class="칩 점선" data-act="프리셋저장">지금 설정 저장</button></div></div>
   <div class="아래바"><button class="단추" id="변환단추" data-act="변환" ${막힘 ? 'disabled' : ''}>${esc(단추글)}</button></div>`;
@@ -669,7 +676,7 @@ function 자료수글() { const p = 앱.폼.자료.filter(x => !x.영상).length
 function 변환상태() {
   const 폼 = 앱.폼;
   if (!폼.편집 && 폼.c.자료필요 && !폼.자료.length) return [폼.준비 ? '불러오는 중' : '사진·영상을 넣어 주세요', true];
-  if (폼.자료.some(x => x.상태 === '올리는중' || x.상태 === '대기') || 폼.준비) return ['올리는 중 ' + 전체진행() + '%', true];
+  if (폼.준비) return ['불러오는 중', true];
   if (폼.자료.some(x => x.상태 === '오류')) return ['쓸 수 없는 자료를 빼 주세요', true];
   return [폼.편집 ? '다시 만들기' : '변환', false];
 }
@@ -717,20 +724,20 @@ async function 화면깨워두기(켬) {
   } catch (e) { 깨움잠금 = null; }
 }
 const 올리개 = {
-  도는수: 0, 최대: 2,
+  도는수: 0, 최대: 2, 목록: [],
   넣기(file) {
     const 영상 = (file.type || '').startsWith('video') || /\.(mov|mp4|m4v|avi|mkv|webm|3gp)$/i.test(file.name || '');
     const x = { lid: Math.random().toString(36).slice(2, 10), file, 이름: file.name || (영상 ? '영상.mov' : '사진.jpg'), 크기: file.size,
       종류: file.type || '', url: URL.createObjectURL(file), 영상, 올림id: null, 받음: 0, 상태: '대기', 오류: null, 조각: 8 * 1024 * 1024 };
     if (!x.크기) { x.상태 = '오류'; x.오류 = '빈 파일이에요'; 오류보내기(`빈 파일 ${x.이름} ${x.종류}`); }
-    앱.폼.자료.push(x);
+    앱.폼.자료.push(x); this.목록.push(x);
     return x;
   },
+  남음() { return this.목록.filter(y => y.상태 === '대기' || y.상태 === '올리는중'); },
   돌기() {
-    if (!앱.폼) return;
-    화면깨워두기(앱.폼.자료.some(y => y.상태 === '대기' || y.상태 === '올리는중'));
+    화면깨워두기(this.남음().length > 0);
     while (this.도는수 < this.최대) {
-      const x = 앱.폼.자료.find(y => y.상태 === '대기'); if (!x) return;
+      const x = this.목록.find(y => y.상태 === '대기'); if (!x) return;
       x.상태 = '올리는중'; this.도는수++;
       this.하나(x).catch(e => 오류보내기('올리기: ' + e.message)).finally(() => { this.도는수--; 자료새로(); this.돌기(); });
     }
@@ -779,8 +786,8 @@ async function 썸바꾸기(x) {
     if (그림) 그림.outerHTML = `<img src="${x.썸url}" alt="">`;
   } catch (e) { /* 미리보기만 못 바꿈 */ }
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && 앱.폼) 올리개.돌기(); });
-window.addEventListener('online', () => { if (앱.폼) 올리개.돌기(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) 올리개.돌기(); });
+window.addEventListener('online', () => 올리개.돌기());
 // 사진 앱에서 고르고 돌아왔는데 아직 파일이 안 왔으면(아이클라우드 영상 받는 중 등) '불러오는 중' 칸을 띄운다
 let 고르는중 = 0;
 window.addEventListener('focus', () => {
@@ -827,7 +834,7 @@ function 높이글(y) { return '위에서 ' + Math.round(100 * y / 1920) + '%'; 
 function 자막무대그리기() {
   const v = 지금(); if (!v || v.이름 !== '자막') return;
   const 무대 = $('#자막무대', v.el), s = 앱.폼.설정, 비 = 무대.clientWidth / 1080, el = $('#자막글', v.el);
-  자막그리기(el, 스타일(s.자막), 미리글[앱.폼.c.이름] || '이 가격 실화예요?', { px: s.자막크기, 비 });
+  자막그리기(el, 스타일(s.자막), 미리글[앱.폼.c.이름] || '이 가격 실화예요?', { px: s.자막크기, 비, 강조: [미리강조[앱.폼.c.이름] || '실화'] });
   el.style.top = (s.자막위치 * 비) + 'px';
 }
 후처리.자막 = v => {
@@ -867,23 +874,29 @@ function 끌기붙이기(무대, 글, 바꿈) {           // 무대 위 자막�
   if (j.상태 === 'done') return 완성화면(j);
   return 진행화면(j);
 };
+function 시간글(초) { return 초 < 45 ? '거의 다 됐어요' : '약 ' + Math.max(1, Math.round(초 / 60)) + '분 남았어요'; }
 function 남은글(j) {
-  if (j.상태 === 'running') return j.남은초 ? (j.남은초 < 60 ? '1분 안에 끝나요' : '약 ' + Math.ceil(j.남은초 / 60) + '분 남음') : j.표시;
+  if (j.상태 === 'running') return j.남은초 ? 시간글(j.남은초) : j.표시;
+  if (j.상태 === 'uploading') return '사진·영상 올리는 중 · ' + 시간글(j.남은초 || 60);
   if (j.상태 === 'queued') return j.차례 ? `${j.차례}번째 차례예요` : '곧 시작해요';
   return j.상태 === 'waiting' ? '잠시 기다리는 중' : j.상태 === 'failed' ? '만들지 못했어요' : '멈춘 작업이에요';
 }
 function 진행화면(j) {
   const 단계 = (j.단계 || []).map(s => `<div class="단계" data-단계="${esc(s.이름)}"><span class="점 ${s.상태}">${s.상태 === '완료' ? 아이콘.흰체크 : s.상태 === '진행중' ? '<i></i>' : ''}</span>
-      <span style="flex:1;${s.상태 === '남음' ? 'color:var(--sub)' : s.상태 === '진행중' ? 'font-weight:600' : ''}">${esc(s.이름)}</span></div>`).join('');
+      <span class="${s.상태 === '진행중' ? '빛' : ''}" style="flex:1;${단계글꼴(s.상태)}">${esc(s.이름)}</span></div>`).join('');
   let 글 = '';
   if (j.상태 === 'waiting') 글 = `<div class="알림글"><b>기다리는 중</b>${esc(j.표시)}</div>`;
   if (j.상태 === 'failed') 글 = `<div class="알림글 빨"><b>만들지 못했어요</b>${esc(j.실패 || j.표시)}</div>`;
   if (j.상태 === 'stopped') 글 = `<div class="알림글">다시 시작하면 멈춘 단계부터 이어서 해요.</div>`;
+  if (j.상태 === 'uploading') 글 = 올리개.남음().length
+    ? `<div class="알림글 연">다 올라갈 때까지 딸깍을 열어 두세요. 다 올라가면 앱을 닫아도 맥이 알아서 만들고, 끝나면 알림을 보내요.</div>`
+    : `<div class="알림글"><b>올리기가 멈췄어요</b>앱을 완전히 닫으면 올리던 사진·영상을 이어서 올릴 수 없어요. 삭제하고 다시 만들어 주세요.</div>`;
+  if (j.상태 === 'running' || j.상태 === 'queued') 글 = `<div class="알림글 연">앱을 닫거나 다른 앱을 써도 맥이 계속 만들어요. 다 되면 알림을 보내요.</div>`;
   const 단추 = ['failed', 'stopped', 'waiting'].includes(j.상태)
     ? `<div class="둘"><button class="보조" data-act="다시시도">${j.상태 === 'waiting' ? '지금 해 보기' : '다시 시작'}</button><button class="보조 빨" data-act="지우기">삭제</button></div>`
     : `<div class="둘"><button class="보조" data-act="멈추기">멈추기</button><button class="보조 빨" data-act="지우기">삭제</button></div>`;
   return 막대(j.제목, '홈') + `<div class="고리판"><div class="고리" id="진행고리">${고리(j.진행)}<div class="수"><span id="진행수">${j.진행}</span><small>%</small></div></div>
-      <div class="흐림" id="남은글">${esc(남은글(j))}</div></div>
+      <div class="흐림 ${['running', 'uploading'].includes(j.상태) ? '흐린빛' : ''}" id="남은글">${esc(남은글(j))}</div></div>
     ${글}<div class="판">${단계}</div>${단추}`;
 }
 function 자막고치기단추(j) { return j.자막편집 && j.카테고리 !== '노트'; }
@@ -906,17 +919,32 @@ function 완성화면(j) {
     <div class="${자막고치기단추(j) ? '둘' : ''}">${자막고치기단추(j) ? '<button class="보조" data-act="자막편집">자막 고치기</button>' : ''}<button class="보조" data-act="설정고치기">설정 바꾸기</button></div>
     <button class="보조 빨 투명" data-act="지우기">삭제</button>`;
 }
-function 진행패치(v, j) {         // 같은 상태면 숫자·고리·점만 부드럽게 바꾼다(깜빡이지 않게)
-  const el = v.el, c = $('#진행고리 .값', el);
-  if (c) c.style.strokeDashoffset = 2 * Math.PI * 64 * (1 - j.진행 / 100);
-  const 수 = $('#진행수', el); if (수) 수.textContent = j.진행;
+function 단계글꼴(상) { return 상 === '남음' ? 'color:var(--sub)' : 상 === '진행중' ? 'font-weight:600' : ''; }
+// 진행률은 서버 값 사이를 부드럽게 채운다(남은 시간에 맞춰 조금씩 오르고, 서버 값을 크게 앞지르지 않음)
+function 진행애니(v) {
+  clearInterval(v.애니);
+  v.애니 = setInterval(() => {
+    if (!v.el.isConnected) { clearInterval(v.애니); return; }
+    const j = v.자료; if (!j || !['running', 'uploading', 'queued'].includes(j.상태)) return;
+    const 지난 = (Date.now() - (v.받은때 || Date.now())) / 1000;
+    let 목표 = j.진행;
+    if (j.상태 !== 'queued' && j.남은초) 목표 = Math.min(99, j.진행 + Math.min(4, (100 - j.진행) * 지난 / Math.max(8, j.남은초)));
+    v.보임 = Math.max(v.보임 || 0, v.보임 == null ? j.진행 : v.보임 + (목표 - v.보임) * .25);
+    const 보임 = Math.min(99, v.보임);
+    const c = $('#진행고리 .값', v.el); if (c) c.style.strokeDashoffset = 2 * Math.PI * 64 * (1 - 보임 / 100);
+    const 수 = $('#진행수', v.el); if (수) 수.textContent = Math.floor(보임);
+  }, 120);
+}
+function 진행패치(v, j) {         // 같은 상태면 고리·숫자는 진행애니가, 글·점만 여기서 바꾼다(깜빡이지 않게)
+  const el = v.el;
   const 남 = $('#남은글', el); if (남) 남.textContent = 남은글(j);
   (j.단계 || []).forEach(s => {
     const 줄 = $$('.단계', el).find(x => x.dataset.단계 === s.이름); if (!줄) return;
     const 점 = $('.점', 줄);
     if (!점.classList.contains(s.상태)) {
       점.className = '점 ' + s.상태; 점.innerHTML = s.상태 === '완료' ? 아이콘.흰체크 : s.상태 === '진행중' ? '<i></i>' : '';
-      줄.children[1].style.cssText = 'flex:1;' + (s.상태 === '남음' ? 'color:var(--sub)' : s.상태 === '진행중' ? 'font-weight:600' : '');
+      줄.children[1].style.cssText = 'flex:1;' + 단계글꼴(s.상태);
+      줄.children[1].className = s.상태 === '진행중' ? '빛' : '';
     }
   });
 }
@@ -924,11 +952,11 @@ async function 작업새로(v) {
   try {
     const j = await api('jobs/' + v.id);
     if (!v.el.isConnected) return;
-    const 전 = v.자료; v.자료 = j;
-    if (!전) { 다시그리기(v, false); return; }
-    if (전.상태 === j.상태 && ['running', 'queued'].includes(j.상태) && (전.단계 || []).length === (j.단계 || []).length) { 진행패치(v, j); return; }
+    const 전 = v.자료; v.자료 = j; v.받은때 = Date.now();
+    if (!전) { 다시그리기(v, false); 진행애니(v); return; }
+    if (전.상태 === j.상태 && ['running', 'queued', 'uploading'].includes(j.상태) && (전.단계 || []).length === (j.단계 || []).length) { 진행패치(v, j); return; }
     if (전.상태 === j.상태 && ['review', 'done'].includes(j.상태)) return;
-    다시그리기(v, true);
+    v.보임 = null; 다시그리기(v, true); 진행애니(v);
   } catch (e) { if (e.코드 === 404) { 토스트('없는 작업이에요'); 맨처음으로(); } }
 }
 function 작업열기(id) { const v = 가기('작업', { id, 자료: null }); 작업새로(v); }
@@ -1150,10 +1178,11 @@ const 행동 = {
       let id;
       if (폼.편집) { await api(`jobs/${폼.편집}/redo`, { method: 'POST', body: { 글: 폼.글, 설명: 폼.설명, 링크, 설정: 폼.설정 } }); id = 폼.편집; }
       else {
-        const r = await api('jobs', { method: 'POST', body: { 카테고리: 폼.카테고리, 글: 폼.글, 설명: 폼.설명, 링크, 설정: 폼.설정, 올림: 폼.자료.filter(x => x.상태 === '완료').map(x => x.올림id) } });
-        id = r.id; 폼.자료.forEach(x => x.url && URL.revokeObjectURL(x.url));
+        for (let i = 0; i < 60 && 폼.자료.some(x => !x.올림id && x.상태 !== '오류' && x.상태 !== '취소'); i++) await 쉼(500);   // 올림 번호만 받으면 됨
+        const r = await api('jobs', { method: 'POST', body: { 카테고리: 폼.카테고리, 글: 폼.글, 설명: 폼.설명, 링크, 설정: 폼.설정, 올림: 폼.자료.filter(x => x.올림id && x.상태 !== '오류' && x.상태 !== '취소').map(x => x.올림id) } });
+        id = r.id;
       }
-      앱.폼 = null; 화면깨워두기(false);
+      앱.폼 = null;
       맨처음으로(); 홈새로(); 작업열기(id);
     } catch (e) { 토스트(e.message); t.disabled = false; t.textContent = 변환상태()[0]; }
   },
