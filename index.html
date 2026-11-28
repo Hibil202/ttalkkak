@@ -418,7 +418,7 @@ body.시트열림 #토스트{bottom:auto;top:calc(env(safe-area-inset-top) + 58p
 <script>
 'use strict';
 /* ════════════════ 기본 ════════════════ */
-const 화면버전 = '2026-11-28-말빠르기';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
+const 화면버전 = '2026-11-28-말빠르기2';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
 const 고정페이지 = location.hostname.endsWith('github.io');
 const 안전주소 = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/;
 let API = 고정페이지 ? '' : location.origin;
@@ -1246,7 +1246,7 @@ function 말빠르기줄(j) {
 function 검수화면(j) {
   const 자막단추 = 자막고치기단추(j), 숫자 = (j.숫자확인 || []).length;
   // 한 화면에 들어가게: 숫자 줄이 있으면 영상을 그만큼 줄인다
-  const 덜 = 324 + (숫자 ? 44 : 0) + (j.나레이션 ? 62 : 0);     // 숫자 줄·말 빠르기 줄만큼 영상을 줄여 한 화면에
+  const 덜 = 324 + (숫자 ? 44 : 0) + (j.나레이션 ? 66 : 0);     // 숫자 줄·말 빠르기 줄만큼 영상을 줄여 한 화면에
   const 영상키 = 덜 > 324 ? `height:clamp(220px,calc(100dvh - ${덜}px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),560px)` : '';
   return 막대(j.제목, '홈', '<button class="빨글" data-act="지우기">삭제</button>') + `<div class="영상틀 맞춤" style="${영상키}"><video src="${esc(주소(j.결과.저화질))}" controls playsinline preload="metadata" poster="${esc(주소(j.결과.썸네일 || j.썸))}"></video></div>
     <div class="${자막단추 ? '넷' : '셋'}">${자막단추 ? '<button class="보조" data-act="자막편집">자막 고치기</button>' : ''}<button class="보조 작게" data-act="설정고치기">설정 바꾸기</button><button class="보조 작게" data-act="제목설명">제목·설명</button><button class="보조 작게" data-act="저화질저장">저화질 저장</button></div>
@@ -1520,7 +1520,7 @@ function 말빠르기시트(j) {
   const 줄 = ([n, 말]) => `<div class="목줄"><button class="듣기" data-듣기="${n}" aria-label="${말}로 들어 보기">${아이콘.재생}</button>
     <button class="고름" data-고름="${n}"><span class="이름들"><b>${말}${n === 지금값 ? '<span class="추천">지금</span>' : ''}</b><small>영상 약 ${초(n)}초</small></span><span class="체크칸"></span></button></div>`;
   const { 배, 창, 닫기: 내리기 } = 시트띄우기(`<div class="손잡이"></div><h3>말 빠르기</h3>
-    <div class="안글">고르면 그 빠르기로 이 영상의 나레이션을 들려 드려요. 대본·자막 글은 그대로이고, 자막과 장면은 바뀐 말에 맞춰 저절로 맞춰져요.${끝난 ? ' 저화질로 먼저 만들어 보여 드리니, 확인한 뒤 고화질로 만들어 주세요.' : ''}</div>
+    <div class="안글">고르면 그 빠르기로 이 영상의 나레이션을 들려 드려요. 대본과 자막 글은 그대로이고, 자막 시간과 장면이 바뀐 말에 저절로 맞춰져요.${끝난 ? ' 저화질로 먼저 만들어 보여 드리니, 확인한 뒤 고화질로 만들어 주세요.' : ''}</div>
     <div class="판">${말빠르기들.map(줄).join('')}</div>
     <div class="세로단추"><button class="단추" data-만들기></button><button class="보조 투명" data-닫기>닫기</button></div>`);
   const 칠 = () => {
