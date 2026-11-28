@@ -513,30 +513,39 @@ function 강조칠(글, 강조, 꾸밈) {
   return h;
 }
 // el(.자막)에 글을 그린다. px = 1080 폭 영상 기준 실제 글자 크기, 비 = 화면틀 폭 / 1080
-function 자막그리기(el, 명세, 글, { px, 비, 색, 강조 = [], 크게 = false }) {
+function 두줄나누기(글) {            // 엔진(자막스타일.두줄나누기)과 같은 규칙: 끝 마침표 빼고, 아래 줄이 같거나 조금 길게
+  글 = 글.trim(); if (글.endsWith('.') && !글.endsWith('..')) 글 = 글.slice(0, -1).trim();
+  const w = 글.split(/\s+/); if (글.length <= 8 || w.length < 2) return [글];
+  let 고른 = 1, 차 = 1e9;
+  for (let i = 1; i < w.length; i++) { const a = w.slice(0, i).join(' ').length, b = w.slice(i).join(' ').length, d = Math.abs(a - b) + (a > b ? .5 : 0); if (d < 차) { 차 = d; 고른 = i; } }
+  return [w.slice(0, 고른).join(' '), w.slice(고른).join(' ')];
+}
+function 자막그리기(el, 명세, 글, { px, 비, 색, 강조 = [], 크게 = false, 두줄: 두줄로 = false }) {
   const 글꼴 = 크게 ? 명세.굵은글꼴 : 명세.글꼴;
   글꼴불러오기(글꼴).then(ok => { if (ok && el.isConnected) 맞추기(el, 비); });
-  const 줄들 = 크게 ? 두줄(글) : [글], 상 = 명세.상자, 테 = 명세.테두리, 그 = 명세.그림자, fs = px * (크게 ? 1 : 1) * 비;
+  const 줄들 = 크게 ? 두줄(글) : 두줄로 ? 두줄나누기(글) : [글], 상 = 명세.상자, 테 = 명세.테두리, 그 = 명세.그림자, fs = px * 비;
+  const 배 = (!크게 && 두줄로 && 줄들.length > 1) ? [.8, 1] : 줄들.map(() => 1);
   let css = `font-family:'딸깍_${글꼴}',-apple-system,sans-serif;color:${색 || 명세.색 || '#fff'};`;
   if (테) css += `-webkit-text-stroke:${Math.max(.6, 테[1] * 2 * 비)}px ${테[0]};paint-order:stroke fill;`;
   if (그) css += `text-shadow:${그[2] * 비}px ${그[3] * 비}px ${Math.max(1, 그[1] * 비 * 1.4)}px ${그[0]};`;
   let 강조꾸밈 = null;                      // 강조박스: 핵심 단어 뒤 노란 상자 / 포인트: 핵심 단어 색만
-  if (명세.강조상자) { const b = 명세.강조상자; 강조꾸밈 = `display:inline-block;background:${b[0]};color:${명세.강조글색 || '#111'};-webkit-text-stroke:0;text-shadow:none;border-radius:${b[1] * 비}px;padding:${b[3] * 비}px ${b[2] * 비}px;margin:0 ${b[2] * 비 * .15}px;line-height:1.05`; }
+  if (명세.강조상자) { const b = 명세.강조상자; 강조꾸밈 = `display:inline-block;background:${b[0]};color:${명세.강조글색 || '#111'};-webkit-text-stroke:0;text-shadow:none;border-radius:${b[1] * 비}px;padding:${b[3] * 비}px ${b[2] * 비}px;margin:0 ${4 * 비}px;line-height:1.05`; }
   else if (명세.강조색 && !색) 강조꾸밈 = `color:${명세.강조색}`;
-  el.innerHTML = 줄들.map(줄 => {
+  el.innerHTML = 줄들.map((줄, i) => {
     const 안 = 강조꾸밈 ? 강조칠(줄, 강조, 강조꾸밈) : esc(줄);
-    if (상) return `<span class="줄글" style="margin:${줄들.length > 1 ? 4 * 비 : 0}px 0"><span class="상자" style="${css}background:${상[0]};border-radius:${상[1] * 비}px;padding:${상[3] * 비}px ${상[2] * 비}px;box-shadow:0 ${3 * 비}px ${6 * 비}px rgba(0,0,0,.2)">${안}</span></span>`;
-    return `<span class="줄글" style="${css}">${안}</span>`;
+    if (상) return `<span class="줄글" data-k="${배[i]}" style="margin:${줄들.length > 1 ? 4 * 비 : 0}px 0"><span class="상자" style="${css}background:${상[0]};border-radius:${상[1] * 비}px;padding:${상[3] * 비}px ${상[2] * 비}px;box-shadow:0 ${3 * 비}px ${6 * 비}px rgba(0,0,0,.2)">${안}</span></span>`;
+    return `<span class="줄글" data-k="${배[i]}" style="${css}">${안}</span>`;
   }).join('');
-  el.dataset.fs = fs;
+  el.dataset.fs = fs; el.dataset.따로 = (!크게 && 두줄로) ? '1' : '';
   맞추기(el, 비);
 }
 function 맞추기(el, 비) {            // 영상처럼 화면 폭(820/1080)보다 길면 한 줄에 들어가게 줄임
-  const 최대 = 820 * 비, 기본 = +el.dataset.fs;
-  const 글들 = $$('.줄글', el).map(x => (x.firstElementChild && x.firstElementChild.classList.contains('상자')) ? x.firstElementChild : x);
-  글들.forEach(x => { x.style.fontSize = 기본 + 'px'; });
-  const 넓이 = Math.max(0, ...글들.map(x => x.scrollWidth || 0));
-  if (넓이 > 최대) 글들.forEach(x => { x.style.fontSize = (기본 * 최대 / 넓이) + 'px'; });
+  const 최대 = 820 * 비, 기본 = +el.dataset.fs;          // 두 줄 자막은 줄마다 따로 맞춤
+  const 글들 = $$('.줄글', el).map(x => [(x.firstElementChild && x.firstElementChild.classList.contains('상자')) ? x.firstElementChild : x, +(x.dataset.k || 1)]);
+  글들.forEach(([x, k]) => { x.style.fontSize = 기본 * k + 'px'; });
+  if (el.dataset.따로) { 글들.forEach(([x, k]) => { const w = x.scrollWidth || 0; if (w > 최대) x.style.fontSize = (기본 * k * 최대 / w) + 'px'; }); return; }
+  const 넓이 = Math.max(0, ...글들.map(([x]) => x.scrollWidth || 0));
+  if (넓이 > 최대) 글들.forEach(([x, k]) => { x.style.fontSize = (기본 * k * 최대 / 넓이) + 'px'; });
 }
 
 /* ════════════════ 화면들 ════════════════ */
@@ -544,6 +553,8 @@ const 화면 = {}, 후처리 = {};
 const 이름크게글 = { 쇼핑: '제품명·가격 크게', 맛집: '가게·가격 크게' };
 const 미리글 = { 쇼핑: '이 가격 실화예요?', 맛집: '국물 진짜 미쳤어요', 브이로그: '오늘은 여유로운 하루', 노트: '이건 꼭 알아 두세요' };
 const 미리강조 = { 쇼핑: '실화', 맛집: '미쳤어요', 브이로그: '여유로운', 노트: '꼭' };
+const 미리두줄 = { 쇼핑: ['이 가격이면 그냥 무조건 사요', '무조건'], 맛집: ['아이 있는 집은 무조건 저장', '무조건 저장'],
+  브이로그: ['오늘은 아무 생각 없이 쉬는 날', '쉬는 날'], 노트: ['이건 진짜 꼭 알아 두세요', '꼭'] };
 
 /* ── 홈 ── */
 // 카테고리 카드: 큰 이름 + 한 줄 소개 + 색 상징(그림 대신)
@@ -636,7 +647,7 @@ function 날짜글(iso) {
 /* ── 만들기 ── */
 function 새폼(카테고리, 편집 = null) {
   const c = 앱.설정표.카테고리.find(x => x.이름 === 카테고리);
-  const 기본 = Object.assign({ 자막표시: true, 이름표시: true, 효과: true, 배경음모드: '자동', 배경음요청: '', 원래소리켬: true, 나레이션: true, 제휴광고: false }, c.기본);
+  const 기본 = Object.assign({ 자막줄: '한줄', 자막표시: true, 이름표시: true, 효과: true, 배경음모드: '자동', 배경음요청: '', 원래소리켬: true, 나레이션: true, 제휴광고: false }, c.기본);
   const 폼 = { 카테고리, c, 글: {}, 설명: '', 링크: [''], 설정: 기본, 자료: [], 편집: null, 프리셋: null, 준비: false };
   if (편집) {
     폼.편집 = 편집.id;
@@ -671,7 +682,7 @@ function 새폼(카테고리, 편집 = null) {
   </div></div>
   ${손글씨 ? '' : `<div class="묶음"><div class="머리">자막</div><div class="판">
     <div class="줄"><span>말 자막</span>${스위치('켜기', s.자막표시, '말 자막', 'data-k="자막표시"')}</div>
-    <button class="줄" data-act="자막"><span>스타일·크기</span><span class="값"><span>${esc(s.자막)} · ${s.자막크기}</span>${아이콘.다음}</span></button>
+    <button class="줄" data-act="자막"><span>스타일·크기</span><span class="값"><span>${esc(s.자막)}${s.자막줄 === '두줄' ? ' · 두 줄' : ''} · ${s.자막크기}</span>${아이콘.다음}</span></button>
   </div></div>`}
   <div class="묶음"><div class="머리">배경음</div><div class="판">
     <div class="줄"><span>배경음</span>${스위치('켜기', s.배경음, '배경음', 'data-k="배경음"')}</div>
@@ -841,6 +852,8 @@ function 듣기칠() {          // 재생 표시만 바꾼다(목록을 다시 �
     <div class="무대띠"><div class="화면틀" id="자막무대"><img class="바탕" id="자막바탕" alt=""><div class="안내선"></div><div class="자막" id="자막글"></div></div></div>
     <div class="흐림" style="font-size:13px;margin-top:-14px">자막을 위아래로 끌어도 높이가 바뀌어요</div>
     <div class="판">
+      <div class="칸"><span style="font-size:17px;display:flex;align-items:center">줄 수${정보단추('자막줄')}</span>${나눔('자막줄', [['한줄', '한 줄'], ['두줄', '두 줄']], s.자막줄 === '두줄' ? '두줄' : '한줄')}
+        ${정보창('자막줄', '두 줄: 문장 하나를 위 작은 줄 + 아래 큰 줄로 보여 줘요(핵심 단어 노란 상자). 한 줄: 말에 맞춰 짧게 한 줄씩 바뀌어요.')}</div>
       <div class="칸"><div class="밀기머리"><span>크기</span><b id="값_자막크기">${s.자막크기}</b></div>
         <div class="밀기줄">${아이콘.작은글}${밀기('자막크기', s.자막크기, 30, 130)}${아이콘.큰글}</div></div>
       <div class="칸"><div class="밀기머리"><span>높이</span><b id="값_자막위치">${높이글(s.자막위치)}</b></div>
@@ -852,7 +865,8 @@ function 높이글(y) { return '위에서 ' + Math.round(100 * y / 1920) + '%'; 
 function 자막무대그리기() {
   const v = 지금(); if (!v || v.이름 !== '자막') return;
   const 무대 = $('#자막무대', v.el), s = 앱.폼.설정, 비 = 무대.clientWidth / 1080, el = $('#자막글', v.el);
-  자막그리기(el, 스타일(s.자막), 미리글[앱.폼.c.이름] || '이 가격 실화예요?', { px: s.자막크기, 비, 강조: [미리강조[앱.폼.c.이름] || '실화'] });
+  const 두 = s.자막줄 === '두줄', 예 = 미리두줄[앱.폼.c.이름] || 미리두줄.쇼핑;
+  자막그리기(el, 스타일(s.자막), 두 ? 예[0] : (미리글[앱.폼.c.이름] || '이 가격 실화예요?'), { px: s.자막크기, 비, 강조: [두 ? 예[1] : (미리강조[앱.폼.c.이름] || '실화')], 두줄: 두 });
   el.style.top = (s.자막위치 * 비) + 'px';
 }
 후처리.자막 = v => {
@@ -1032,7 +1046,7 @@ function 바뀜(y) { return y.글 !== y.원래 || y.크기 !== y.기본크기 ||
 function 편집그리기(v) {
   const 무대 = $('#편집무대', v.el); if (!무대 || !v.자료 || !v.자료.자막.length) return;
   const x = v.자료.자막[v.고른], 비 = 무대.clientWidth / 1080, el = $('#편집글', v.el);
-  자막그리기(el, 스타일(v.자료.스타일), x.글 || ' ', { px: x.크기, 비, 색: x.색 || null, 강조: x.강조, 크게: x.종류 === '큰글씨' });
+  자막그리기(el, 스타일(v.자료.스타일), x.글 || ' ', { px: x.크기, 비, 색: x.색 || null, 강조: x.강조, 크게: x.종류 === '큰글씨', 두줄: !!x.두줄 });
   el.style.top = (x.y * 비) + 'px';
   el.style.opacity = x.숨김 ? '.35' : '1';
 }
@@ -1158,6 +1172,7 @@ const 행동 = {
   },
   길이: t => { 앱.폼.설정.길이 = +t.dataset.v; 앱.폼.프리셋 = null; 나눔칠(t); },
   배경음모드: t => { 앱.폼.설정.배경음모드 = t.dataset.v; 나눔칠(t); setTimeout(() => 다시그리기(), 200); },
+  자막줄: t => { 앱.폼.설정.자막줄 = t.dataset.v; 앱.폼.프리셋 = null; 나눔칠(t); 자막무대그리기(); },
   목소리: () => 가기('목소리'),
   목소리고름: t => {
     앱.폼.설정.목소리 = t.dataset.n; 앱.폼.프리셋 = null;
