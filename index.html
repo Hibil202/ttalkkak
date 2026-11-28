@@ -413,7 +413,7 @@ body.시트열림 #토스트{bottom:auto;top:calc(env(safe-area-inset-top) + 58p
 <script>
 'use strict';
 /* ════════════════ 기본 ════════════════ */
-const 화면버전 = '2026-11-28-올림표시';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
+const 화면버전 = '2026-11-28-썸네일저장';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
 const 고정페이지 = location.hostname.endsWith('github.io');
 const 안전주소 = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/;
 let API = 고정페이지 ? '' : location.origin;
@@ -1712,12 +1712,24 @@ async function 저장하기(t, 종류, 형식) {
   if (미리 && 미리.파일) { try { await navigator.share({ files: [미리.파일] }); } catch (e) { if (e.name !== 'AbortError') 받기열기(파일주소 + '&dl=1'); } return; }
   if (!navigator.canShare) { 받기열기(파일주소 + '&dl=1'); return; }
   const 원래 = t.textContent; t.innerHTML = '<span class="돌이 작게"></span>';
+  // cache:'no-store' — 화면이 같은 주소를 영상 표지(poster)·<img>로 먼저 띄우면 폰이 그 저장본(다른 사이트 허용 표시 없음)을
+  // 다시 써서 fetch 가 'Failed to fetch' 로 막혔다(2026-11-28 고화질 완성 뒤 썸네일 저장 '받지 못했어요')
+  const 받아 = async u => { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw new Error('파일 ' + r.status); return r.blob(); };
+  let 쓸주소 = 파일주소, b;
+  try { b = await 받아(쓸주소); }
+  catch (e) {
+    try {                                              // 맥 주소가 바뀌었거나 서명이 낡았으면 새 주소로 한 번 더
+      await 주소다시(); const j2 = await api('jobs/' + j.id);
+      쓸주소 = 주소(j2.결과[키이름]) || 파일주소; b = await 받아(쓸주소);
+    } catch (e2) { b = null; }
+  }
+  if (!b) { t.textContent = 원래; 받기열기(쓸주소 + '&dl=1'); 토스트('바로 받지 못해 새 창으로 열었어요. 길게 눌러 저장해 주세요'); return; }
   try {
-    const b = await (await fetch(파일주소)).blob(), 파일 = new File([b], 파일이름, { type: 형식 });
-    if (!navigator.canShare({ files: [파일] })) { 받기열기(파일주소 + '&dl=1'); t.textContent = 원래; return; }
+    const 파일 = new File([b], 파일이름, { type: 형식 });
+    if (!navigator.canShare({ files: [파일] })) { 받기열기(쓸주소 + '&dl=1'); t.textContent = 원래; return; }
     저장중[파일주소] = { 파일 }; t.textContent = '눌러서 저장';
     try { await navigator.share({ files: [파일] }); t.textContent = 원래; } catch (e) { /* 아이폰은 한 번 더 눌러야 할 때가 있음 */ }
-  } catch (e) { t.textContent = 원래; 토스트('받지 못했어요'); }
+  } catch (e) { t.textContent = 원래; 받기열기(쓸주소 + '&dl=1'); }
 }
 
 document.addEventListener('click', e => {
