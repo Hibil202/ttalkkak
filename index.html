@@ -207,9 +207,33 @@ input[type=range].밀기::-moz-range-thumb{width:28px;height:28px;border:none;bo
 .자료 .빼기{position:absolute;top:5px;right:5px;width:22px;height:22px;border-radius:50%;border:none;background:rgba(0,0,0,.5);color:#fff;
   display:flex;align-items:center;justify-content:center;padding:0;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .자료 .영상표{position:absolute;left:6px;bottom:6px;height:18px;padding:1px 6px 0;border-radius:9px;background:rgba(0,0,0,.45);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:3px}
-.자료 .덮개{position:absolute;inset:0;background:rgba(0,0,0,.38);display:flex;align-items:center;justify-content:center;transition:opacity .3s}
-.자료 .덮개 svg circle{fill:none;stroke-width:3}
-.자료 .덮개 .틀{stroke:rgba(255,255,255,.3)}.자료 .덮개 .값{stroke:#fff;stroke-linecap:round;transition:stroke-dashoffset .4s linear}
+.자료 .덮개{position:absolute;inset:0;z-index:1;background:rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:opacity .3s}
+.자료 .덮개 svg circle{fill:none;stroke-width:3.5}
+.자료 .덮개 .틀{stroke:rgba(255,255,255,.28)}.자료 .덮개 .값{stroke:#fff;stroke-linecap:round;transition:stroke-dashoffset .4s linear}
+.자료 .고리안{position:relative;width:46px;height:46px}
+.자료 .고리안 svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.자료 .퍼{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 0 .7px;color:#fff;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.자료 .말{display:inline-flex;align-items:center;justify-content:center;height:20px;padding:0 8px;border-radius:10px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700;white-space:nowrap}
+.자료 .덮개[data-k="대기"]{background:rgba(0,0,0,.42)}
+.자료 .끝표{position:absolute;left:6px;top:6px;z-index:2;width:22px;height:22px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.25);animation:커짐 .3s var(--ease)}
+.자료 .빼기{z-index:3}
+.자료 .영상표{z-index:2}
+.올림판{background:var(--card);border-radius:16px;padding:13px 15px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px}
+.올림판 .윗줄{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:16px;font-weight:600;min-height:26px}
+.올림판 .윗줄 b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em;color:var(--accentText)}
+.올림판 .막대{height:8px;border-radius:4px;background:var(--fill);overflow:hidden;position:relative}
+.올림판 .막대 i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:4px;background:var(--accent);transition:width .5s var(--ease)}
+.올림판 .막대.모름 i{width:34%;animation:흐름 1.4s ease-in-out infinite}
+@keyframes 흐름{0%{transform:translateX(-105%)}100%{transform:translateX(300%)}}
+.올림판 small{font-size:13px;color:var(--sub);line-height:1.55;font-variant-numeric:tabular-nums}
+.올림판 .셈{display:flex;gap:6px;flex-wrap:wrap}
+.올림판 .셈 span{display:inline-flex;align-items:center;justify-content:center;height:24px;padding:1px 9px 0;border-radius:12px;background:var(--fill);font-size:12px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums}
+.올림판 .셈 span.파{background:var(--accentSoft);color:var(--accentText)}
+.올림판 .셈 span.초{background:var(--greenSoft);color:var(--green)}
+.올림판 .셈 span.빨{background:var(--redSoft);color:var(--red)}
+.올림판.끝 .윗줄{color:var(--green)}
+.올림판.끝 .막대 i{background:var(--green)}
+.올림줄{display:block;margin-top:4px;font-weight:600;font-variant-numeric:tabular-nums}
 .자료 .오류{position:absolute;inset:0;background:rgba(255,59,48,.78);color:#fff;font-size:11px;font-weight:600;line-height:1.3;padding:6px;display:flex;align-items:center;justify-content:center;text-align:center}
 .자료.준비{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--sub);font-size:11px;font-weight:500}
 .더하기{width:84px;height:112px;flex-shrink:0;border-radius:14px;border:none;background:var(--card);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;color:var(--blue);padding:0;transition:transform .15s}
@@ -389,7 +413,7 @@ body.시트열림 #토스트{bottom:auto;top:calc(env(safe-area-inset-top) + 58p
 <script>
 'use strict';
 /* ════════════════ 기본 ════════════════ */
-const 화면버전 = '2026-11-28-자동완성';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
+const 화면버전 = '2026-11-28-올림표시';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
 const 고정페이지 = location.hostname.endsWith('github.io');
 const 안전주소 = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/;
 let API = 고정페이지 ? '' : location.origin;
@@ -838,7 +862,8 @@ function 새폼(카테고리, 편집 = null) {
   <div class="묶음"><div class="머리">사진·영상${정보단추('자료')}<span class="오른" id="자료수">${자료수글()}</span></div>
     ${폼.자료.length || 폼.편집 || !아이폰 ? '' : `<div class="고르기안내">영상은 아이폰이 한 번 준비한 뒤 넘어와요. <b>체크는 한 번만</b> 눌러 주세요.</div>`}
     ${정보창('자료', '개수·용량 제한 없이 올릴 수 있어요. 긴 영상은 좋은 부분만 골라 써요. 아이폰은 웹 앱에 영상을 넘기기 전에 한 번 다시 저장해요(아이폰 규칙이라 건너뛸 수 없어요). 사진 위 작은 동그라미가 다 차면 저절로 넘어와요. 해상도는 그대로고, 4K 영상은 몇 초~1분 걸릴 수 있어요.' + (폼.편집 ? ' 설정 고치기에서는 자료를 바꿀 수 없어요.' : ''))}
-    <div class="자료줄" id="자료줄">${자료}</div></div>
+    <div class="자료줄" id="자료줄">${자료}</div>
+    <div class="올림판" id="올림판" style="display:none"></div></div>
   <div class="묶음"><div class="머리">내용</div><div class="판">${글칸}${링크}</div></div>
   <div class="묶음"><div class="머리">설명${정보단추('설명')}</div>${정보창('설명', '담고 싶은 내용·상황·말투를 마음껏 적어 주세요. 대본에 꼭 반영해요.')}
     <div class="설명판"><textarea class="글상자" ${글속성} data-설명 rows="3" placeholder="자유롭게 적어 주세요">${esc(폼.설명)}</textarea></div></div>
@@ -888,6 +913,7 @@ function 변환상태() {
 }
 후처리.만들기 = v => {
   $$('textarea.글상자', v.el).forEach(t => 늘이기(t, true));
+  올림판새로();
   if (앱.폼 && 앱.폼.편집) return;
   api('me').then(나 => {
     앱.나 = 나; const el = $('#시작안내', v.el); if (!el) return;
@@ -900,32 +926,94 @@ function 자료칸(x) {
   return `<div class="자료" id="자료_${x.lid}">${그림}${x.영상 ? `<span class="영상표">${아이콘.영상}영상</span>` : ''}${덮개글(x)}
     ${x.고정 ? '' : `<button class="빼기" data-act="자료빼기" data-lid="${x.lid}" aria-label="빼기">${아이콘.엑스}</button>`}</div>`;
 }
-function 덮개글(x) {
-  if (x.상태 === '오류') return `<div class="오류">${esc(x.오류 || '쓸 수 없음')}</div>`;
-  if (x.상태 === '올리는중' || x.상태 === '대기') {
-    const 퍼 = x.크기 ? x.받음 / x.크기 : 0, 둘레 = 2 * Math.PI * 14;
-    return `<div class="덮개"><svg width="36" height="36" viewBox="0 0 36 36" style="transform:rotate(-90deg)"><circle class="틀" cx="18" cy="18" r="14"/><circle class="값" cx="18" cy="18" r="14" stroke-dasharray="${둘레}" stroke-dashoffset="${둘레 * (1 - 퍼)}"/></svg></div>`;
-  }
+// 2026-11-28 사용자(여러 번): 작은 사진 위 동그라미만으로는 지금 올리는 중인지 티가 안 남 → 칸마다 글씨·퍼센트, 아래에 '몇 개 중 몇 개' 진행판
+function 칸상태(x) {
+  if (x.상태 === '오류') return '오류';
+  if (x.상태 === '대기') return '대기';
+  if (x.상태 === '올리는중') return x.크기 && x.받음 >= x.크기 ? '확인' : '올림';
+  if (x.상태 === '완료' && !x.고정) return '완료';
   return '';
 }
-function 전체진행() {
-  const xs = 앱.폼.자료.filter(x => x.크기), 합 = xs.reduce((a, x) => a + x.크기, 0), 받 = xs.reduce((a, x) => a + Math.min(x.받음, x.크기), 0);
-  return 합 ? Math.floor(100 * 받 / 합) : 0;
+const 칸둘레 = 2 * Math.PI * 19;
+function 덮개글(x) {
+  const k = 칸상태(x);
+  if (k === '오류') return `<div class="오류" data-k="오류">${esc(x.오류 || '쓸 수 없음')}</div>`;
+  if (k === '대기') return `<div class="덮개" data-k="대기"><span class="말">기다리는 중</span></div>`;
+  if (k === '확인') return `<div class="덮개" data-k="확인"><span class="돌이 흰"></span><span class="말">맥에서 확인</span></div>`;
+  if (k === '올림') {
+    const 퍼 = x.크기 ? Math.min(1, x.받음 / x.크기) : 0;
+    return `<div class="덮개" data-k="올림"><span class="고리안"><svg width="46" height="46" viewBox="0 0 46 46"><circle class="틀" cx="23" cy="23" r="19"/><circle class="값" cx="23" cy="23" r="19" stroke-dasharray="${칸둘레}" stroke-dashoffset="${칸둘레 * (1 - 퍼)}"/></svg><span class="퍼">${Math.floor(퍼 * 100)}%</span></span><span class="말">올리는 중</span></div>`;
+  }
+  if (k === '완료') return `<span class="끝표" data-k="완료">${아이콘.흰체크}</span>`;
+  return '';
 }
 function 자료새로() {
   if (!앱.폼) return;
   for (const x of 앱.폼.자료) {
     const el = document.getElementById('자료_' + x.lid); if (!el) continue;
-    const 덮 = $('.덮개, .오류', el), 새 = 덮개글(x);
-    if (덮 && 새 && 덮.classList.contains('덮개') && 새.includes('class="덮개"')) {
-      const c = $('.값', 덮); if (c) c.style.strokeDashoffset = 2 * Math.PI * 14 * (1 - (x.크기 ? x.받음 / x.크기 : 0));
-    } else if (덮) { if (새) 덮.outerHTML = 새; else { 덮.style.opacity = '0'; setTimeout(() => 덮.remove(), 300); } }
-    else if (새) el.insertAdjacentHTML('beforeend', 새);
+    const 지금칸 = $('[data-k]', el), k = 칸상태(x);
+    if (지금칸 && 지금칸.dataset.k === k) {
+      if (k === '올림') {
+        const 퍼 = x.크기 ? Math.min(1, x.받음 / x.크기) : 0;
+        const c = $('.값', 지금칸); if (c) c.style.strokeDashoffset = 칸둘레 * (1 - 퍼);
+        const t = $('.퍼', 지금칸); if (t) t.textContent = Math.floor(퍼 * 100) + '%';
+      }
+      continue;
+    }
+    if (지금칸) 지금칸.parentNode.removeChild(지금칸);
+    if (k) el.insertAdjacentHTML('beforeend', 덮개글(x));
   }
   const 단추 = document.getElementById('변환단추');
   if (단추 && !단추.querySelector('.돌이')) { const [글, 막] = 변환상태(); 단추.textContent = 글; 단추.disabled = 막; }
   const 수 = document.getElementById('자료수'); if (수) 수.textContent = 자료수글();
+  올림판새로();
 }
+function 크기글(b) { return b >= 1024 ** 3 ? (b / 1024 ** 3).toFixed(1) + 'GB' : Math.max(1, Math.round(b / 1024 ** 2)) + 'MB'; }
+function 남은시간글(초) { return 초 < 15 ? '곧 끝나요' : 초 < 60 ? `약 ${Math.ceil(초 / 10) * 10}초 남음` : `약 ${Math.round(초 / 60)}분 남음`; }
+// 올리는 속도(최근 20초): 남은 시간 계산용
+function 올림속도() {
+  const 지금때 = Date.now(), 표 = 올리개.표본;
+  if (!표.length || 지금때 - 표[표.length - 1][0] >= 1000) 표.push([지금때, 올리개.보낸]);
+  while (표.length > 2 && 지금때 - 표[0][0] > 20000) 표.shift();
+  const [t0, b0] = 표[0], [t1, b1] = 표[표.length - 1];
+  return t1 - t0 >= 3000 && b1 > b0 ? (b1 - b0) / ((t1 - t0) / 1000) : 0;
+}
+// 사진·영상 아래 진행판: '9개 중 4개 끝 · 2개 올리는 중 · 3개 기다림', 전체 %, 용량, 남은 시간
+function 올림판새로() {
+  const v = 지금(), 판 = v && v.이름 === '만들기' ? $('#올림판', v.el) : null;
+  const 폼 = 앱.폼;
+  if (!판 || !폼) return 올림판멈춤();
+  const xs = 폼.자료.filter(x => !x.고정 && x.상태 !== '취소');
+  if (폼.준비) {                                   // 아이폰이 고른 것을 아직 넘겨주지 않음(이때는 개수를 알 수 없음)
+    const 초 = Math.round((Date.now() - (폼.준비시작 || Date.now())) / 1000);
+    판.className = '올림판'; 판.style.display = '';
+    판.innerHTML = `<div class="윗줄"><span>아이폰이 사진·영상을 준비하는 중</span><b>${초}초</b></div><div class="막대 모름"><i></i></div>
+      <small>다 준비되면 여기에 개수와 진행률이 나와요. 영상이 많거나 4K면 1분쯤 걸려요${xs.length ? ` · 먼저 고른 ${xs.length}개는 아래 그대로` : ''}</small>`;
+    return 올림판켬();
+  }
+  if (!xs.length) { 판.style.display = 'none'; return 올림판멈춤(); }
+  const 셈 = { 완료: 0, 올림: 0, 확인: 0, 대기: 0, 오류: 0 };
+  xs.forEach(x => { const k = 칸상태(x) || '완료'; 셈[k]++; });
+  const 쓸것 = xs.filter(x => x.상태 !== '오류'), 합 = 쓸것.reduce((a, x) => a + (x.크기 || 0), 0),
+    받 = 쓸것.reduce((a, x) => a + Math.min(x.받음 || 0, x.크기 || 0), 0);
+  const 전체 = 쓸것.length, 끝 = 셈.완료, 퍼 = 합 ? Math.floor(100 * 받 / 합) : 100;
+  판.style.display = '';
+  if (끝 === 전체) {
+    판.className = '올림판 끝';
+    판.innerHTML = `<div class="윗줄"><span>${전체}개 모두 맥에 올라갔어요</span><b>✓</b></div><div class="막대"><i style="width:100%"></i></div>
+      ${셈.오류 ? `<div class="셈"><span class="빨">${셈.오류}개는 쓸 수 없어요 · 빼 주세요</span></div>` : ''}`;
+    return 올림판멈춤();
+  }
+  const 속도 = 올림속도(), 남은초 = 속도 ? (합 - 받) / 속도 + (셈.확인 + 셈.올림 + 셈.대기) * 2 : 0;
+  판.className = '올림판';
+  판.innerHTML = `<div class="윗줄"><span>${전체}개 중 ${끝}개 올라감</span><b>${퍼}%</b></div><div class="막대"><i style="width:${퍼}%"></i></div>
+    <div class="셈">${셈.올림 ? `<span class="파">지금 ${셈.올림}개 올리는 중</span>` : ''}${셈.확인 ? `<span class="파">${셈.확인}개 맥에서 확인 중</span>` : ''}${셈.대기 ? `<span>${셈.대기}개 기다림</span>` : ''}${끝 ? `<span class="초">${끝}개 끝</span>` : ''}${셈.오류 ? `<span class="빨">${셈.오류}개 쓸 수 없음</span>` : ''}</div>
+    <small>${전체 - 끝}개 남음 · ${크기글(받)} / ${크기글(합)}${속도 ? ' · ' + 남은시간글(남은초) : ''} · 변환을 먼저 눌러도 이어서 올려요</small>`;
+  올림판켬();
+}
+let 올림판시계 = 0;
+function 올림판켬() { if (!올림판시계) 올림판시계 = setInterval(올림판새로, 1000); }
+function 올림판멈춤() { if (올림판시계) { clearInterval(올림판시계); 올림판시계 = 0; } }
 const 저절로높이 = window.CSS && CSS.supports && CSS.supports('field-sizing', 'content');
 function 늘이기(t, 다시재기 = false) {
   if (저절로높이) return;                              // CSS 가 글에 맞춰 늘림(글자마다 높이를 건드리지 않음)
@@ -943,7 +1031,7 @@ async function 화면깨워두기(켬) {
   } catch (e) { 깨움잠금 = null; }
 }
 const 올리개 = {
-  도는수: 0, 최대: 2, 목록: [],
+  도는수: 0, 최대: 2, 목록: [], 보낸: 0, 표본: [],
   넣기(file) {
     const 영상 = (file.type || '').startsWith('video') || /\.(mov|mp4|m4v|avi|mkv|webm|3gp)$/i.test(file.name || '');
     const x = { lid: Math.random().toString(36).slice(2, 10), file, 이름: file.name || (영상 ? '영상.mov' : '사진.jpg'), 크기: file.size,
@@ -972,6 +1060,7 @@ const 올리개 = {
         if (x.받음 >= x.크기) { await this.확인(x); return; }
         const 끝 = Math.min(x.크기, x.받음 + x.조각);
         const r = await api(`uploads/${x.올림id}?at=${x.받음}`, { method: 'PUT', raw: x.file.slice(x.받음, 끝) });
+        if (r.받음 > x.받음) 올리개.보낸 += r.받음 - x.받음;
         x.받음 = r.받음; 쉼시간 = 1000; 실패수 = 0; 자료새로();
         if (r.상태 && r.상태 !== 'receiving') { await this.확인(x, r); return; }
       } catch (e) {
@@ -1013,7 +1102,7 @@ window.addEventListener('focus', () => {
   if (!고르는중 || !앱.폼) return;
   setTimeout(() => {
     if (!고르는중 || !앱.폼 || 지금().이름 !== '만들기') return;
-    앱.폼.준비 = true; 다시그리기();
+    앱.폼.준비 = true; 앱.폼.준비시작 = Date.now(); 다시그리기();
     setTimeout(() => { if (앱.폼 && 앱.폼.준비) { 앱.폼.준비 = false; 고르는중 = 0; 다시그리기(); } }, 180000);
   }, 700);
 });
@@ -1115,7 +1204,7 @@ function 진행화면(j) {
   if (j.상태 === 'stopped') 글 = `<div class="알림글 짧게">다시 시작하면 멈춘 단계부터 이어서 해요.</div>`;
   const o = j.올림, 여기서올림 = !!o && 여기서올리나(j);
   if (j.상태 === 'uploading') 글 = 여기서올림
-    ? `<div class="알림글 연 짧게"><b>다 올라갈 때까지만 열어 두세요</b>다 올라가면 홈으로 나가거나 앱을 닫아도 맥이 알아서 만들어요.</div>`
+    ? `<div class="알림글 연 짧게"><b>다 올라갈 때까지만 열어 두세요</b>다 올라가면 홈으로 나가거나 앱을 닫아도 맥이 알아서 만들어요.<span class="올림줄" id="올림줄">${esc(올림줄글(j))}</span></div>`
     : `<div class="알림글 짧게"><b>올리기가 멈췄어요</b>앱을 닫으면 올리던 사진·영상을 이어서 올릴 수 없어요. 다 올라온 ${o ? o.다 : 0}개만으로 만들 수 있어요.</div>`;
   const 올라온것만 = o && !여기서올림 && o.다 > 0 && ['uploading', 'failed'].includes(j.상태);
   if (j.상태 === 'running' || j.상태 === 'queued') 글 = `<div class="알림글 연 짧게"><b>홈으로 나가도 계속 만들어져요</b>다른 영상도 이어서 맡기면 차례대로 만들어요. 다 되면 알림을 보내요.</div>`;
@@ -1147,6 +1236,13 @@ function 완성화면(j) {
     <div class="판">${줄('제목', u.제목 || '', '제목')}${줄('설명', u.설명 || '', '설명')}${줄('태그', (u.태그 || []).join(', '), '태그')}${u.고정댓글 ? 줄('고정 댓글', u.고정댓글, '고정댓글') : ''}</div>
     <div class="${자막고치기단추(j) ? '둘' : ''}">${자막고치기단추(j) ? '<button class="보조 작게" data-act="자막편집">자막 고치기</button>' : ''}<button class="보조 작게" data-act="설정고치기">설정 바꾸기</button></div>`;
 }
+function 올림줄글(j) {
+  const o = j.올림; if (!o) return '';
+  const 여기 = 올리개.목록.filter(x => o.남은id.includes(x.올림id) && x.상태 !== '취소');
+  const 끝 = o.다 + 여기.filter(x => x.상태 === '완료').length;
+  const 남 = 여기.filter(x => x.상태 !== '완료' && x.상태 !== '오류'), 합 = 남.reduce((a, x) => a + x.크기, 0), 받 = 남.reduce((a, x) => a + Math.min(x.받음, x.크기), 0);
+  return `${o.전체}개 중 ${끝}개 올라감` + (남.length ? ` · 남은 ${남.length}개 ${합 ? Math.floor(100 * 받 / 합) : 0}% (${크기글(받)} / ${크기글(합)})` : '');
+}
 function 단계글꼴(상) { return 상 === '남음' ? 'color:var(--sub)' : 상 === '진행중' ? 'font-weight:600' : ''; }
 // 진행률은 서버 값 사이를 부드럽게 채운다(남은 시간에 맞춰 조금씩 오르고, 서버 값을 크게 앞지르지 않음)
 function 진행애니(v) {
@@ -1161,6 +1257,7 @@ function 진행애니(v) {
     const 보임 = Math.min(99, v.보임);
     const c = $('#진행고리 .값', v.el); if (c) c.style.strokeDashoffset = 2 * Math.PI * 64 * (1 - 보임 / 100);
     const 수 = $('#진행수', v.el); if (수) 수.textContent = Math.floor(보임);
+    const 줄 = $('#올림줄', v.el); if (줄) { const 글 = 올림줄글(j); if (줄.textContent !== 글) 줄.textContent = 글; }
   }, 120);
 }
 function 진행패치(v, j) {         // 같은 상태면 고리·숫자는 진행애니가, 글·점만 여기서 바꾼다(깜빡이지 않게)
@@ -1303,7 +1400,7 @@ async function 자막편집열기() {
     const 가족 = (나.링크들 || []).filter(x => x.이름 !== 나.이름).map(x => 복사줄(x.이름 + ' 전용 링크', x.주소)).join('');
     const 손님줄 = 손님들.map(u => `<div class="줄"><span>${esc(u.이름)}<small style="color:var(--sub);font-size:13px;margin-left:8px">${u.허락 ? '영상 ' + u.작업수 + '개' : '허락 기다리는 중'}</small></span>
       <span class="손님줄">${u.허락 ? '' : `<button class="작은단추" data-act="손님허락" data-n="${esc(u.이름)}">허락</button>`}<button class="작은단추 빨" data-act="손님끊기" data-n="${esc(u.이름)}">끊기</button></span></div>`).join('');
-    const 막힘 = 초.손님가능 ? '' : `<div class="알림글 짧게" style="margin-top:2px"><b>지금은 손님 영상을 만들 수 없어요</b>손님 영상은 Claude API 키로만 만들어요(Claude 구독은 본인만 쓸 수 있어요). 지금은 ${esc(초.막힌이유 || 'Claude API 키가 없어요')}. 그래서 초대 링크를 열어도 들어올 수 없어요.</div>`;
+    const 막힘 = 초.손님가능 ? '' : `<div class="알림글 짧게" style="margin-top:2px"><b>지금은 손님 영상을 만들 수 없어요</b>손님 영상은 Claude API 키로만 만들어요(Claude 구독은 본인만 쓸 수 있어요). 지금은 ${esc(초.막힌이유 || 'Claude API 키가 없어요')}. 그래서 초대 링크를 열어도 들어올 수 없어요. <b style="display:inline">아내(가족) 전용 링크는 상관없이 그대로 만들 수 있어요.</b></div>`;
     함께 = `<div class="묶음"><div class="머리">함께 쓰기</div><div class="판">
         <div class="줄"><span>초대 링크</span>${스위치('초대켬끔', 초.켬, '초대 링크')}</div>
         ${초.켬 && 초.주소 ? 복사줄('초대 링크 복사', 초.주소) : ''}
