@@ -67,8 +67,8 @@ input::placeholder,textarea::placeholder{color:var(--ph);opacity:1}
 /* ── 무대: 쪽(화면)이 겹겹이 쌓이고, 아이폰처럼 밀려 들어오고 나간다 */
 #무대{position:fixed;inset:0;overflow:hidden;background:var(--bg)}
 .쪽{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;background:var(--bg);-webkit-overflow-scrolling:touch;
-  overscroll-behavior-y:contain;will-change:transform}
-.쪽.움직임{transition:transform .46s var(--ease)}
+  overscroll-behavior-y:contain}
+.쪽.움직임{transition:transform .46s var(--ease);will-change:transform}   /* 움직이는 동안만(끝나면 입력칸이 보통 층에 있게 — 아이폰 키보드 자동완성) */
 .쪽 .안{max-width:600px;min-height:100%;margin:0 auto;padding:0 16px calc(env(safe-area-inset-bottom) + 20px);display:flex;flex-direction:column;gap:16px}
 .덮음{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .46s var(--ease);z-index:30}
 
@@ -112,7 +112,8 @@ button.줄:active{background:var(--fill2)}
 .줄 .값 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .줄 label,.줄>span:first-child{flex-shrink:0}
 .줄 input[type=text],.줄 input[type=url]{flex:1;min-width:0;border:none;outline:none;font-size:17px;text-align:right;background:transparent;color:var(--fg);padding:14px 0}
-.글상자{width:100%;border:none;outline:none;resize:none;background:transparent;font-size:17px;line-height:1.55;min-height:28px;overflow:hidden;padding:0}
+.글상자{width:100%;border:none;outline:none;resize:none;background:transparent;font-size:17px;line-height:1.55;min-height:28px;overflow:hidden;padding:0;field-sizing:content}
+.설명판 .글상자{min-height:79px}      /* 세 줄 높이(빈 곳을 눌러도 바로 입력) */
 .설명판{background:var(--card);border-radius:var(--r);padding:14px 16px;min-height:88px;box-shadow:var(--shadow)}
 
 /* ── 스위치·나눔단추·밀기 */
@@ -388,7 +389,7 @@ body.시트열림 #토스트{bottom:auto;top:calc(env(safe-area-inset-top) + 58p
 <script>
 'use strict';
 /* ════════════════ 기본 ════════════════ */
-const 화면버전 = '2026-11-28-검수수정';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
+const 화면버전 = '2026-11-28-자동완성';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
 const 고정페이지 = location.hostname.endsWith('github.io');
 const 안전주소 = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/;
 let API = 고정페이지 ? '' : location.origin;
@@ -401,6 +402,8 @@ const 앱 = { 설정표: null, 설정표때: 0, 나: null, 작업들: [], 프리
 const 아이폰 = /iPhone|iPad|iPod/.test(navigator.userAgent);
 const 홈화면앱 = () => window.navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
 const 쉼 = ms => new Promise(r => setTimeout(r, ms));
+// 아이폰 키보드 자동완성(추천 단어)·자동 수정을 분명히 켠다(2026-11-28 사용자: 설명란에서 자동완성이 안 뜸)
+const 글속성 = 'autocorrect="on" autocapitalize="sentences" spellcheck="true" autocomplete="on" lang="ko"';
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
@@ -530,7 +533,7 @@ function 가기(이름, 값 = {}, 애니 = true) {
   el.style.transform = 'translateX(0)';
   전.el.style.transform = 'translateX(-28%)';
   덮.style.opacity = '.12';
-  setTimeout(() => { el.classList.remove('움직임'); 전.el.classList.remove('움직임'); if (쌓임.includes(전) && 쌓임[쌓임.length - 1] !== 전) 전.el.style.visibility = 'hidden'; }, 480);
+  setTimeout(() => { el.classList.remove('움직임'); 전.el.classList.remove('움직임'); if (쌓임[쌓임.length - 1] === v) el.style.transform = ''; if (쌓임.includes(전) && 쌓임[쌓임.length - 1] !== 전) 전.el.style.visibility = 'hidden'; }, 480);
   return v;
 }
 function 뒤로(애니 = true) {
@@ -584,7 +587,7 @@ function 다시그리기(v = 지금(), 자리지킴 = true) {
     덮개(아래.el).style.transition = '';
     위.el.classList.add('움직임'); 아래.el.classList.add('움직임');
     위.el.style.transform = 'translateX(0)'; 아래.el.style.transform = 'translateX(-28%)'; 덮개(아래.el).style.opacity = '.12';
-    setTimeout(() => { 위.el.classList.remove('움직임'); 아래.el.classList.remove('움직임'); if (지금() === 위) 아래.el.style.visibility = 'hidden'; }, 480);
+    setTimeout(() => { 위.el.classList.remove('움직임'); 아래.el.classList.remove('움직임'); if (지금() === 위) { 아래.el.style.visibility = 'hidden'; 위.el.style.transform = ''; } }, 480);
   };
   document.addEventListener('touchend', e => {
     if (!시작) return;
@@ -821,7 +824,7 @@ function 새폼(카테고리, 편집 = null) {
   const 폼 = 앱.폼, c = 폼.c, s = 폼.설정, 손글씨 = c.화면 === '손글씨';
   const 자료 = 폼.자료.map(자료칸).join('') + (폼.준비 ? `<div class="자료 준비"><span class="돌이 작게"></span>불러오는 중</div>` : '') +
     (폼.편집 ? '' : `<button class="더하기" data-act="자료더하기" aria-label="사진·영상 넣기">${아이콘.더하기}</button>`);
-  const 글칸 = c.글칸.map(([이름, 예]) => `<label class="줄"><span>${esc(이름)}</span><input type="text" data-글="${esc(이름)}" value="${esc(폼.글[이름] || '')}" placeholder="${esc(예.replace(/^예:\s*/, ''))}" enterkeyhint="next"></label>`).join('');
+  const 글칸 = c.글칸.map(([이름, 예]) => `<label class="줄"><span>${esc(이름)}</span><input type="text" ${글속성} data-글="${esc(이름)}" value="${esc(폼.글[이름] || '')}" placeholder="${esc(예.replace(/^예:\s*/, ''))}" enterkeyhint="next"></label>`).join('');
   const 링크 = 폼.링크.map((u, i) => `<label class="줄"><span>링크</span><input type="url" inputmode="url" data-링크="${i}" value="${esc(u)}" placeholder="참고할 주소" autocapitalize="off" autocorrect="off"></label>`).join('');
   const 목 = (앱.설정표.목소리 || []).find(v => v.이름 === s.목소리) || {};
   // 2026-11-28 검수: 프리셋이 카테고리 구분 없이 다 보여 노트에서 쇼핑 설정이 들어가던 것 → 같은 카테고리(또는 카테고리 없는 것)만
@@ -838,7 +841,7 @@ function 새폼(카테고리, 편집 = null) {
     <div class="자료줄" id="자료줄">${자료}</div></div>
   <div class="묶음"><div class="머리">내용</div><div class="판">${글칸}${링크}</div></div>
   <div class="묶음"><div class="머리">설명${정보단추('설명')}</div>${정보창('설명', '담고 싶은 내용·상황·말투를 마음껏 적어 주세요. 대본에 꼭 반영해요.')}
-    <div class="설명판"><textarea class="글상자" data-설명 rows="3" placeholder="자유롭게 적어 주세요">${esc(폼.설명)}</textarea></div></div>
+    <div class="설명판"><textarea class="글상자" ${글속성} data-설명 rows="3" placeholder="자유롭게 적어 주세요">${esc(폼.설명)}</textarea></div></div>
   <div class="묶음"><div class="머리">설정</div><div class="판">
     <button class="줄" data-act="목소리"><span>목소리</span><span class="값"><span>${esc(목.느낌 || s.목소리 || '')}</span>${아이콘.다음}</span></button>
     <div class="칸"><span style="font-size:17px">길이</span>${나눔('길이', 앱.설정표.길이.map(n => [n, n + '초']), s.길이)}</div>
@@ -847,7 +850,7 @@ function 새폼(카테고리, 편집 = null) {
     <button class="줄" data-act="자막"><span>자막 모양</span><span class="값"><span id="자막요약">${esc(자막요약글(s))}</span>${아이콘.다음}</span></button>`}
     <div class="칸 배경음칸${s.배경음 ? '' : ' 꺼짐'}"><div class="칸머리"><span>배경음</span>${스위치('켜기', s.배경음, '배경음', 'data-k="배경음"')}</div>
       <div class="흐리게">${나눔('배경음모드', [['자동', '배경음 자동'], ['직접', '직접 적기']], s.배경음모드 === '직접' ? '직접' : '자동')}</div>
-      <div class="펼침 흐리게${s.배경음모드 === '직접' ? ' 열림' : ''}"><div><textarea class="글상자" data-설정="배경음요청" rows="1" placeholder="잔잔한 피아노, 카페 느낌">${esc(s.배경음요청 || '')}</textarea></div></div></div>
+      <div class="펼침 흐리게${s.배경음모드 === '직접' ? ' 열림' : ''}"><div><textarea class="글상자" ${글속성} data-설정="배경음요청" rows="1" placeholder="잔잔한 피아노, 카페 느낌">${esc(s.배경음요청 || '')}</textarea></div></div></div>
     <div class="줄"><span style="display:flex;align-items:center">효과음${정보단추('효과음')}</span>${스위치('켜기', s.효과음, '효과음', 'data-k="효과음"')}</div>
     ${손글씨 ? '' : `<div class="줄"><span style="display:flex;align-items:center">화면 효과${정보단추('효과')}</span>${스위치('켜기', s.효과, '화면 효과', 'data-k="효과"')}</div>
     <div class="줄"><span style="display:flex;align-items:center">원래 소리${정보단추('원래소리')}</span>${스위치('켜기', s.원래소리켬, '원래 소리', 'data-k="원래소리켬"')}</div>`}
@@ -884,7 +887,7 @@ function 변환상태() {
   return [폼.편집 ? '다시 만들기' : '변환', false];
 }
 후처리.만들기 = v => {
-  $$('textarea.글상자', v.el).forEach(늘이기);
+  $$('textarea.글상자', v.el).forEach(t => 늘이기(t, true));
   if (앱.폼 && 앱.폼.편집) return;
   api('me').then(나 => {
     앱.나 = 나; const el = $('#시작안내', v.el); if (!el) return;
@@ -923,7 +926,13 @@ function 자료새로() {
   if (단추 && !단추.querySelector('.돌이')) { const [글, 막] = 변환상태(); 단추.textContent = 글; 단추.disabled = 막; }
   const 수 = document.getElementById('자료수'); if (수) 수.textContent = 자료수글();
 }
-function 늘이기(t) { t.style.height = 'auto'; t.style.height = Math.max(28, t.scrollHeight) + 'px'; }
+const 저절로높이 = window.CSS && CSS.supports && CSS.supports('field-sizing', 'content');
+function 늘이기(t, 다시재기 = false) {
+  if (저절로높이) return;                              // CSS 가 글에 맞춰 늘림(글자마다 높이를 건드리지 않음)
+  if (다시재기) { t.style.height = 'auto'; t.style.height = Math.max(28, t.scrollHeight) + 'px'; return; }
+  if (t.scrollHeight > t.clientHeight + 1) t.style.height = t.scrollHeight + 'px';   // 입력 중엔 넘칠 때만 늘림
+}
+document.addEventListener('focusout', e => { const t = e.target; if (t && t.classList && t.classList.contains('글상자')) 늘이기(t, true); });
 
 /* ── 올리기: 8MB 조각, 끊기면 이어서, 크기·개수 제한 없음 ── */
 let 깨움잠금 = null;
@@ -1127,7 +1136,7 @@ function 검수화면(j) {
   return 막대(j.제목, '홈', '<button class="빨글" data-act="지우기">삭제</button>') + `<div class="영상틀 맞춤" style="${영상키}"><video src="${esc(주소(j.결과.저화질))}" controls playsinline preload="metadata" poster="${esc(주소(j.결과.썸네일 || j.썸))}"></video></div>
     <div class="${자막단추 ? '넷' : '셋'}">${자막단추 ? '<button class="보조" data-act="자막편집">자막 고치기</button>' : ''}<button class="보조 작게" data-act="설정고치기">설정 바꾸기</button><button class="보조 작게" data-act="제목설명">제목·설명</button><button class="보조 작게" data-act="저화질저장">저화질 저장</button></div>
     ${숫자 ? `<button class="숫자줄" data-act="숫자보기">확인 안 된 숫자가 ${숫자}개 있어요 · 보기</button>` : ''}
-    <div class="고칠줄"><textarea class="글상자" id="고칠점" rows="1" placeholder="고칠 점(말·내용): 첫 문장 더 짧게"></textarea><button class="보조" data-act="고쳐다시">다시 만들기</button></div>
+    <div class="고칠줄"><textarea class="글상자" ${글속성} id="고칠점" rows="1" placeholder="고칠 점(말·내용): 첫 문장 더 짧게"></textarea><button class="보조" data-act="고쳐다시">다시 만들기</button></div>
     <div class="아래바" style="margin-top:auto"><button class="단추" data-act="좋아요">좋아요 · 고화질로 만들기</button></div>`;
 }
 function 완성화면(j) {
@@ -1229,7 +1238,7 @@ const 색표 = [['', '기본'], ['#FFFFFF', '흰색'], ['#FFD43B', '노랑'], ['
     <div class="무대띠"><div class="화면틀" id="편집무대"><img class="바탕" id="편집바탕" alt="" style="opacity:0"><span class="돌이 흰" id="편집돌이"></span><div class="안내선"></div><div class="자막 선택" id="편집글"></div></div></div>
     <div class="자막띠" id="자막띠">${칩}</div>
     <div class="판">
-      <div class="칸"><input class="입력" id="자막입력" value="${esc(x.글.replace(/\n/g, ' '))}" maxlength="40" enterkeyhint="done" aria-label="자막 글"></div>
+      <div class="칸"><input class="입력" ${글속성} id="자막입력" value="${esc(x.글.replace(/\n/g, ' '))}" maxlength="40" enterkeyhint="done" aria-label="자막 글"></div>
       <div class="칸"><div class="밀기머리"><span>크기</span><b id="값_편집크기">${크기표시(x.크기, x.기본크기)}</b></div>
         <div class="밀기줄">${아이콘.작은글}${밀기('편집크기', x.크기, 24, 200)}${아이콘.큰글}</div></div>
       <div class="칸"><span style="font-size:17px">색</span><div class="색들">${색}</div></div>
@@ -1457,7 +1466,7 @@ const 행동 = {
     자막무대그리기();
   },
   프리셋적용: t => { const p = 앱.프리셋.find(x => x.이름 === t.dataset.n); if (!p) return; Object.assign(앱.폼.설정, p.설정); 앱.폼.프리셋 = p.이름; 다시그리기(); 토스트(`'${p.이름}' 불러왔어요`); },
-  프리셋저장: () => 시트('프리셋 저장', `<input class="입력" placeholder="이름 (예: 아내 쇼핑)" maxlength="30" value="${esc(앱.폼.프리셋 || '')}">`, '저장', async 창 => {
+  프리셋저장: () => 시트('프리셋 저장', `<input class="입력" ${글속성} placeholder="이름 (예: 아내 쇼핑)" maxlength="30" value="${esc(앱.폼.프리셋 || '')}">`, '저장', async 창 => {
     const 이름 = $('input', 창).value.trim(); if (!이름) { 토스트('이름을 적어 주세요'); return false; }
     try { await api('presets', { method: 'POST', body: { 이름, 카테고리: 앱.폼.카테고리, 설정: 앱.폼.설정 } }); await 프리셋받기(); 앱.폼.프리셋 = 이름; 다시그리기(); 토스트('저장했어요'); }
     catch (e) { 토스트(e.message); return false; }
