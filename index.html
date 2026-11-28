@@ -139,7 +139,9 @@ input[type=range].밀기::-moz-range-thumb{width:28px;height:28px;border:none;bo
 .행앞{position:relative;z-index:1;display:flex;align-items:center;gap:12px;min-height:72px;padding:10px 14px;background:var(--card);
   width:100%;border:none;text-align:left;touch-action:pan-y;transition:transform .32s var(--ease)}
 .행앞.끌림{transition:none}
-.썸{width:52px;height:52px;border-radius:12px;object-fit:cover;background:var(--fill);flex-shrink:0}
+.썸{position:relative;width:52px;height:52px;border-radius:12px;overflow:hidden;flex-shrink:0;background:var(--t,var(--fill));color:var(--c,var(--sub));
+  display:flex;align-items:center;justify-content:center}
+.썸 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .행앞 .글{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .행앞 .글 b{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .행앞 .글 small{font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -605,8 +607,12 @@ function 작업줄(j) {
   const 빛 = ['running', 'uploading'].includes(j.상태) ? ' class="빛"' : '';
   const 멈춤 = ['running', 'queued', 'waiting', 'uploading'].includes(j.상태) ? `<button class="멈춤" data-act="줄멈춤" data-id="${j.id}">멈추기</button>` : '';
   return `<div class="행" data-id="${j.id}"><div class="행뒤">${멈춤}<button class="삭제" data-act="줄삭제" data-id="${j.id}">삭제</button></div>
-    <button class="행앞" data-act="작업열기" data-id="${j.id}"><img class="썸" src="${esc(주소(j.썸))}" alt="" onerror="this.style.visibility='hidden'">
+    <button class="행앞" data-act="작업열기" data-id="${j.id}">${썸틀(j)}
     <span class="글"><b>${esc(j.제목)}</b><small${빛}>${esc(아래)}</small></span>${오른}</button></div>`;
+}
+function 썸틀(j) {                 // 썸네일이 없거나 못 불러오면 카테고리 색 상징이 보임
+  const k = 카드꼴[j.카테고리] || 카드꼴.쇼핑;
+  return `<span class="썸" style="--c:${k.c};--t:${k.t}">${k.그림}${j.썸 ? `<img src="${esc(주소(j.썸))}" alt="" onerror="this.remove()">` : ''}</span>`;
 }
 function 날짜글(iso) {
   try { const d = new Date(iso), 오늘 = new Date();
