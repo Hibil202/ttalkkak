@@ -16,176 +16,286 @@
 <link rel="icon" href="아이콘_180.png">
 <title>딸깍</title>
 <style>
-:root{--bg:#F2F2F7;--card:#FFFFFF;--fg:#1C1C1E;--sub:#6C6C70;--sub2:#8E8E93;--line:#E5E5EA;--blue:#007AFF;--green:#34C759;
-  --red:#FF3B30;--orange:#FF9500;--seg:#EEEEF0;--segOn:#FFFFFF;--btn:#1C1C1E;--btnFg:#FFFFFF;--fill:#F2F2F7;--track:#E9E9EB;
-  --shadow:0 6px 20px rgba(0,0,0,.08);--warn:#FFF6E5;--warnFg:#8A5A00}
-@media (prefers-color-scheme: dark){:root{--bg:#000000;--card:#1C1C1E;--fg:#F5F5F7;--sub:#98989F;--sub2:#8E8E93;--line:#38383A;
-  --blue:#0A84FF;--green:#30D158;--red:#FF453A;--orange:#FF9F0A;--seg:#2C2C2E;--segOn:#636366;--btn:#F5F5F7;--btnFg:#000000;
-  --fill:#2C2C2E;--track:#39393D;--shadow:0 6px 20px rgba(0,0,0,.5);--warn:#3A2E14;--warnFg:#FFD38A}}
+:root{
+  --bg:#F2F2F7;--card:#FFFFFF;--fg:#1C1C1E;--sub:#8A8A8E;--sub2:#AEAEB2;--ph:#C7C7CC;--line:rgba(60,60,67,.13);
+  --blue:#007AFF;--green:#34C759;--red:#FF3B30;--orange:#FF9500;--fill:rgba(118,118,128,.12);--fill2:rgba(118,118,128,.07);
+  --btn:#1C1C1E;--btnFg:#FFFFFF;--bar:rgba(242,242,247,.78);--sheet:#FFFFFF;--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);
+  --ease:cubic-bezier(.32,.72,0,1);--warn:#FFF4E0;--warnFg:#8A5300;--r:18px;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#000000;--card:#1C1C1E;--fg:#F5F5F7;--sub:#8D8D93;--sub2:#636366;--ph:#4A4A4E;--line:rgba(84,84,88,.55);
+  --blue:#0A84FF;--green:#30D158;--red:#FF453A;--orange:#FF9F0A;--fill:rgba(118,118,128,.24);--fill2:rgba(118,118,128,.14);
+  --btn:#F5F5F7;--btnFg:#000000;--bar:rgba(0,0,0,.72);--sheet:#1C1C1E;--shadow:none;--warn:#33270F;--warnFg:#FFCF7A;
+}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
-  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
-button,input,textarea{font-family:inherit;color:inherit}
-button{cursor:pointer}
-#앱{max-width:560px;margin:0 auto;min-height:100vh;padding:calc(env(safe-area-inset-top) + 8px) 16px calc(env(safe-area-inset-bottom) + 32px);
-  display:flex;flex-direction:column;gap:20px}
-.가운데{display:flex;align-items:center;justify-content:center}
-/* 위 막대 */
-.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:44px;position:sticky;top:0;z-index:5;
-  background:var(--bg);margin:0 -16px;padding:4px 8px}
-.nav .뒤{justify-self:start;display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:0 8px;border:none;background:none;
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;letter-spacing:-.01em}
+button,input,textarea{font-family:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;-webkit-user-select:none;user-select:none}
+input::placeholder,textarea::placeholder{color:var(--ph);opacity:1}
+
+/* ── 무대: 쪽(화면)이 겹겹이 쌓이고, 아이폰처럼 밀려 들어오고 나간다 */
+#무대{position:fixed;inset:0;overflow:hidden;background:var(--bg)}
+.쪽{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;background:var(--bg);-webkit-overflow-scrolling:touch;
+  overscroll-behavior-y:contain;will-change:transform}
+.쪽.움직임{transition:transform .46s var(--ease)}
+.쪽 .안{max-width:600px;margin:0 auto;padding:0 16px calc(env(safe-area-inset-bottom) + 28px);display:flex;flex-direction:column;gap:22px}
+.덮음{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .46s var(--ease);z-index:30}
+
+/* ── 위 막대(반투명, 스크롤하면 얇은 선) */
+.바{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  padding:calc(env(safe-area-inset-top) + 4px) 6px 4px;min-height:calc(env(safe-area-inset-top) + 50px);
+  background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+  margin:0 -16px;border-bottom:.5px solid transparent;transition:border-color .2s}
+.바.선{border-bottom-color:var(--line)}
+.바 .뒤{justify-self:start;display:inline-flex;align-items:center;gap:5px;height:44px;padding:0 10px 0 8px;border:none;background:none;
   font-size:17px;color:var(--blue)}
-.nav .제목{font-size:17px;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56vw}
-.nav .오른{justify-self:end}
-.큰제목{display:flex;align-items:center;justify-content:space-between;padding:6px 4px 0}
-.큰제목 h1{margin:0;font-size:34px;font-weight:900;letter-spacing:-.8px}
-.칩{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 12px;border-radius:999px;background:var(--seg);
-  font-size:13px;font-weight:500;color:var(--sub);border:none}
-.동그란{width:36px;height:36px;border-radius:50%;border:none;background:var(--seg);display:inline-flex;align-items:center;justify-content:center;padding:0;color:var(--fg)}
-/* 묶음 */
-.sec{display:flex;flex-direction:column;gap:8px}
-.sec-h{display:flex;align-items:center;gap:4px;padding:0 4px;min-height:24px;font-size:13px;font-weight:500;color:var(--sub)}
-.sec-h .오른{margin-left:auto;font-weight:400;color:var(--sub2)}
-.정보{width:28px;height:28px;border-radius:50%;border:none;background:none;display:inline-flex;align-items:center;justify-content:center;padding:0;color:var(--sub2)}
-.정보창{background:var(--card);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.55;color:var(--sub);box-shadow:var(--shadow)}
-.group{display:flex;flex-direction:column;background:var(--card);border-radius:14px;overflow:hidden}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:0 16px;position:relative;
-  border:none;background:none;width:100%;text-align:left;font-size:16px}
-.row+.row::before,.row+.블록::before,.블록+.row::before,.블록+.블록::before{content:"";position:absolute;left:16px;right:0;top:0;border-top:.5px solid var(--line)}
-.블록{display:flex;flex-direction:column;gap:10px;padding:12px 16px 14px;position:relative}
-.row .값{display:inline-flex;align-items:center;gap:6px;color:var(--sub2);font-size:16px;min-width:0}
-.row .값 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row label{flex-shrink:0}
-.row input[type=text],.row input[type=url]{flex:1;min-width:0;border:none;outline:none;font-size:16px;text-align:right;background:transparent;color:var(--sub);padding:12px 0}
-.글상자{width:100%;border:none;outline:none;resize:none;background:var(--fill);border-radius:10px;padding:10px 12px;font-size:16px;line-height:1.5;min-height:46px;overflow:hidden}
-.설명칸{background:var(--card);border-radius:14px;padding:12px 16px;min-height:96px}
-/* 스위치 */
-.sw{position:relative;width:51px;height:31px;border-radius:999px;border:none;padding:0;flex-shrink:0;background:var(--track);transition:background .2s}
+.바 .뒤:active{opacity:.4}
+.바 .제목{font-size:17px;font-weight:600;max-width:58vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.바 .오른{justify-self:end;padding-right:8px}
+.큰제목{display:flex;align-items:flex-end;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 18px) 4px 2px}
+.큰제목 h1{margin:0;font-size:34px;font-weight:700;letter-spacing:-.025em;line-height:1.05}
+.동글{width:38px;height:38px;border-radius:50%;border:none;background:var(--fill);display:inline-flex;align-items:center;justify-content:center;padding:0;color:var(--fg);transition:transform .15s,opacity .15s}
+.동글:active{transform:scale(.92);opacity:.7}
+
+/* ── 묶음·줄 */
+.묶음{display:flex;flex-direction:column;gap:8px}
+.머리{display:flex;align-items:center;gap:2px;padding:0 6px;min-height:22px;font-size:13px;font-weight:500;color:var(--sub)}
+.머리 .오른{margin-left:auto;font-weight:400}
+.정보{width:26px;height:26px;border-radius:50%;border:none;background:none;display:inline-flex;align-items:center;justify-content:center;padding:0;color:var(--sub2)}
+.정보창{font-size:14px;line-height:1.6;color:var(--sub);padding:2px 6px 0;animation:나타남 .3s var(--ease)}
+@keyframes 나타남{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.판{display:flex;flex-direction:column;background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.줄{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 16px;position:relative;
+  border:none;background:none;width:100%;text-align:left;font-size:17px}
+button.줄:active{background:var(--fill2)}
+.줄+.줄::before,.줄+.칸::before,.칸+.줄::before,.칸+.칸::before{content:"";position:absolute;left:16px;right:0;top:0;border-top:.5px solid var(--line)}
+.칸{display:flex;flex-direction:column;gap:12px;padding:14px 16px 16px;position:relative}
+.줄 .값{display:inline-flex;align-items:center;gap:8px;color:var(--sub);font-size:17px;min-width:0}
+.줄 .값 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.줄 label,.줄>span:first-child{flex-shrink:0}
+.줄 input[type=text],.줄 input[type=url]{flex:1;min-width:0;border:none;outline:none;font-size:17px;text-align:right;background:transparent;color:var(--fg);padding:14px 0}
+.글상자{width:100%;border:none;outline:none;resize:none;background:transparent;font-size:17px;line-height:1.55;min-height:28px;overflow:hidden;padding:0}
+.설명판{background:var(--card);border-radius:var(--r);padding:14px 16px;min-height:110px;box-shadow:var(--shadow)}
+
+/* ── 스위치·나눔단추·밀기 */
+.sw{position:relative;width:51px;height:31px;border-radius:999px;border:none;padding:0;flex-shrink:0;background:var(--fill);transition:background .25s var(--ease)}
 .sw[aria-checked=true]{background:var(--green)}
-.sw i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:left .2s}
-.sw[aria-checked=true] i{left:22px}
-/* 나눔 단추 */
-.seg{display:grid;gap:2px;background:var(--seg);border-radius:9px;padding:2px}
-.seg button{height:32px;border:none;border-radius:7px;font-size:14px;font-weight:500;background:transparent;display:flex;align-items:center;justify-content:center;padding:0}
-.seg button[aria-pressed=true]{font-weight:700;background:var(--segOn);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-/* 단추 */
-.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:16px;border:none;background:var(--btn);color:var(--btnFg);
-  font-size:18px;font-weight:700;width:100%;padding:0 16px}
-.btn[disabled]{opacity:.35}
-.btn2{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;border:none;background:var(--card);color:var(--blue);
-  font-size:16px;font-weight:600;width:100%;padding:0 12px}
-.btn2.빨강{color:var(--red)}
+.sw i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.16);transition:transform .3s var(--ease)}
+.sw[aria-checked=true] i{transform:translateX(20px)}
+.seg{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--fill);border-radius:10px;padding:2px;isolation:isolate}
+.seg .표{position:absolute;top:2px;bottom:2px;left:2px;width:calc((100% - 4px) / var(--n));border-radius:8px;background:var(--card);
+  box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04);transform:translateX(calc(100% * var(--i)));transition:transform .32s var(--ease);z-index:-1}
+@media (prefers-color-scheme: dark){.seg .표{background:#636366}}
+.seg button{height:32px;border:none;background:transparent;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center;padding:1px 0 0}
+.seg button[aria-pressed=true]{font-weight:600}
+input[type=range].밀기{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:0;touch-action:pan-y}
+input[type=range].밀기::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--blue) var(--p,50%),var(--fill) var(--p,50%))}
+input[type=range].밀기::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;margin-top:-12px;
+  box-shadow:0 .5px 4px rgba(0,0,0,.12),0 6px 13px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
+input[type=range].밀기::-moz-range-track{height:4px;border-radius:2px;background:var(--fill)}
+input[type=range].밀기::-moz-range-progress{height:4px;border-radius:2px;background:var(--blue)}
+input[type=range].밀기::-moz-range-thumb{width:28px;height:28px;border:none;border-radius:50%;background:#fff;box-shadow:0 6px 13px rgba(0,0,0,.12)}
+.밀기줄{display:grid;grid-template-columns:22px 1fr 22px;align-items:center;gap:10px;color:var(--sub2)}
+.밀기줄>svg{justify-self:center}
+.밀기머리{display:flex;justify-content:space-between;align-items:baseline;font-size:17px}
+.밀기머리 b{font-size:15px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums}
+
+/* ── 단추 */
+.단추{display:flex;align-items:center;justify-content:center;gap:8px;height:56px;border-radius:var(--r);border:none;background:var(--btn);color:var(--btnFg);
+  font-size:17px;font-weight:600;width:100%;padding:1px 18px 0;transition:transform .15s var(--ease),opacity .2s}
+.단추:active{transform:scale(.98)}
+.단추[disabled]{opacity:.28}
+.보조{display:flex;align-items:center;justify-content:center;gap:6px;height:50px;border-radius:16px;border:none;background:var(--card);color:var(--blue);
+  font-size:16px;font-weight:600;width:100%;padding:1.5px 12px 0;box-shadow:var(--shadow);transition:transform .15s var(--ease)}
+.보조:active{transform:scale(.97)}
+.보조.빨{color:var(--red)}
+.보조.투명{background:transparent;box-shadow:none}
 .둘{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.칩줄{display:flex;gap:8px;flex-wrap:wrap}
-.프리셋{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 14px;border-radius:999px;border:none;font-size:14px;font-weight:500;background:var(--card)}
-.프리셋.켬{background:var(--btn);color:var(--btnFg)}
-.프리셋.점선{background:transparent;border:1px dashed var(--sub2);color:var(--blue)}
-/* 카테고리 */
+.아래바{position:sticky;bottom:0;z-index:15;margin:0 -16px;padding:14px 16px calc(env(safe-area-inset-bottom) + 14px);
+  background:linear-gradient(to top,var(--bg) 62%,rgba(0,0,0,0))}
+@media (prefers-color-scheme: light){.아래바{background:linear-gradient(to top,var(--bg) 62%,rgba(242,242,247,0))}}
+.칩들{display:flex;gap:8px;flex-wrap:wrap}
+.칩{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:1px 15px 0;border-radius:999px;border:none;font-size:15px;font-weight:500;
+  background:var(--card);box-shadow:var(--shadow);transition:transform .15s var(--ease),background .2s}
+.칩:active{transform:scale(.95)}
+.칩.켬{background:var(--btn);color:var(--btnFg)}
+.칩.점선{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--blue)}
+.작은칩{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:1px 11px 0;border-radius:999px;background:var(--fill);font-size:13px;font-weight:500;color:var(--sub)}
+
+/* ── 홈 */
 .카드판{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.카드{position:relative;display:block;height:150px;border-radius:20px;overflow:hidden;background:#000;border:none;padding:0}
-.카드 img{width:100%;height:100%;object-fit:cover;display:block;opacity:.86}
-.카드 span{position:absolute;left:14px;bottom:12px;font-size:20px;font-weight:700;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.55)}
-.카드.넓게{grid-column:span 2;height:96px}
-/* 작업 줄 */
-.작업줄{display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 12px 8px 12px;border:none;background:none;width:100%;text-align:left;position:relative}
-.작업줄+.작업줄::before{content:"";position:absolute;left:68px;right:0;top:0;border-top:.5px solid var(--line)}
-.작업줄 .썸{width:44px;height:44px;border-radius:10px;object-fit:cover;background:var(--fill);flex-shrink:0}
-.작업줄 .글{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.작업줄 .글 b{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.작업줄 .글 small{font-size:13px;color:var(--sub2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.배지{display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;flex-shrink:0}
-.배지.검{background:var(--btn);color:var(--btnFg)}
-.배지.초{background:var(--green);color:#fff}
-.배지.빨{background:var(--red);color:#fff}
-.배지.회{background:var(--seg);color:var(--sub)}
-.퍼센트{font-size:14px;font-weight:600;color:var(--sub);flex-shrink:0;min-width:40px;text-align:right}
-.빈줄{padding:18px 16px;font-size:15px;color:var(--sub2);text-align:center}
-/* 자료 줄 */
-.자료줄{display:flex;gap:8px;overflow-x:auto;background:var(--card);border-radius:14px;padding:12px;scrollbar-width:none}
+.카드{position:relative;display:block;height:172px;border-radius:24px;overflow:hidden;background:#111;border:none;padding:0;box-shadow:var(--shadow);transition:transform .2s var(--ease)}
+.카드:active{transform:scale(.97)}
+.카드 img{width:100%;height:100%;object-fit:cover;display:block}
+.카드::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.5),rgba(0,0,0,0) 55%)}
+.카드 span{position:absolute;left:16px;bottom:13px;z-index:1;font-size:21px;font-weight:700;color:#fff;letter-spacing:-.02em}
+.카드.밝은{background:#FAF6EC}
+.카드.밝은::after{display:none}
+.카드.밝은 span{color:#1C1C1E}
+.행{position:relative;overflow:hidden}
+.행+.행::before{content:"";position:absolute;left:80px;right:0;top:0;border-top:.5px solid var(--line);z-index:2}
+.행뒤{position:absolute;top:0;bottom:0;right:0;display:flex}
+.행뒤 button{width:78px;border:none;color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;padding:1px 0 0}
+.행뒤 .멈춤{background:var(--orange)}.행뒤 .삭제{background:var(--red)}
+.행앞{position:relative;z-index:1;display:flex;align-items:center;gap:12px;min-height:72px;padding:10px 14px;background:var(--card);
+  width:100%;border:none;text-align:left;touch-action:pan-y;transition:transform .32s var(--ease)}
+.행앞.끌림{transition:none}
+.썸{width:52px;height:52px;border-radius:12px;object-fit:cover;background:var(--fill);flex-shrink:0}
+.행앞 .글{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.행앞 .글 b{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.행앞 .글 small{font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.알약{display:inline-flex;align-items:center;justify-content:center;height:26px;padding:1px 10px 0;border-radius:999px;font-size:12px;font-weight:600;flex-shrink:0}
+.알약.검{background:var(--btn);color:var(--btnFg)}.알약.초{background:rgba(52,199,89,.15);color:var(--green)}
+.알약.빨{background:rgba(255,59,48,.12);color:var(--red)}.알약.회{background:var(--fill);color:var(--sub)}
+.빈{padding:26px 16px;font-size:15px;color:var(--sub);text-align:center;line-height:1.6}
+.작은고리{width:30px;height:30px;flex-shrink:0}
+.작은고리 circle{fill:none;stroke-width:3}
+.작은고리 .틀{stroke:var(--fill)}
+.작은고리 .값{stroke:var(--fg);stroke-linecap:round;transition:stroke-dashoffset .8s var(--ease)}
+
+/* ── 자료 */
+.자료줄{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px;scrollbar-width:none;scroll-snap-type:x proximity}
 .자료줄::-webkit-scrollbar{display:none}
-.자료{position:relative;width:68px;height:90px;border-radius:10px;overflow:hidden;flex-shrink:0;background:var(--fill)}
+.자료{position:relative;width:84px;height:112px;border-radius:14px;overflow:hidden;flex-shrink:0;background:var(--fill);scroll-snap-align:start;animation:커짐 .35s var(--ease)}
+@keyframes 커짐{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
 .자료 img,.자료 video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.자료 .빼기{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;border:none;background:rgba(0,0,0,.55);color:#fff;
-  display:flex;align-items:center;justify-content:center;padding:0}
-.자료 .영상표{position:absolute;left:5px;bottom:5px;width:18px;height:18px;border-radius:50%;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
-.자료 .덮개{position:absolute;inset:0;background:rgba(0,0,0,.42);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700}
-.자료 .덮개.빨{background:rgba(255,59,48,.72);text-align:center;padding:4px;line-height:1.25}
-.더하기{width:68px;height:90px;flex-shrink:0;border-radius:10px;border:none;background:var(--fill);display:flex;align-items:center;justify-content:center;color:var(--blue);font-size:30px;padding:0}
-/* 목소리 */
-.목줄{display:flex;align-items:center;gap:12px;padding:0 12px 0 16px;min-height:56px;position:relative}
-.목줄+.목줄::before{content:"";position:absolute;left:64px;right:0;top:0;border-top:.5px solid var(--line)}
-.목줄 .고름{flex:1;min-height:56px;border:none;background:none;display:flex;align-items:center;justify-content:space-between;padding:0;text-align:left}
-.목줄 .이름들{display:flex;flex-direction:column;gap:1px}
-.목줄 .이름들 b{font-size:16px;font-weight:400}
-.목줄 .이름들 small{font-size:12px;color:var(--sub2)}
-.추천{display:inline-flex;align-items:center;justify-content:center;height:20px;padding:0 7px;border-radius:999px;background:var(--seg);font-size:11px;font-weight:600;color:var(--sub);margin-left:6px;vertical-align:1px}
-/* 자막 화면 */
-.폰틀{align-self:center;width:min(62vw,250px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#111;position:relative;box-shadow:var(--shadow)}
-.폰틀 img{width:100%;height:100%;object-fit:cover;display:block}
-.폰틀 .불러옴{position:absolute;right:8px;top:8px;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.7);opacity:0;transition:opacity .2s}
-.폰틀 .불러옴.켬{opacity:1}
-.밀기줄{display:flex;align-items:center;gap:10px}
-.밀기줄 input[type=range]{flex:1;accent-color:var(--blue);height:28px}
-.수{min-width:44px;text-align:center;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
-.작은동{width:32px;height:32px;border-radius:50%;border:none;background:var(--fill);display:flex;align-items:center;justify-content:center;padding:0;font-size:20px;line-height:1;color:var(--fg)}
-.스타일판{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.스타일칸{display:flex;flex-direction:column;padding:0;border-radius:14px;overflow:hidden;background:var(--card);border:2.5px solid transparent;text-align:left}
-.스타일칸[aria-pressed=true]{border-color:var(--blue)}
-.스타일칸 img{width:100%;height:132px;object-fit:cover;display:block;background:var(--fill)}
-.스타일칸 span{display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 12px;font-size:14px;font-weight:700}
-/* 작업 화면 */
-.큰수{font-size:44px;font-weight:900;letter-spacing:-1px;text-align:center}
-.막대{width:100%;height:8px;border-radius:999px;background:var(--seg);overflow:hidden}
-.막대 i{display:block;height:8px;border-radius:999px;background:var(--btn);transition:width .6s}
-.흐림{font-size:14px;color:var(--sub);text-align:center}
-.단계{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 16px;position:relative;font-size:16px}
-.단계+.단계::before{content:"";position:absolute;left:52px;right:0;top:0;border-top:.5px solid var(--line)}
-.점{width:24px;height:24px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.자료 .빼기{position:absolute;top:5px;right:5px;width:22px;height:22px;border-radius:50%;border:none;background:rgba(0,0,0,.5);color:#fff;
+  display:flex;align-items:center;justify-content:center;padding:0;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.자료 .영상표{position:absolute;left:6px;bottom:6px;height:18px;padding:1px 6px 0;border-radius:9px;background:rgba(0,0,0,.45);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:3px}
+.자료 .덮개{position:absolute;inset:0;background:rgba(0,0,0,.38);display:flex;align-items:center;justify-content:center;transition:opacity .3s}
+.자료 .덮개 svg circle{fill:none;stroke-width:3}
+.자료 .덮개 .틀{stroke:rgba(255,255,255,.3)}.자료 .덮개 .값{stroke:#fff;stroke-linecap:round;transition:stroke-dashoffset .4s linear}
+.자료 .오류{position:absolute;inset:0;background:rgba(255,59,48,.78);color:#fff;font-size:11px;font-weight:600;line-height:1.3;padding:6px;display:flex;align-items:center;justify-content:center;text-align:center}
+.자료.준비{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--sub);font-size:11px;font-weight:500}
+.더하기{width:84px;height:112px;flex-shrink:0;border-radius:14px;border:none;background:var(--card);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;color:var(--blue);padding:0;transition:transform .15s}
+.더하기:active{transform:scale(.95)}
+
+/* ── 목소리 */
+.목줄{display:flex;align-items:center;gap:12px;padding:0 14px;min-height:60px;position:relative}
+.목줄+.목줄::before{content:"";position:absolute;left:62px;right:0;top:0;border-top:.5px solid var(--line)}
+.목줄 .고름{flex:1;min-height:60px;border:none;background:none;display:flex;align-items:center;justify-content:space-between;padding:0;text-align:left}
+.목줄 .이름들{display:flex;flex-direction:column;gap:2px}
+.목줄 .이름들 b{font-size:17px;font-weight:400}
+.목줄 .이름들 small{font-size:13px;color:var(--sub)}
+.듣기{width:36px;height:36px;border-radius:50%;border:none;background:var(--fill);display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0;color:var(--fg)}
+.듣기[disabled]{opacity:.3}
+.듣기.켬{background:var(--blue);color:#fff}
+.막대들{display:flex;gap:2px;align-items:center;height:14px}
+.막대들 i{width:2.5px;border-radius:2px;background:currentColor;animation:출렁 .9s ease-in-out infinite}
+.막대들 i:nth-child(2){animation-delay:-.3s}.막대들 i:nth-child(3){animation-delay:-.6s}
+@keyframes 출렁{0%,100%{height:4px}50%{height:14px}}
+.추천{display:inline-flex;align-items:center;justify-content:center;height:20px;padding:1px 7px 0;border-radius:999px;background:var(--fill);font-size:11px;font-weight:600;color:var(--sub);margin-left:6px;vertical-align:2px}
+
+/* ── 미리보기 무대(자막) */
+.무대띠{position:sticky;top:calc(env(safe-area-inset-top) + 50px);z-index:12;margin:0 -16px;padding:6px 0 12px;display:flex;justify-content:center;
+  background:linear-gradient(to bottom,var(--bg) 88%,rgba(0,0,0,0))}
+@media (prefers-color-scheme: light){.무대띠{background:linear-gradient(to bottom,var(--bg) 88%,rgba(242,242,247,0))}}
+.무대띠 .화면틀{width:min(52vw,230px)}
+.화면틀{position:relative;align-self:center;width:min(66vw,290px);aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#0B0B0C;
+  box-shadow:0 20px 50px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.08);-webkit-user-select:none;user-select:none;flex-shrink:0}
+.화면틀 img.바탕{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+.화면틀 .자막{position:absolute;left:50%;transform:translate(-50%,-50%);text-align:center;white-space:nowrap;cursor:grab;line-height:1.2;touch-action:none;padding:8px 10px}
+.화면틀 .자막.끌림{cursor:grabbing}
+.화면틀 .자막 .줄글{display:block}
+.화면틀 .자막 .상자{display:inline-block}
+.화면틀 .안내선{position:absolute;left:0;right:0;height:0;border-top:1px dashed rgba(255,255,255,.6);opacity:0;transition:opacity .2s;pointer-events:none}
+.화면틀 .안내선.켬{opacity:1}
+.화면틀 .선택{box-shadow:0 0 0 1.5px rgba(255,255,255,.85);border-radius:10px}
+.화면틀 .돌이{position:absolute;left:50%;top:50%;margin:-14px 0 0 -14px}
+.스타일판{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.스타일칸{display:flex;flex-direction:column;padding:0;border-radius:16px;overflow:hidden;background:var(--card);border:none;box-shadow:var(--shadow);
+  outline:2.5px solid transparent;outline-offset:-2.5px;transition:outline-color .2s,transform .15s var(--ease)}
+.스타일칸:active{transform:scale(.96)}
+.스타일칸[aria-pressed=true]{outline-color:var(--blue)}
+.스타일칸 img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:var(--fill)}
+.스타일칸 span{display:flex;align-items:center;justify-content:center;height:34px;padding:1px 6px 0;font-size:13px;font-weight:600}
+
+/* ── 자막 고치기 */
+.자막띠{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px;scrollbar-width:none;scroll-snap-type:x proximity}
+.자막띠::-webkit-scrollbar{display:none}
+.자막칩{flex-shrink:0;max-width:200px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 13px 10px;border-radius:14px;border:none;
+  background:var(--card);box-shadow:var(--shadow);text-align:left;scroll-snap-align:center;transition:transform .15s var(--ease),background .2s}
+.자막칩:active{transform:scale(.96)}
+.자막칩 small{font-size:11px;color:var(--sub);font-variant-numeric:tabular-nums}
+.자막칩 span{font-size:15px;font-weight:500;max-width:174px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.자막칩.켬{background:var(--btn);color:var(--btnFg)}
+.자막칩.켬 small{color:inherit;opacity:.6}
+.자막칩 .점{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--blue);margin-left:4px;vertical-align:1px}
+.색들{display:flex;gap:10px;flex-wrap:wrap}
+.색{width:34px;height:34px;border-radius:50%;border:none;padding:0;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.18);position:relative;transition:transform .15s var(--ease)}
+.색:active{transform:scale(.9)}
+.색[aria-pressed=true]::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2.5px solid var(--blue)}
+.색.기본{background:conic-gradient(#fff 0 25%,#FFD43B 0 50%,#63E6BE 0 75%,#FF8FAB 0)}
+.입력{width:100%;height:46px;border:none;outline:none;border-radius:12px;background:var(--fill);padding:0 14px;font-size:17px}
+
+/* ── 작업 화면 */
+.고리판{display:flex;flex-direction:column;align-items:center;gap:12px;padding:10px 0 2px}
+.고리{position:relative;width:148px;height:148px}
+.고리 svg{width:148px;height:148px;transform:rotate(-90deg)}
+.고리 circle{fill:none}
+.고리 .틀{stroke:var(--fill)}
+.고리 .값{stroke:var(--fg);stroke-linecap:round;transition:stroke-dashoffset .9s var(--ease)}
+.고리 .수{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.고리 .수 small{font-size:18px;font-weight:600;margin-left:1px;margin-top:10px;color:var(--sub)}
+.흐림{font-size:15px;color:var(--sub);text-align:center}
+.단계{display:flex;align-items:center;gap:13px;min-height:52px;padding:0 16px;position:relative;font-size:16px}
+.단계+.단계::before{content:"";position:absolute;left:53px;right:0;top:0;border-top:.5px solid var(--line)}
+.점{width:24px;height:24px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:background .3s}
 .점.완료{background:var(--green)}
-.점.진행중{border:2.5px solid var(--fg)}
-.점.진행중 i{width:8px;height:8px;border-radius:50%;background:var(--fg);animation:깜빡 1.2s infinite}
-.점.남음{border:2px solid var(--line)}
-.점.대기{background:var(--orange)}
-.점.실패{background:var(--red)}
-@keyframes 깜빡{50%{opacity:.25}}
-.알림상자{border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.55;background:var(--warn);color:var(--warnFg)}
-.알림상자.빨{background:rgba(255,59,48,.1);color:var(--red)}
-.영상틀{position:relative;width:min(66vw,270px);aspect-ratio:9/16;align-self:center;border-radius:22px;overflow:hidden;background:#000}
+.점.진행중{box-shadow:inset 0 0 0 2.5px var(--fg)}
+.점.진행중 i{width:8px;height:8px;border-radius:50%;background:var(--fg);animation:숨 1.3s ease-in-out infinite}
+.점.남음{box-shadow:inset 0 0 0 2px var(--line)}
+.점.대기{background:var(--orange)}.점.실패{background:var(--red)}
+@keyframes 숨{50%{transform:scale(.55);opacity:.4}}
+.알림글{border-radius:var(--r);padding:14px 16px;font-size:15px;line-height:1.55;background:var(--warn);color:var(--warnFg)}
+.알림글.빨{background:rgba(255,59,48,.1);color:var(--red)}
+.알림글 b{display:block;margin-bottom:2px}
+.영상틀{position:relative;width:min(70vw,300px);aspect-ratio:9/16;align-self:center;border-radius:26px;overflow:hidden;background:#000;box-shadow:0 20px 50px rgba(0,0,0,.2);flex-shrink:0}
 .영상틀 video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
 .복사줄{display:flex;align-items:center;gap:12px;padding:14px 12px 14px 16px;position:relative}
 .복사줄+.복사줄::before{content:"";position:absolute;left:16px;right:0;top:0;border-top:.5px solid var(--line)}
-.복사줄 .글{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.복사줄 .글 small{font-size:12px;color:var(--sub2)}
-.복사줄 .글 span{font-size:15px;line-height:1.45;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
-.복사단추{width:40px;height:40px;border-radius:10px;border:none;background:var(--fill);display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0;color:var(--blue)}
-/* 알림·연결 */
-#토스트{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 28px);transform:translateX(-50%) translateY(20px);opacity:0;
-  background:rgba(28,28,30,.92);color:#fff;border-radius:999px;padding:0 18px;height:40px;display:flex;align-items:center;justify-content:center;
-  font-size:14px;font-weight:600;transition:all .25s;pointer-events:none;z-index:50;white-space:nowrap}
-#토스트.켬{opacity:1;transform:translateX(-50%) translateY(0)}
-#끊김{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 6px);transform:translateX(-50%);z-index:40;display:none;
-  background:var(--orange);color:#fff;border-radius:999px;height:32px;padding:0 14px;align-items:center;justify-content:center;font-size:13px;font-weight:700}
-#끊김.켬{display:flex}
-.전체말{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:0 20px}
-.전체말 b{font-size:20px}
-.전체말 span{font-size:15px;color:var(--sub);line-height:1.55}
-.돌이{width:28px;height:28px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--fg);animation:돌기 .9s linear infinite;margin-bottom:8px}
+.복사줄 .글{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.복사줄 .글 small{font-size:12px;color:var(--sub)}
+.복사줄 .글 span{font-size:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.복사단추{width:38px;height:38px;border-radius:12px;border:none;background:var(--fill);display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0;color:var(--blue)}
+
+/* ── 아래에서 올라오는 창·토스트·연결 */
+.시트배경{position:fixed;inset:0;background:rgba(0,0,0,.32);opacity:0;transition:opacity .35s var(--ease);z-index:60}
+.시트배경.켬{opacity:1}
+.시트{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--sheet);border-radius:22px 22px 0 0;padding:8px 18px calc(env(safe-area-inset-bottom) + 18px);
+  transform:translateY(105%);transition:transform .45s var(--ease);max-width:600px;margin:0 auto;box-shadow:0 -10px 40px rgba(0,0,0,.15)}
+.시트.켬{transform:none}
+.시트 .손잡이{width:36px;height:5px;border-radius:3px;background:var(--fill);margin:0 auto 14px}
+.시트 h3{margin:0 0 14px;font-size:20px;font-weight:700;text-align:center}
+#토스트{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px);transform:translate(-50%,16px) scale(.96);opacity:0;z-index:80;
+  background:rgba(30,30,32,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#fff;border-radius:999px;padding:1px 18px 0;height:42px;
+  display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;transition:all .35s var(--ease);pointer-events:none;white-space:nowrap}
+#토스트.켬{opacity:1;transform:translate(-50%,0) scale(1)}
+#끊김{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translate(-50%,-70px);z-index:70;transition:transform .4s var(--ease);
+  background:rgba(30,30,32,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#fff;border-radius:999px;height:34px;padding:1px 16px 0;
+  display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:600}
+#끊김.켬{transform:translate(-50%,0)}
+.전체말{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:0 24px}
+.전체말 b{font-size:21px;font-weight:700}
+.전체말 span{font-size:15px;color:var(--sub);line-height:1.6}
+.돌이{display:inline-block;width:28px;height:28px;border-radius:50%;border:3px solid var(--fill);border-top-color:var(--fg);animation:돌기 .8s linear infinite}
+.돌이.작게{width:18px;height:18px;border-width:2.5px}
+.돌이.흰{border-color:rgba(255,255,255,.3);border-top-color:#fff}
+.단추 .돌이{border-color:rgba(128,128,128,.35);border-top-color:var(--btnFg)}
 @keyframes 돌기{to{transform:rotate(360deg)}}
-.숨김{display:none!important}
-/* 상자 안 한글 글씨 세로 정가운데 보정: 애플 한글 글꼴은 잉크가 줄 상자 가운데보다 약 0.04em 위에 있어서 그만큼 내린다(2026-11-28 픽셀로 재서 맞춤) */
-/* 큰 단추의 한글 잉크가 줄 상자 가운데보다 1px 위에 있어서 내린다(2026-11-28 픽셀로 재서 맞춤, 작은 글씨는 이미 가운데) */
-.btn{padding-top:1px!important}.btn2{padding-top:1.5px!important}
 </style>
 </head>
 <body>
-<div id="끊김">맥에 다시 연결하는 중</div>
-<main id="앱"><div class="전체말"><div class="돌이"></div><b>연결하는 중</b></div></main>
+<div id="무대"></div>
+<div id="끊김"><span class="돌이 작게 흰"></span>맥에 다시 연결하는 중</div>
 <div id="토스트"></div>
 <audio id="소리" preload="none"></audio>
 <input id="파일고르기" type="file" accept="image/*,video/*" multiple hidden>
 <script>
 'use strict';
-/* ================= 기본 ================= */
+/* ════════════════ 기본 ════════════════ */
 const 고정페이지 = location.hostname.endsWith('github.io');
 const 안전주소 = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/;
 let API = 고정페이지 ? '' : location.origin;
@@ -193,45 +303,56 @@ const 해시 = new URLSearchParams(location.hash.slice(1));
 let 키 = 해시.get('k') || localStorage.getItem('딸깍키') || '';
 if (해시.get('k')) localStorage.setItem('딸깍키', 해시.get('k'));
 const 열작업 = new URLSearchParams(location.search).get('job');
-
-const 앱 = { 설정표: null, 나: null, 작업들: [], 프리셋: [], 보기: [], 폼: null, 끊김: false };
+const 앱 = { 설정표: null, 나: null, 작업들: [], 프리셋: [], 폼: null, 정보: null, 듣는중: null, 알림켬: false };
 const 쉼 = ms => new Promise(r => setTimeout(r, ms));
-const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
 const 아이콘 = {
-  뒤: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>',
-  다음: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--sub2)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
+  뒤: '<svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L2 10l8 8"/></svg>',
+  다음: '<svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="var(--sub2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5L6.5 7l-5 5.5"/></svg>',
   정보: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><path d="M12 7.5v.5"/></svg>',
   설정: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
   체크: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
-  흰체크: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
-  재생: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>',
-  멈춤: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',
-  복사: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>',
-  엑스: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
-  작은재생: '<svg width="9" height="9" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>',
+  흰체크: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  재생: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>',
+  복사: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>',
+  엑스: '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  더하기: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  작은글: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L12 5l7 14M8 14h8"/></svg>',
+  큰글: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20L12 3l8 17M7.2 13.5h9.6"/></svg>',
+  위: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
+  아래: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>',
+  영상: '<svg width="8" height="8" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>',
 };
-
 function 토스트(글) {
   const t = $('#토스트'); t.textContent = 글; t.classList.add('켬');
-  clearTimeout(토스트.t); 토스트.t = setTimeout(() => t.classList.remove('켬'), 2200);
+  clearTimeout(토스트.t); 토스트.t = setTimeout(() => t.classList.remove('켬'), 2300);
 }
+function 고리(퍼, 크기 = 148, 두께 = 9, 반 = 64) {
+  const 둘레 = 2 * Math.PI * 반;
+  return `<svg viewBox="0 0 ${크기} ${크기}"><circle class="틀" cx="${크기 / 2}" cy="${크기 / 2}" r="${반}" stroke-width="${두께}"/>
+    <circle class="값" cx="${크기 / 2}" cy="${크기 / 2}" r="${반}" stroke-width="${두께}" stroke-dasharray="${둘레}" stroke-dashoffset="${둘레 * (1 - 퍼 / 100)}"/></svg>`;
+}
+function 오류보내기(글) {
+  if (!키 || (오류보내기.n || 0) > 8) return;
+  오류보내기.n = (오류보내기.n || 0) + 1;
+  api('log', { method: 'POST', body: { 글: String(글).slice(0, 500), 기기: navigator.userAgent } }).catch(() => {});
+}
+window.addEventListener('error', e => 오류보내기('화면 오류: ' + e.message + ' @' + (e.lineno || '')));
+window.addEventListener('unhandledrejection', e => { if (e.reason && e.reason.코드 === undefined) 오류보내기('처리 안 된 오류: ' + (e.reason && e.reason.message || e.reason)); });
 
-/* ================= 맥 연결 ================= */
+/* ════════════════ 맥 연결 ════════════════ */
 async function 주소다시() {
   if (!고정페이지) return;
   try {
     const r = await fetch('url.json?t=' + Date.now(), { cache: 'no-store' });
     const u = (await r.json()).url;
-    if (안전주소.test(u)) API = u;          // 키는 이 주소(맥) 말고 다른 곳으로 보내지 않는다
-  } catch (e) { /* 페이지 자체가 안 열리면 다음에 */ }
+    if (안전주소.test(u)) API = u;           // 키는 맥(이 주소) 말고 어디에도 보내지 않는다
+  } catch (e) { /* 다음에 */ }
 }
-function 끊김표시(켬) {
-  앱.끊김 = 켬;
-  $('#끊김').classList.toggle('켬', 켬);
-}
+function 끊김표시(켬) { $('#끊김').classList.toggle('켬', 켬); }
 class 요청실패 extends Error { constructor(글, 코드) { super(글); this.코드 = 코드; } }
-
 async function api(길, o = {}) {
   if (!API) await 주소다시();
   const 머리 = { Authorization: 'Bearer ' + 키 };
@@ -240,21 +361,16 @@ async function api(길, o = {}) {
   else if (o.body !== undefined) { body = JSON.stringify(o.body); 머리['Content-Type'] = 'application/json'; }
   for (let 시도 = 0; 시도 < 2; 시도++) {
     let r;
-    try {
-      r = await fetch(API + '/api/' + 길, { method: o.method || 'GET', headers: 머리, body, cache: 'no-store', signal: o.signal });
-    } catch (e) {
+    try { r = await fetch(API + '/api/' + 길, { method: o.method || 'GET', headers: 머리, body, cache: 'no-store', signal: o.signal }); }
+    catch (e) {
       if (e.name === 'AbortError') throw e;
-      await 주소다시();
-      if (시도 === 0) continue;
-      끊김표시(true);
-      throw new 요청실패('맥에 연결되지 않아요', 0);
+      await 주소다시(); if (시도 === 0) continue;
+      끊김표시(true); throw new 요청실패('맥에 연결되지 않아요', 0);
     }
     const 종류 = r.headers.get('content-type') || '';
-    if (!종류.includes('json') && !o.blob && !r.ok || (r.status >= 520 && r.status < 600) || r.status === 502) {
-      await 주소다시();
-      if (시도 === 0) continue;
-      끊김표시(true);
-      throw new 요청실패('맥에 연결되지 않아요', 0);
+    if ((!종류.includes('json') && !o.blob && !r.ok) || (r.status >= 520 && r.status < 600) || r.status === 502) {
+      await 주소다시(); if (시도 === 0) continue;
+      끊김표시(true); throw new 요청실패('맥에 연결되지 않아요', 0);
     }
     끊김표시(false);
     if (o.blob && r.ok) return await r.blob();
@@ -263,70 +379,243 @@ async function api(길, o = {}) {
     return d;
   }
 }
-const 주소 = p => p ? (p.startsWith('http') ? p : API + p) : '';
+const 주소 = p => p ? (p.startsWith('http') || p.startsWith('blob:') ? p : API + p) : '';
 
-/* ================= 화면 이동 ================= */
-function 가기(이름, 값 = {}) { 앱.보기.push({ 이름, ...값 }); 그리기(true); }
-function 뒤로() { 멈추기소리(); if (앱.보기.length > 1) 앱.보기.pop(); 그리기(true); }
-function 지금보기() { return 앱.보기[앱.보기.length - 1]; }
-function 그리기(맨위) {
-  const v = 지금보기();
-  const 스크롤 = window.scrollY;
-  $('#앱').innerHTML = 화면[v.이름](v);
+/* ════════════════ 무대: 아이폰처럼 밀려 들어오고 나가는 화면 ════════════════ */
+const 쌓임 = [];
+function 화면만들기(v) {
+  const el = document.createElement('section');
+  el.className = '쪽';
+  el.innerHTML = `<div class="안">${화면[v.이름](v)}</div>`;
+  el.addEventListener('scroll', () => { const b = $('.바', el); if (b) b.classList.toggle('선', el.scrollTop > 4); }, { passive: true });
+  v.el = el;
+  return el;
+}
+function 덮개(el) { let d = $(':scope > .덮음', el); if (!d) { d = document.createElement('div'); d.className = '덮음'; el.appendChild(d); } return d; }
+function 가기(이름, 값 = {}, 애니 = true) {
+  멈추기소리();
+  const v = { 이름, ...값 }, 전 = 쌓임[쌓임.length - 1], el = 화면만들기(v);
+  쌓임.push(v);
+  $('#무대').appendChild(el);
+  if (후처리[이름]) 후처리[이름](v);
+  if (!전 || !애니) { for (let i = 0; i < 쌓임.length - 1; i++) 쌓임[i].el.style.visibility = 'hidden'; return v; }
+  const 덮 = 덮개(전.el);
+  el.style.transform = 'translateX(100%)';
+  el.offsetWidth;
+  el.classList.add('움직임'); 전.el.classList.add('움직임');
+  el.style.transform = 'translateX(0)';
+  전.el.style.transform = 'translateX(-28%)';
+  덮.style.opacity = '.12';
+  setTimeout(() => { el.classList.remove('움직임'); 전.el.classList.remove('움직임'); if (쌓임.includes(전) && 쌓임[쌓임.length - 1] !== 전) 전.el.style.visibility = 'hidden'; }, 480);
+  return v;
+}
+function 뒤로(애니 = true) {
+  멈추기소리();
+  if (쌓임.length < 2) return;
+  const 위 = 쌓임.pop(), 아래 = 쌓임[쌓임.length - 1];
+  if (아래.이름 !== '홈') 다시그리기(아래, true);          // 바뀐 내용은 반영하되 보던 스크롤 자리는 그대로
+  아래.el.style.visibility = '';
+  const 덮 = 덮개(아래.el);
+  if (!애니) { 위.el.remove(); 아래.el.style.transform = ''; 덮.style.opacity = '0'; return; }
+  위.el.classList.add('움직임'); 아래.el.classList.add('움직임');
+  위.el.style.transform = 'translateX(100%)';
+  아래.el.style.transform = 'translateX(0)';
+  덮.style.opacity = '0';
+  setTimeout(() => { 위.el.remove(); 아래.el.classList.remove('움직임'); 아래.el.style.transform = ''; }, 480);
+  if (아래.이름 === '홈') 홈새로();
+}
+function 맨처음으로() { 쌓임.splice(0).forEach(v => v.el.remove()); 가기('홈', {}, false); }
+function 지금() { return 쌓임[쌓임.length - 1]; }
+function 다시그리기(v = 지금(), 자리지킴 = true) {
+  if (!v || !v.el) return;
+  const y = v.el.scrollTop;
+  $('.안', v.el).innerHTML = 화면[v.이름](v);
   if (후처리[v.이름]) 후처리[v.이름](v);
-  window.scrollTo(0, 맨위 ? 0 : 스크롤);
+  if (자리지킴) v.el.scrollTop = y;
 }
+// 왼쪽 가장자리에서 오른쪽으로 쓸면 뒤로(손가락을 따라 움직임)
+(function 가장자리쓸기() {
+  let 시작 = null;
+  document.addEventListener('touchstart', e => {
+    if (쌓임.length < 2 || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    if (t.clientX > 24) return;
+    시작 = { x: t.clientX, y: t.clientY, 시: Date.now(), 움: false };
+  }, { passive: true });
+  document.addEventListener('touchmove', e => {
+    if (!시작) return;
+    const t = e.touches[0], dx = t.clientX - 시작.x, dy = t.clientY - 시작.y;
+    if (!시작.움) { if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 6) { 시작 = null; return; } if (dx < 6) return; 시작.움 = true; }
+    const p = Math.max(0, Math.min(1, dx / window.innerWidth)), 위 = 지금(), 아래 = 쌓임[쌓임.length - 2];
+    아래.el.style.visibility = '';
+    위.el.style.transform = `translateX(${p * 100}%)`;
+    아래.el.style.transform = `translateX(${-28 + 28 * p}%)`;
+    const 덮 = 덮개(아래.el); 덮.style.transition = 'none'; 덮.style.opacity = String(.12 * (1 - p));
+  }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (!시작) return;
+    const 움 = 시작.움, dx = e.changedTouches[0].clientX - 시작.x, 빠르기 = dx / Math.max(1, Date.now() - 시작.시);
+    시작 = null;
+    if (!움) return;
+    const 위 = 지금(), 아래 = 쌓임[쌓임.length - 2];
+    덮개(아래.el).style.transition = '';
+    if (dx > window.innerWidth * .33 || 빠르기 > .45) 뒤로();
+    else {
+      위.el.classList.add('움직임'); 아래.el.classList.add('움직임');
+      위.el.style.transform = 'translateX(0)'; 아래.el.style.transform = 'translateX(-28%)'; 덮개(아래.el).style.opacity = '.12';
+      setTimeout(() => { 위.el.classList.remove('움직임'); 아래.el.classList.remove('움직임'); 아래.el.style.visibility = 'hidden'; }, 480);
+    }
+  });
+})();
+
+/* ════════════════ 공통 조각 ════════════════ */
 function 막대(제목, 뒤글 = '홈', 오른 = '') {
-  return `<div class="nav"><button class="뒤" data-act="뒤로">${아이콘.뒤}${esc(뒤글)}</button><div class="제목">${esc(제목)}</div><div class="오른">${오른}</div></div>`;
+  return `<div class="바"><button class="뒤" data-act="뒤로">${아이콘.뒤}<span>${esc(뒤글)}</span></button><div class="제목">${esc(제목)}</div><div class="오른">${오른}</div></div>`;
 }
-function 스위치(act, 켬, 라벨, 더 = '') {
-  return `<button class="sw" role="switch" aria-checked="${!!켬}" aria-label="${esc(라벨)}" data-act="${act}" ${더}><i></i></button>`;
+function 스위치(act, 켬, 라벨, 더 = '') { return `<button class="sw" role="switch" aria-checked="${!!켬}" aria-label="${esc(라벨)}" data-act="${act}" ${더}><i></i></button>`; }
+function 정보단추(k) { return `<button class="정보" data-act="정보" data-k="${k}" aria-label="안내">${아이콘.정보}</button>`; }
+function 정보창(k, 글) { return 앱.정보 === k ? `<div class="정보창">${글}</div>` : ''; }
+function 나눔(이름, 목록, 지금값) {
+  const i = Math.max(0, 목록.findIndex(([v]) => String(v) === String(지금값)));
+  return `<div class="seg" style="--n:${목록.length};--i:${i}"><span class="표"></span>${목록.map(([v, 글]) =>
+    `<button data-act="${이름}" data-v="${esc(v)}" aria-pressed="${String(v) === String(지금값)}">${esc(글)}</button>`).join('')}</div>`;
 }
-function 정보단추(키) { return `<button class="정보" data-act="정보" data-k="${키}" aria-label="안내">${아이콘.정보}</button>`; }
-function 정보창(키, 글) { return (앱.정보 === 키) ? `<div class="정보창">${글}</div>` : ''; }
+function 밀기(k, 값, 작, 큰, 단계 = 1) {
+  const p = (100 * (값 - 작) / (큰 - 작)).toFixed(1);
+  return `<input type="range" class="밀기" min="${작}" max="${큰}" step="${단계}" value="${값}" data-밀기="${k}" style="--p:${p}%" aria-label="${k}">`;
+}
+function 밀기칠(el) { el.style.setProperty('--p', (100 * (el.value - el.min) / (el.max - el.min)).toFixed(1) + '%'); }
 
-/* ================= 화면들 ================= */
+/* ════════════════ 자막을 폰에서 직접 그리기(영상과 같은 글꼴·색·테두리) ════════════════ */
+const 글꼴들 = {};
+function 글꼴불러오기(키) {
+  if (!키) return Promise.resolve(false);
+  if (!글꼴들[키]) {
+    const f = new FontFace('딸깍_' + 키, `url(${API}/font/${encodeURIComponent(키)}.woff2)`);
+    글꼴들[키] = f.load().then(ff => { document.fonts.add(ff); return true; }).catch(() => false);
+  }
+  return 글꼴들[키];
+}
+function 스타일(이름) { const 목 = 앱.설정표.스타일 || []; return 목.find(x => x.이름 === 이름) || 목[0] || {}; }
+function 두줄(글, 최대 = 10) {
+  if (글.includes('\n')) return 글.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 2);
+  if (글.length <= 최대 || !글.includes(' ')) return [글];
+  const w = 글.split(' '); let 고른 = 1, 차 = 1e9;
+  for (let i = 1; i < w.length; i++) { const d = Math.abs(w.slice(0, i).join(' ').length - w.slice(i).join(' ').length); if (d < 차) { 차 = d; 고른 = i; } }
+  return [w.slice(0, 고른).join(' '), w.slice(고른).join(' ')];
+}
+function 강조칠(글, 강조, 색) {
+  let h = esc(글);
+  (강조 || []).filter(Boolean).sort((a, b) => b.length - a.length).forEach(e => { h = h.split(esc(e)).join(`<span style="color:${색}">${esc(e)}</span>`); });
+  return h;
+}
+// el(.자막)에 글을 그린다. px = 1080 폭 영상 기준 실제 글자 크기, 비 = 화면틀 폭 / 1080
+function 자막그리기(el, 명세, 글, { px, 비, 색, 강조 = [], 크게 = false }) {
+  const 글꼴 = 크게 ? 명세.굵은글꼴 : 명세.글꼴;
+  글꼴불러오기(글꼴).then(ok => { if (ok && el.isConnected) 맞추기(el, 비); });
+  const 줄들 = 크게 ? 두줄(글) : [글], 상 = 명세.상자, 테 = 명세.테두리, 그 = 명세.그림자, fs = px * (크게 ? 1 : 1) * 비;
+  let css = `font-family:'딸깍_${글꼴}',-apple-system,sans-serif;color:${색 || 명세.색 || '#fff'};`;
+  if (테) css += `-webkit-text-stroke:${Math.max(.6, 테[1] * 2 * 비)}px ${테[0]};paint-order:stroke fill;`;
+  if (그) css += `text-shadow:${그[2] * 비}px ${그[3] * 비}px ${Math.max(1, 그[1] * 비 * 1.4)}px ${그[0]};`;
+  const 강조색 = 명세.강조색 && !색 ? 명세.강조색 : null;
+  el.innerHTML = 줄들.map(줄 => {
+    const 안 = 강조색 ? 강조칠(줄, 강조, 강조색) : esc(줄);
+    if (상) return `<span class="줄글" style="margin:${줄들.length > 1 ? 4 * 비 : 0}px 0"><span class="상자" style="${css}background:${상[0]};border-radius:${상[1] * 비}px;padding:${상[3] * 비}px ${상[2] * 비}px;box-shadow:0 ${3 * 비}px ${6 * 비}px rgba(0,0,0,.2)">${안}</span></span>`;
+    return `<span class="줄글" style="${css}">${안}</span>`;
+  }).join('');
+  el.dataset.fs = fs;
+  맞추기(el, 비);
+}
+function 맞추기(el, 비) {            // 영상처럼 화면 폭(820/1080)보다 길면 한 줄에 들어가게 줄임
+  const 최대 = 820 * 비, 기본 = +el.dataset.fs;
+  const 글들 = $$('.줄글', el).map(x => (x.firstElementChild && x.firstElementChild.classList.contains('상자')) ? x.firstElementChild : x);
+  글들.forEach(x => { x.style.fontSize = 기본 + 'px'; });
+  const 넓이 = Math.max(0, ...글들.map(x => x.scrollWidth || 0));
+  if (넓이 > 최대) 글들.forEach(x => { x.style.fontSize = (기본 * 최대 / 넓이) + 'px'; });
+}
+
+/* ════════════════ 화면들 ════════════════ */
 const 화면 = {}, 후처리 = {};
-const 카테고리글 = { 쇼핑: '제품명·가격 크게', 맛집: '가게·가격 크게', 브이로그: '핵심 글씨 크게', 그림: '핵심 글씨 크게', 돈공책: '핵심 글씨 크게' };
-const 미리글 = { 쇼핑: '이 가격 실화예요?', 맛집: '국물 진짜 미쳤어요', 브이로그: '오늘은 여유로운 하루', 그림: '이건 꼭 알아 두세요', 돈공책: '이건 꼭 알아 두세요' };
+const 이름크게글 = { 쇼핑: '제품명·가격 크게', 맛집: '가게·가격 크게' };
+const 미리글 = { 쇼핑: '이 가격 실화예요?', 맛집: '국물 진짜 미쳤어요', 브이로그: '오늘은 여유로운 하루', 노트: '이건 꼭 알아 두세요' };
 
-/* ---- 홈 ---- */
+/* ── 홈 ── */
 화면.홈 = () => {
   const 나 = 앱.나 || {};
   const 카드 = (앱.설정표 ? 앱.설정표.카테고리 : []).map(c =>
-    `<button class="카드${c.이름 === '돈공책' ? ' 넓게' : ''}" data-act="새작업" data-c="${esc(c.이름)}"><img src="카드_${esc(c.이름)}.jpg" alt=""><span>${esc(c.이름)}</span></button>`).join('');
-  const 줄 = 앱.작업들.length ? 앱.작업들.map(작업줄).join('') : '<div class="빈줄">아직 만든 영상이 없어요</div>';
-  return `<div class="큰제목"><h1>딸깍</h1><div style="display:flex;gap:8px;align-items:center">
-      <span class="칩">${나.음성막힘 ? '음성 ' + esc(나.음성막힘.replace(/^오늘 /, '')) + '부터' : '음성 ' + esc(나.음성 || '')}</span>
-      <button class="동그란" data-act="설정" aria-label="설정">${아이콘.설정}</button></div></div>
+    `<button class="카드${c.이름 === '노트' ? ' 밝은' : ''}" data-act="새작업" data-c="${esc(c.이름)}"><img src="카드_${esc(c.이름)}.jpg" alt=""><span>${esc(c.이름)}</span></button>`).join('');
+  return `<div class="큰제목"><h1>딸깍</h1><div style="display:flex;gap:8px;align-items:center;padding-bottom:2px">
+      <span class="작은칩" id="음성칩">${음성칩글(나)}</span>
+      <button class="동글" data-act="설정" aria-label="설정">${아이콘.설정}</button></div></div>
     <div class="카드판">${카드}</div>
-    <div class="sec"><div class="sec-h">내 작업</div><div class="group" id="작업목록">${줄}</div></div>`;
+    <div id="작업목록" style="display:flex;flex-direction:column;gap:22px">${작업목록글()}</div>`;
 };
+function 음성칩글(나) { return 나.음성막힘 ? '음성 ' + esc(나.음성막힘.replace(/^오늘 /, '')) + '부터' : '음성 ' + esc(나.음성 || ''); }
+function 작업목록글() {
+  const 도는 = 앱.작업들.filter(j => ['running', 'queued', 'waiting', 'stopped', 'failed'].includes(j.상태));
+  const 끝 = 앱.작업들.filter(j => ['review', 'done'].includes(j.상태));
+  if (!앱.작업들.length) return `<div class="묶음"><div class="머리">내 작업</div><div class="판"><div class="빈">아직 만든 영상이 없어요<br>위에서 카테고리를 골라 시작해 보세요</div></div></div>`;
+  let h = '';
+  if (도는.length) h += `<div class="묶음"><div class="머리">만드는 중<span class="오른">왼쪽으로 밀면 멈추기·삭제</span></div><div class="판">${도는.map(작업줄).join('')}</div></div>`;
+  if (끝.length) h += `<div class="묶음"><div class="머리">완성·검수</div><div class="판">${끝.map(작업줄).join('')}</div></div>`;
+  return h;
+}
 function 작업줄(j) {
   let 오른;
-  if (j.상태 === 'review') 오른 = '<span class="배지 검">검수</span>';
-  else if (j.상태 === 'done') 오른 = '<span class="배지 초">완성</span>';
-  else if (j.상태 === 'failed') 오른 = '<span class="배지 빨">실패</span>';
-  else if (j.상태 === 'waiting') 오른 = '<span class="배지 회">대기</span>';
-  else if (j.상태 === 'stopped') 오른 = '<span class="배지 회">멈춤</span>';
-  else if (j.상태 === 'running') 오른 = `<span class="퍼센트">${j.진행}%</span>`;
-  else 오른 = '<span class="배지 회">차례</span>';
-  const 아래 = j.상태 === 'running' ? j.표시 : j.상태 === 'waiting' ? j.표시 : (j.카테고리 + ' · ' + 날짜글(j.만든));
-  return `<button class="작업줄" data-act="작업열기" data-id="${j.id}"><img class="썸" src="${esc(주소(j.썸))}" alt="" onerror="this.style.visibility='hidden'">
-    <span class="글"><b>${esc(j.제목)}</b><small>${esc(아래)}</small></span>${오른}</button>`;
+  if (j.상태 === 'review') 오른 = '<span class="알약 검">검수</span>';
+  else if (j.상태 === 'done') 오른 = '<span class="알약 초">완성</span>';
+  else if (j.상태 === 'failed') 오른 = '<span class="알약 빨">실패</span>';
+  else if (j.상태 === 'waiting') 오른 = '<span class="알약 회">대기</span>';
+  else if (j.상태 === 'stopped') 오른 = '<span class="알약 회">멈춤</span>';
+  else if (j.상태 === 'running') { const 둘레 = 2 * Math.PI * 12; 오른 = `<svg class="작은고리" viewBox="0 0 30 30" style="transform:rotate(-90deg)"><circle class="틀" cx="15" cy="15" r="12"/><circle class="값" cx="15" cy="15" r="12" stroke-dasharray="${둘레}" stroke-dashoffset="${둘레 * (1 - j.진행 / 100)}"/></svg>`; }
+  else 오른 = `<span class="알약 회">${j.차례 ? j.차례 + '번째' : '차례'}</span>`;
+  const 아래 = j.상태 === 'running' ? `${j.표시} · ${j.진행}%` : ['waiting', 'failed'].includes(j.상태) ? j.표시 : (j.카테고리 + ' · ' + 날짜글(j.만든));
+  const 멈춤 = ['running', 'queued', 'waiting'].includes(j.상태) ? `<button class="멈춤" data-act="줄멈춤" data-id="${j.id}">멈추기</button>` : '';
+  return `<div class="행" data-id="${j.id}"><div class="행뒤">${멈춤}<button class="삭제" data-act="줄삭제" data-id="${j.id}">삭제</button></div>
+    <button class="행앞" data-act="작업열기" data-id="${j.id}"><img class="썸" src="${esc(주소(j.썸))}" alt="" onerror="this.style.visibility='hidden'">
+    <span class="글"><b>${esc(j.제목)}</b><small>${esc(아래)}</small></span>${오른}</button></div>`;
 }
 function 날짜글(iso) {
-  try { const d = new Date(iso); const 오늘 = new Date();
+  try { const d = new Date(iso), 오늘 = new Date();
     if (d.toDateString() === 오늘.toDateString()) return '오늘 ' + d.toTimeString().slice(0, 5);
     return (d.getMonth() + 1) + '월 ' + d.getDate() + '일'; } catch (e) { return ''; }
 }
+// 줄을 왼쪽으로 쓸면 멈추기·삭제(아이폰 메일처럼)
+(function 줄쓸기() {
+  let s = null, 열린 = null;
+  const 닫기 = 앞 => { if (앞) { 앞.style.transform = ''; 앞.dataset.열림 = ''; } };
+  document.addEventListener('touchstart', e => {
+    const 앞 = e.target.closest('.행앞');
+    if (!앞) { if (열린 && !e.target.closest('.행뒤')) { 닫기(열린); 열린 = null; } return; }
+    if (열린 && 열린 !== 앞) { 닫기(열린); 열린 = null; }
+    const t = e.touches[0];
+    s = { 앞, x: t.clientX, y: t.clientY, 시작: 앞.dataset.열림 ? -앞.parentElement.querySelector('.행뒤').offsetWidth : 0, 움: false };
+  }, { passive: true });
+  document.addEventListener('touchmove', e => {
+    if (!s) return;
+    const t = e.touches[0], dx = t.clientX - s.x, dy = t.clientY - s.y;
+    if (!s.움) { if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) { s = null; return; } if (Math.abs(dx) < 8) return; s.움 = true; s.앞.classList.add('끌림'); }
+    const 폭 = s.앞.parentElement.querySelector('.행뒤').offsetWidth;
+    let x = s.시작 + dx; if (x > 0) x = x / 4; if (x < -폭) x = -폭 + (x + 폭) / 4;
+    s.앞.style.transform = `translateX(${x}px)`;
+  }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (!s) return;
+    const 앞 = s.앞; 앞.classList.remove('끌림');
+    if (s.움) {
+      앞.dataset.막음 = '1'; setTimeout(() => { 앞.dataset.막음 = ''; }, 350);
+      const 폭 = 앞.parentElement.querySelector('.행뒤').offsetWidth, x = s.시작 + (e.changedTouches[0].clientX - s.x);
+      if (x < -폭 * .4) { 앞.style.transform = `translateX(${-폭}px)`; 앞.dataset.열림 = '1'; 열린 = 앞; } else { 닫기(앞); if (열린 === 앞) 열린 = null; }
+    }
+    s = null;
+  });
+})();
 
-/* ---- 만들기 ---- */
+/* ── 만들기 ── */
 function 새폼(카테고리, 편집 = null) {
   const c = 앱.설정표.카테고리.find(x => x.이름 === 카테고리);
-  const 기본 = Object.assign({ 자막표시: true, 이름표시: true, 효과: true, 배경음모드: '자동', 배경음요청: '', 원래소리켬: true,
-    나레이션: true, 제휴광고: false }, c.기본);
-  const 폼 = { 카테고리, c, 글: {}, 설명: '', 링크: [''], 설정: 기본, 자료: [], 편집: null, 프리셋: null };
+  const 기본 = Object.assign({ 자막표시: true, 이름표시: true, 효과: true, 배경음모드: '자동', 배경음요청: '', 원래소리켬: true, 나레이션: true, 제휴광고: false }, c.기본);
+  const 폼 = { 카테고리, c, 글: {}, 설명: '', 링크: [''], 설정: 기본, 자료: [], 편집: null, 프리셋: null, 준비: false };
   if (편집) {
     폼.편집 = 편집.id;
     폼.글 = Object.assign({}, 편집.설정.글);
@@ -338,116 +627,116 @@ function 새폼(카테고리, 편집 = null) {
   return 폼;
 }
 화면.만들기 = () => {
-  const 폼 = 앱.폼, c = 폼.c, s = 폼.설정;
-  const 손글씨 = c.화면 === '손글씨';
-  const 자료 = 폼.자료.map(자료칸).join('') + (폼.편집 ? '' : `<button class="더하기" data-act="자료더하기" aria-label="사진·영상 넣기">+</button>`);
-  const 사진수 = 폼.자료.filter(x => !x.영상).length, 영상수 = 폼.자료.filter(x => x.영상).length;
-  const 글칸 = c.글칸.map(([이름, 예]) => `<label class="row"><span>${esc(이름)}</span><input type="text" data-글="${esc(이름)}" value="${esc(폼.글[이름] || '')}" placeholder="${esc(예.replace(/^예:\s*/, ''))}" enterkeyhint="next"></label>`).join('');
-  const 링크 = 폼.링크.map((u, i) => `<label class="row"><span>링크</span><input type="url" inputmode="url" data-링크="${i}" value="${esc(u)}" placeholder="관련 정보 주소" autocapitalize="off" autocorrect="off"></label>`).join('');
+  const 폼 = 앱.폼, c = 폼.c, s = 폼.설정, 손글씨 = c.화면 === '손글씨';
+  const 자료 = 폼.자료.map(자료칸).join('') + (폼.준비 ? `<div class="자료 준비"><span class="돌이 작게"></span>불러오는 중</div>` : '') +
+    (폼.편집 ? '' : `<button class="더하기" data-act="자료더하기" aria-label="사진·영상 넣기">${아이콘.더하기}</button>`);
+  const 글칸 = c.글칸.map(([이름, 예]) => `<label class="줄"><span>${esc(이름)}</span><input type="text" data-글="${esc(이름)}" value="${esc(폼.글[이름] || '')}" placeholder="${esc(예.replace(/^예:\s*/, ''))}" enterkeyhint="next"></label>`).join('');
+  const 링크 = 폼.링크.map((u, i) => `<label class="줄"><span>링크</span><input type="url" inputmode="url" data-링크="${i}" value="${esc(u)}" placeholder="참고할 주소" autocapitalize="off" autocorrect="off"></label>`).join('');
   const 목 = (앱.설정표.목소리 || []).find(v => v.이름 === s.목소리) || {};
-  const 스타일 = (앱.설정표.스타일 || []).find(x => x.이름 === s.자막) || {};
-  const 길이 = 앱.설정표.길이.map(n => `<button data-act="길이" data-v="${n}" aria-pressed="${s.길이 === n}">${n}초</button>`).join('');
-  const 프리셋 = 앱.프리셋.map(p => `<button class="프리셋${폼.프리셋 === p.이름 ? ' 켬' : ''}" data-act="프리셋적용" data-n="${esc(p.이름)}">${esc(p.이름)}</button>`).join('');
-  const 올리는중 = 폼.자료.filter(x => x.상태 === '올리는중' || x.상태 === '대기');
-  const 오류 = 폼.자료.filter(x => x.상태 === '오류');
-  let 단추 = 폼.편집 ? '다시 만들기' : '변환', 막힘 = false;
-  if (!폼.편집 && c.자료필요 && !폼.자료.length) { 단추 = '사진·영상을 넣어 주세요'; 막힘 = true; }
-  else if (올리는중.length) { 단추 = '올리는 중 ' + 전체진행() + '%'; 막힘 = true; }
-  else if (오류.length) { 단추 = '쓸 수 없는 자료를 빼 주세요'; 막힘 = true; }
+  const 프리셋 = 앱.프리셋.map(p => `<button class="칩${폼.프리셋 === p.이름 ? ' 켬' : ''}" data-act="프리셋적용" data-n="${esc(p.이름)}">${esc(p.이름)}</button>`).join('');
+  const [단추글, 막힘] = 변환상태();
   return 막대(폼.편집 ? '설정 고치기' : c.이름, 폼.편집 ? '검수' : '홈') + `
-  <div class="sec"><div class="sec-h">사진·영상${정보단추('자료')}<span class="오른" id="자료수">${사진수 ? '사진 ' + 사진수 : ''}${사진수 && 영상수 ? ' · ' : ''}${영상수 ? '영상 ' + 영상수 : ''}</span></div>
-    ${정보창('자료', '몇 개든, 아무리 큰 영상이든 올릴 수 있어요. 아이폰 사진·영상 그대로 괜찮고, 긴 영상은 좋은 부분만 골라 써요. 올리다 끊겨도 앱을 다시 열면 이어서 올라가요.' + (폼.편집 ? '<br>설정 고치기에서는 자료를 바꿀 수 없어요.' : ''))}
+  <div class="묶음"><div class="머리">사진·영상${정보단추('자료')}<span class="오른" id="자료수">${자료수글()}</span></div>
+    ${정보창('자료', '개수·용량 제한 없이 올릴 수 있어요. 긴 영상은 좋은 부분만 골라 쓰고, 올리다 끊겨도 다시 열면 이어서 올라가요. 아이클라우드에만 있는 영상은 아이폰이 먼저 받아 오느라 잠깐 걸려요.' + (폼.편집 ? ' 설정 고치기에서는 자료를 바꿀 수 없어요.' : ''))}
     <div class="자료줄" id="자료줄">${자료}</div></div>
-  <div class="sec"><div class="sec-h">내용</div><div class="group">${글칸}${링크}</div></div>
-  <div class="sec"><div class="sec-h">설명${정보단추('설명')}</div>
-    ${정보창('설명', '영상에 담고 싶은 내용·상황·말투를 마음껏 길게 적어 주세요. 대본을 쓸 때 꼭 반영해요.')}
-    <div class="설명칸"><textarea class="글상자" data-설명 rows="3" placeholder="자유롭게 적어 주세요" style="background:transparent;padding:0">${esc(폼.설명)}</textarea></div></div>
-  <div class="sec"><div class="sec-h">영상</div><div class="group">
-    <button class="row" data-act="목소리"><span>목소리</span><span class="값"><span>${esc(목.느낌 || s.목소리 || '')}</span>${아이콘.다음}</span></button>
-    <div class="블록"><span style="font-size:16px">길이</span><div class="seg" style="grid-template-columns:repeat(${앱.설정표.길이.length},1fr)">${길이}</div></div>
-    <div class="row"><span>나레이션</span>${스위치('켜기', s.나레이션, '나레이션', 'data-k="나레이션"')}</div>
+  <div class="묶음"><div class="머리">내용</div><div class="판">${글칸}${링크}</div></div>
+  <div class="묶음"><div class="머리">설명${정보단추('설명')}</div>${정보창('설명', '담고 싶은 내용·상황·말투를 마음껏 적어 주세요. 대본에 꼭 반영해요.')}
+    <div class="설명판"><textarea class="글상자" data-설명 rows="3" placeholder="자유롭게 적어 주세요">${esc(폼.설명)}</textarea></div></div>
+  <div class="묶음"><div class="머리">영상</div><div class="판">
+    <button class="줄" data-act="목소리"><span>목소리</span><span class="값"><span>${esc(목.느낌 || s.목소리 || '')}</span>${아이콘.다음}</span></button>
+    <div class="칸"><span style="font-size:17px">길이</span>${나눔('길이', 앱.설정표.길이.map(n => [n, n + '초']), s.길이)}</div>
+    <div class="줄"><span>나레이션</span>${스위치('켜기', s.나레이션, '나레이션', 'data-k="나레이션"')}</div>
   </div></div>
-  ${손글씨 ? '' : `<div class="sec"><div class="sec-h">자막</div><div class="group">
-    <div class="row"><span>말 자막</span>${스위치('켜기', s.자막표시, '말 자막', 'data-k="자막표시"')}</div>
-    <button class="row" data-act="자막"><span>스타일·크기</span><span class="값"><img src="${esc(주소(스타일.미리보기))}" alt="" style="width:54px;height:40px;object-fit:cover;border-radius:6px"><span>${esc(s.자막)} · ${s.자막크기}</span>${아이콘.다음}</span></button>
-    <div class="row"><span>${esc(카테고리글[c.이름] || '핵심 글씨 크게')}</span>${스위치('켜기', s.이름표시, '이름 크게', 'data-k="이름표시"')}</div>
+  ${손글씨 ? '' : `<div class="묶음"><div class="머리">자막</div><div class="판">
+    <div class="줄"><span>말 자막</span>${스위치('켜기', s.자막표시, '말 자막', 'data-k="자막표시"')}</div>
+    <button class="줄" data-act="자막"><span>스타일·크기</span><span class="값"><span>${esc(s.자막)} · ${s.자막크기}</span>${아이콘.다음}</span></button>
+    ${이름크게글[c.이름] ? `<div class="줄"><span>${esc(이름크게글[c.이름])}</span>${스위치('켜기', s.이름표시, '이름 크게', 'data-k="이름표시"')}</div>` : ''}
   </div></div>`}
-  <div class="sec"><div class="sec-h">배경음</div><div class="group">
-    <div class="row"><span>배경음</span>${스위치('켜기', s.배경음, '배경음', 'data-k="배경음"')}</div>
-    ${s.배경음 ? `<div class="블록"><div class="seg" style="grid-template-columns:1fr 1fr">
-      <button data-act="배경음모드" data-v="자동" aria-pressed="${s.배경음모드 !== '직접'}">자동</button>
-      <button data-act="배경음모드" data-v="직접" aria-pressed="${s.배경음모드 === '직접'}">직접</button></div>
-      ${s.배경음모드 === '직접' ? `<textarea class="글상자" data-설정="배경음요청" rows="2" placeholder="예: 잔잔한 피아노, 카페 느낌">${esc(s.배경음요청 || '')}</textarea>` : ''}</div>` : ''}
+  <div class="묶음"><div class="머리">배경음</div><div class="판">
+    <div class="줄"><span>배경음</span>${스위치('켜기', s.배경음, '배경음', 'data-k="배경음"')}</div>
+    ${s.배경음 ? `<div class="칸">${나눔('배경음모드', [['자동', '자동'], ['직접', '직접 적기']], s.배경음모드 === '직접' ? '직접' : '자동')}
+      ${s.배경음모드 === '직접' ? `<textarea class="글상자" data-설정="배경음요청" rows="1" placeholder="잔잔한 피아노, 카페 느낌">${esc(s.배경음요청 || '')}</textarea>` : ''}</div>` : ''}
   </div></div>
-  <div class="group">
-    ${손글씨 ? '' : `<div class="row"><span>화면 효과</span>${스위치('켜기', s.효과, '화면 효과', 'data-k="효과"')}</div>
-    <div class="row"><span>원래 소리</span>${스위치('켜기', s.원래소리켬, '원래 소리', 'data-k="원래소리켬"')}</div>`}
-    ${c.이름 === '쇼핑' || c.이름 === '맛집' ? `<div class="row"><span>광고 표시</span>${스위치('켜기', s.제휴광고, '광고 표시', 'data-k="제휴광고"')}</div>` : ''}
-  </div>
-  <div class="sec"><div class="sec-h">프리셋</div><div class="칩줄">${프리셋}<button class="프리셋 점선" data-act="프리셋저장">지금 설정 저장</button></div></div>
-  <button class="btn" id="변환단추" data-act="변환" ${막힘 ? 'disabled' : ''}>${esc(단추)}</button>`;
+  ${(손글씨 && c.이름 !== '쇼핑' && c.이름 !== '맛집') ? '' : `<div class="판">
+    ${손글씨 ? '' : `<div class="줄"><span>화면 효과</span>${스위치('켜기', s.효과, '화면 효과', 'data-k="효과"')}</div>
+    <div class="줄"><span>원래 소리</span>${스위치('켜기', s.원래소리켬, '원래 소리', 'data-k="원래소리켬"')}</div>`}
+    ${c.이름 === '쇼핑' || c.이름 === '맛집' ? `<div class="줄"><span>광고 표시</span>${스위치('켜기', s.제휴광고, '광고 표시', 'data-k="제휴광고"')}</div>` : ''}
+  </div>`}
+  <div class="묶음"><div class="머리">프리셋</div><div class="칩들">${프리셋}<button class="칩 점선" data-act="프리셋저장">지금 설정 저장</button></div></div>
+  <div class="아래바"><button class="단추" id="변환단추" data-act="변환" ${막힘 ? 'disabled' : ''}>${esc(단추글)}</button></div>`;
 };
+function 자료수글() { const p = 앱.폼.자료.filter(x => !x.영상).length, v = 앱.폼.자료.filter(x => x.영상).length; return [p && '사진 ' + p, v && '영상 ' + v].filter(Boolean).join(' · '); }
+function 변환상태() {
+  const 폼 = 앱.폼;
+  if (!폼.편집 && 폼.c.자료필요 && !폼.자료.length) return [폼.준비 ? '불러오는 중' : '사진·영상을 넣어 주세요', true];
+  if (폼.자료.some(x => x.상태 === '올리는중' || x.상태 === '대기') || 폼.준비) return ['올리는 중 ' + 전체진행() + '%', true];
+  if (폼.자료.some(x => x.상태 === '오류')) return ['쓸 수 없는 자료를 빼 주세요', true];
+  return [폼.편집 ? '다시 만들기' : '변환', false];
+}
+후처리.만들기 = v => { $$('textarea.글상자', v.el).forEach(늘이기); };
 function 자료칸(x) {
   const 그림 = x.서버썸 ? `<img src="${esc(주소(x.서버썸))}" alt="">` : x.썸url ? `<img src="${x.썸url}" alt="">` :
     x.영상 ? `<video src="${x.url}#t=0.1" muted playsinline preload="metadata"></video>` : `<img src="${x.url}" alt="" onerror="this.style.opacity=0">`;
-  let 덮개 = '';
-  if (x.상태 === '오류') 덮개 = `<div class="덮개 빨">${esc(x.오류 || '쓸 수 없음')}</div>`;
-  else if (x.상태 === '올리는중' || x.상태 === '대기') 덮개 = `<div class="덮개">${x.크기 ? Math.floor(100 * x.받음 / x.크기) : 0}%</div>`;
-  return `<div class="자료" id="자료_${x.lid}">${그림}${x.영상 ? `<span class="영상표">${아이콘.작은재생}</span>` : ''}${덮개}
+  return `<div class="자료" id="자료_${x.lid}">${그림}${x.영상 ? `<span class="영상표">${아이콘.영상}영상</span>` : ''}${덮개글(x)}
     ${x.고정 ? '' : `<button class="빼기" data-act="자료빼기" data-lid="${x.lid}" aria-label="빼기">${아이콘.엑스}</button>`}</div>`;
 }
+function 덮개글(x) {
+  if (x.상태 === '오류') return `<div class="오류">${esc(x.오류 || '쓸 수 없음')}</div>`;
+  if (x.상태 === '올리는중' || x.상태 === '대기') {
+    const 퍼 = x.크기 ? x.받음 / x.크기 : 0, 둘레 = 2 * Math.PI * 14;
+    return `<div class="덮개"><svg width="36" height="36" viewBox="0 0 36 36" style="transform:rotate(-90deg)"><circle class="틀" cx="18" cy="18" r="14"/><circle class="값" cx="18" cy="18" r="14" stroke-dasharray="${둘레}" stroke-dashoffset="${둘레 * (1 - 퍼)}"/></svg></div>`;
+  }
+  return '';
+}
 function 전체진행() {
-  const xs = 앱.폼.자료.filter(x => x.크기);
-  const 합 = xs.reduce((a, x) => a + x.크기, 0), 받 = xs.reduce((a, x) => a + Math.min(x.받음, x.크기), 0);
+  const xs = 앱.폼.자료.filter(x => x.크기), 합 = xs.reduce((a, x) => a + x.크기, 0), 받 = xs.reduce((a, x) => a + Math.min(x.받음, x.크기), 0);
   return 합 ? Math.floor(100 * 받 / 합) : 0;
 }
 function 자료새로() {
-  if (!앱.폼 || 지금보기().이름 !== '만들기') return;
-  const 판 = $('#자료줄'); if (!판) return;
+  if (!앱.폼) return;
   for (const x of 앱.폼.자료) {
-    const el = document.getElementById('자료_' + x.lid);
-    if (!el) continue;
-    const 덮 = el.querySelector('.덮개');
-    const 새덮 = x.상태 === '오류' ? `<div class="덮개 빨">${esc(x.오류 || '쓸 수 없음')}</div>` :
-      (x.상태 === '올리는중' || x.상태 === '대기') ? `<div class="덮개">${x.크기 ? Math.floor(100 * x.받음 / x.크기) : 0}%</div>` : '';
-    if (덮) 덮.outerHTML = 새덮 || ''; else if (새덮) el.insertAdjacentHTML('beforeend', 새덮);
+    const el = document.getElementById('자료_' + x.lid); if (!el) continue;
+    const 덮 = $('.덮개, .오류', el), 새 = 덮개글(x);
+    if (덮 && 새 && 덮.classList.contains('덮개') && 새.includes('class="덮개"')) {
+      const c = $('.값', 덮); if (c) c.style.strokeDashoffset = 2 * Math.PI * 14 * (1 - (x.크기 ? x.받음 / x.크기 : 0));
+    } else if (덮) { if (새) 덮.outerHTML = 새; else { 덮.style.opacity = '0'; setTimeout(() => 덮.remove(), 300); } }
+    else if (새) el.insertAdjacentHTML('beforeend', 새);
   }
-  const 단추 = $('#변환단추');
-  if (단추) {
-    const 폼 = 앱.폼, 남은 = 폼.자료.filter(x => x.상태 === '올리는중' || x.상태 === '대기').length, 오류 = 폼.자료.some(x => x.상태 === '오류');
-    if (!폼.편집 && 폼.c.자료필요 && !폼.자료.length) { 단추.disabled = true; 단추.textContent = '사진·영상을 넣어 주세요'; }
-    else if (남은) { 단추.disabled = true; 단추.textContent = '올리는 중 ' + 전체진행() + '%'; }
-    else if (오류) { 단추.disabled = true; 단추.textContent = '쓸 수 없는 자료를 빼 주세요'; }
-    else { 단추.disabled = false; 단추.textContent = 폼.편집 ? '다시 만들기' : '변환'; }
-  }
-  const 수 = $('#자료수');
-  if (수) { const p = 앱.폼.자료.filter(x => !x.영상).length, v = 앱.폼.자료.filter(x => x.영상).length;
-    수.textContent = (p ? '사진 ' + p : '') + (p && v ? ' · ' : '') + (v ? '영상 ' + v : ''); }
+  const 단추 = document.getElementById('변환단추');
+  if (단추 && !단추.querySelector('.돌이')) { const [글, 막] = 변환상태(); 단추.textContent = 글; 단추.disabled = 막; }
+  const 수 = document.getElementById('자료수'); if (수) 수.textContent = 자료수글();
 }
-후처리.만들기 = () => { document.querySelectorAll('textarea.글상자').forEach(늘이기); };
-function 늘이기(t) { t.style.height = 'auto'; t.style.height = Math.max(46, t.scrollHeight) + 'px'; }
+function 늘이기(t) { t.style.height = 'auto'; t.style.height = Math.max(28, t.scrollHeight) + 'px'; }
 
-/* ---- 올리기(조각으로 나눠서, 끊겨도 이어서) ---- */
+/* ── 올리기: 8MB 조각, 끊기면 이어서, 크기·개수 제한 없음 ── */
+let 깨움잠금 = null;
+async function 화면깨워두기(켬) {
+  try {
+    if (켬 && !깨움잠금 && 'wakeLock' in navigator) { 깨움잠금 = await navigator.wakeLock.request('screen'); 깨움잠금.addEventListener('release', () => { 깨움잠금 = null; }); }
+    if (!켬 && 깨움잠금) { await 깨움잠금.release(); 깨움잠금 = null; }
+  } catch (e) { 깨움잠금 = null; }
+}
 const 올리개 = {
   도는수: 0, 최대: 2,
   넣기(file) {
     const 영상 = (file.type || '').startsWith('video') || /\.(mov|mp4|m4v|avi|mkv|webm|3gp)$/i.test(file.name || '');
     const x = { lid: Math.random().toString(36).slice(2, 10), file, 이름: file.name || (영상 ? '영상.mov' : '사진.jpg'), 크기: file.size,
       종류: file.type || '', url: URL.createObjectURL(file), 영상, 올림id: null, 받음: 0, 상태: '대기', 오류: null, 조각: 8 * 1024 * 1024 };
+    if (!x.크기) { x.상태 = '오류'; x.오류 = '빈 파일이에요'; 오류보내기(`빈 파일 ${x.이름} ${x.종류}`); }
     앱.폼.자료.push(x);
     return x;
   },
   돌기() {
     if (!앱.폼) return;
+    화면깨워두기(앱.폼.자료.some(y => y.상태 === '대기' || y.상태 === '올리는중'));
     while (this.도는수 < this.최대) {
-      const x = 앱.폼.자료.find(y => y.상태 === '대기');
-      if (!x) return;
+      const x = 앱.폼.자료.find(y => y.상태 === '대기'); if (!x) return;
       x.상태 = '올리는중'; this.도는수++;
-      this.하나(x).catch(() => {}).finally(() => { this.도는수--; 자료새로(); this.돌기(); });
+      this.하나(x).catch(e => 오류보내기('올리기: ' + e.message)).finally(() => { this.도는수--; 자료새로(); this.돌기(); });
     }
   },
   async 하나(x) {
-    let 쉼시간 = 1000;
+    let 쉼시간 = 1000, 실패수 = 0;
     while (x.상태 === '올리는중') {
       try {
         if (!x.올림id) {
@@ -457,107 +746,120 @@ const 올리개 = {
         if (x.받음 >= x.크기) { await this.확인(x); return; }
         const 끝 = Math.min(x.크기, x.받음 + x.조각);
         const r = await api(`uploads/${x.올림id}?at=${x.받음}`, { method: 'PUT', raw: x.file.slice(x.받음, 끝) });
-        x.받음 = r.받음; 쉼시간 = 1000; 자료새로();
+        x.받음 = r.받음; 쉼시간 = 1000; 실패수 = 0; 자료새로();
         if (r.상태 && r.상태 !== 'receiving') { await this.확인(x, r); return; }
       } catch (e) {
         if (x.상태 !== '올리는중') return;
-        if (e.코드 && e.코드 >= 400 && e.코드 < 500 && e.코드 !== 409 && e.코드 !== 429 && e.코드 !== 408) {
-          x.상태 = '오류'; x.오류 = e.message; 자료새로(); return;
+        if ((e.코드 && e.코드 >= 400 && e.코드 < 500 && ![408, 409, 429].includes(e.코드)) || e.코드 === 507) {
+          x.상태 = '오류'; x.오류 = e.message; 자료새로(); 오류보내기(`올리기 거절 ${x.이름} ${x.크기} ${e.코드} ${e.message}`); return;
         }
-        if (e.코드 === 507) { x.상태 = '오류'; x.오류 = e.message; 자료새로(); return; }
+        if (++실패수 === 6) 오류보내기(`올리기 재시도 계속 ${x.이름} ${x.크기} ${e.message}`);
         await 쉼(쉼시간); 쉼시간 = Math.min(쉼시간 * 2, 15000);
         if (x.올림id) { try { const s = await api('uploads/' + x.올림id); x.받음 = s.받음; if (s.상태 !== 'receiving') { await this.확인(x, s); return; } } catch (_) {} }
       }
     }
   },
   async 확인(x, r) {
-    for (let i = 0; i < 240 && x.상태 === '올리는중'; i++) {
+    for (let i = 0; i < 300 && x.상태 === '올리는중'; i++) {
       const s = r && (r.상태 === 'ok' || r.상태 === 'bad') ? r : await api('uploads/' + x.올림id).catch(() => null);
       r = null;
       if (s && s.상태 === 'ok') { x.상태 = '완료'; 자료새로(); 썸바꾸기(x); return; }
       if (s && s.상태 === 'bad') { x.상태 = '오류'; x.오류 = s.오류 || '쓸 수 없는 파일'; 자료새로(); return; }
-      await 쉼(800);
+      await 쉼(900);
     }
   },
 };
 async function 썸바꾸기(x) {
-  const el = document.getElementById('자료_' + x.lid);
-  const img = el && el.querySelector('img');
-  if (!x.영상 && img && img.naturalWidth > 0) return;          // 브라우저가 이미 잘 그린 사진은 그대로
+  const el = document.getElementById('자료_' + x.lid), img = el && $('img', el);
+  if (!x.영상 && img && img.naturalWidth > 0) return;
   try {
     const b = await api(`uploads/${x.올림id}/thumb`, { blob: true });
     x.썸url = URL.createObjectURL(b);
-    const 칸 = document.getElementById('자료_' + x.lid);
-    const 그림 = 칸 && 칸.querySelector('img,video');
+    const 칸 = document.getElementById('자료_' + x.lid), 그림 = 칸 && $('img,video', 칸);
     if (그림) 그림.outerHTML = `<img src="${x.썸url}" alt="">`;
   } catch (e) { /* 미리보기만 못 바꿈 */ }
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && 앱.폼) 올리개.돌기(); });
 window.addEventListener('online', () => { if (앱.폼) 올리개.돌기(); });
+// 사진 앱에서 고르고 돌아왔는데 아직 파일이 안 왔으면(아이클라우드 영상 받는 중 등) '불러오는 중' 칸을 띄운다
+let 고르는중 = 0;
+window.addEventListener('focus', () => {
+  if (!고르는중 || !앱.폼) return;
+  setTimeout(() => {
+    if (!고르는중 || !앱.폼 || 지금().이름 !== '만들기') return;
+    앱.폼.준비 = true; 다시그리기();
+    setTimeout(() => { if (앱.폼 && 앱.폼.준비) { 앱.폼.준비 = false; 고르는중 = 0; 다시그리기(); } }, 180000);
+  }, 700);
+});
 
-/* ---- 목소리 ---- */
+/* ── 목소리 ── */
 화면.목소리 = () => {
   const s = 앱.폼.설정, 기본 = 앱.폼.c.기본.목소리;
   const 줄 = g => (앱.설정표.목소리 || []).filter(v => v.성별 === g).map(v => `<div class="목줄">
-      <button class="동그란" data-act="듣기" data-n="${esc(v.이름)}" aria-label="미리 듣기" ${v.샘플 ? '' : 'disabled style="opacity:.35"'}>${앱.듣는중 === v.이름 ? 아이콘.멈춤 : 아이콘.재생}</button>
+      <button class="듣기${앱.듣는중 === v.이름 ? ' 켬' : ''}" data-act="듣기" data-n="${esc(v.이름)}" aria-label="미리 듣기" ${v.샘플 ? '' : 'disabled'}>${앱.듣는중 === v.이름 ? '<span class="막대들"><i></i><i></i><i></i></span>' : 아이콘.재생}</button>
       <button class="고름" data-act="목소리고름" data-n="${esc(v.이름)}"><span class="이름들"><b>${esc(v.느낌)}${v.이름 === 기본 ? '<span class="추천">추천</span>' : ''}</b><small>${esc(v.이름)}${v.샘플 ? '' : ' · 미리 듣기 준비 중'}</small></span>${s.목소리 === v.이름 ? 아이콘.체크 : ''}</button></div>`).join('');
-  return 막대('목소리', 앱.폼.c.이름) + `<div class="sec"><div class="sec-h">여자</div><div class="group">${줄('여')}</div></div>
-    <div class="sec"><div class="sec-h">남자</div><div class="group">${줄('남')}</div></div>`;
+  return 막대('목소리', 앱.폼.c.이름) + `<div class="묶음"><div class="머리">여자</div><div class="판">${줄('여')}</div></div>
+    <div class="묶음"><div class="머리">남자</div><div class="판">${줄('남')}</div></div>`;
 };
-function 멈추기소리() { const a = $('#소리'); if (a) { a.pause(); } 앱.듣는중 = null; }
+function 멈추기소리() { const a = $('#소리'); if (a && !a.paused) a.pause(); 앱.듣는중 = null; }
+function 듣기칠() {          // 재생 표시만 바꾼다(목록을 다시 그리지 않음)
+  const v = 지금(); if (!v || v.이름 !== '목소리') return;
+  $$('.듣기', v.el).forEach(b => { const 켬 = b.dataset.n === 앱.듣는중; b.classList.toggle('켬', 켬); b.innerHTML = 켬 ? '<span class="막대들"><i></i><i></i><i></i></span>' : 아이콘.재생; });
+}
 
-/* ---- 자막(실제 크기 미리보기) ---- */
-화면.자막 = v => {
-  const s = 앱.폼.설정, 보기 = v.보기 || '자막';
-  const 높이 = Math.round(100 * s.자막위치 / 1920);
+/* ── 자막(스타일·크기·높이 — 손가락을 따라 바로 바뀜) ── */
+화면.자막 = () => {
+  const s = 앱.폼.설정;
   const 스 = (앱.설정표.스타일 || []).map(x => `<button class="스타일칸" data-act="스타일" data-n="${esc(x.이름)}" aria-pressed="${s.자막 === x.이름}">
-      <img src="${esc(주소(x.미리보기))}" alt="${esc(x.이름)} 미리보기"><span>${esc(x.이름)}${s.자막 === x.이름 ? 아이콘.체크 : ''}</span></button>`).join('');
+      <img src="${esc(주소(x.미리보기))}" alt="${esc(x.이름)}"><span>${esc(x.이름)}</span></button>`).join('');
   return 막대('자막', 앱.폼.c.이름) + `
-    <div class="폰틀"><img id="미리그림" alt="자막 미리보기"><i class="불러옴" id="불러옴"></i></div>
-    <div class="seg" style="grid-template-columns:1fr 1fr;width:240px;align-self:center">
-      <button data-act="미리보기종류" data-v="자막" aria-pressed="${보기 === '자막'}">말 자막</button>
-      <button data-act="미리보기종류" data-v="이름" aria-pressed="${보기 === '이름'}">${앱.폼.c.이름 === '쇼핑' ? '제품명·가격' : 앱.폼.c.이름 === '맛집' ? '가게·가격' : '큰 글씨'}</button></div>
-    <div class="sec"><div class="sec-h">크기${정보단추('크기')}</div>${정보창('크기', '영상(1080×1920) 위에 그려지는 실제 글자 크기예요. 화면 폭보다 길면 저절로 조금 줄여서 한 줄에 맞춰요.')}
-      <div class="group">
-        ${밀기('말 자막', '자막크기', s.자막크기, 30, 130, '자막')}
-        ${밀기(앱.폼.c.이름 === '쇼핑' ? '제품명·가격' : 앱.폼.c.이름 === '맛집' ? '가게·가격' : '큰 글씨', '이름크기', s.이름크기, 40, 190, '이름')}
-        <div class="블록"><div style="display:flex;justify-content:space-between;font-size:16px"><span>높이</span><span class="수" id="값_자막위치" style="min-width:0;color:var(--sub)">위에서 ${높이}%</span></div>
-          <div class="밀기줄"><input type="range" min="300" max="1650" step="10" value="${s.자막위치}" data-밀기="자막위치" aria-label="자막 높이"></div></div>
-      </div></div>
-    <div class="sec"><div class="sec-h">스타일</div><div class="스타일판">${스}</div></div>`;
+    <div class="무대띠"><div class="화면틀" id="자막무대"><img class="바탕" id="자막바탕" alt=""><div class="안내선"></div><div class="자막" id="자막글"></div></div></div>
+    <div class="흐림" style="font-size:13px;margin-top:-14px">자막을 위아래로 끌어도 높이가 바뀌어요</div>
+    <div class="판">
+      <div class="칸"><div class="밀기머리"><span>크기</span><b id="값_자막크기">${s.자막크기}</b></div>
+        <div class="밀기줄">${아이콘.작은글}${밀기('자막크기', s.자막크기, 30, 130)}${아이콘.큰글}</div></div>
+      <div class="칸"><div class="밀기머리"><span>높이</span><b id="값_자막위치">${높이글(s.자막위치)}</b></div>
+        <div class="밀기줄">${아이콘.위}${밀기('자막위치', s.자막위치, 300, 1650, 5)}${아이콘.아래}</div></div>
+    </div>
+    <div class="묶음"><div class="머리">스타일</div><div class="스타일판">${스}</div></div>`;
 };
-function 밀기(라벨, k, 값, 작, 큰, 보기) {
-  return `<div class="블록"><div style="display:flex;justify-content:space-between;align-items:center;font-size:16px"><span>${esc(라벨)}</span></div>
-    <div class="밀기줄"><button class="작은동" data-act="한칸" data-k="${k}" data-d="-2" data-보기="${보기}" aria-label="작게">−</button>
-    <input type="range" min="${작}" max="${큰}" step="1" value="${값}" data-밀기="${k}" data-보기="${보기}" aria-label="${esc(라벨)} 크기">
-    <button class="작은동" data-act="한칸" data-k="${k}" data-d="2" data-보기="${보기}" aria-label="크게">+</button>
-    <span class="수" id="값_${k}">${값}</span></div></div>`;
+function 높이글(y) { return '위에서 ' + Math.round(100 * y / 1920) + '%'; }
+function 자막무대그리기() {
+  const v = 지금(); if (!v || v.이름 !== '자막') return;
+  const 무대 = $('#자막무대', v.el), s = 앱.폼.설정, 비 = 무대.clientWidth / 1080, el = $('#자막글', v.el);
+  자막그리기(el, 스타일(s.자막), 미리글[앱.폼.c.이름] || '이 가격 실화예요?', { px: s.자막크기, 비 });
+  el.style.top = (s.자막위치 * 비) + 'px';
 }
-let 미리 = { t: 0, n: 0, url: null };
-function 미리보기새로() {
-  clearTimeout(미리.t);
-  미리.t = setTimeout(async () => {
-    const v = 지금보기(); if (v.이름 !== '자막') return;
-    const s = 앱.폼.설정, 폼 = 앱.폼;
-    const q = new URLSearchParams({ style: s.자막, size: s.자막크기, name: s.이름크기, y: s.자막위치, mode: v.보기 || '자막', w: 540,
-      text: 미리글[폼.c.이름] || '이 가격 실화예요?', nametext: Object.values(폼.글).find(x => x && x.trim()) || (폼.c.이름 === '맛집' ? '성수 손칼국수' : '접이식 서랍 정리함') });
-    const 바탕 = 폼.자료.find(x => x.올림id && x.상태 === '완료');
-    if (바탕) q.set('upload', 바탕.올림id); else if (폼.편집) q.set('job', 폼.편집);
-    const n = ++미리.n;
-    const 점 = $('#불러옴'); if (점) 점.classList.add('켬');
-    try {
-      const b = await api('preview?' + q, { blob: true });
-      if (n !== 미리.n) return;
-      const img = $('#미리그림'); if (!img) return;
-      if (미리.url) URL.revokeObjectURL(미리.url);
-      미리.url = URL.createObjectURL(b); img.src = 미리.url;
-    } catch (e) { /* 다음 움직임에 다시 */ }
-    finally { if (n === 미리.n && $('#불러옴')) $('#불러옴').classList.remove('켬'); }
-  }, 110);
+후처리.자막 = v => {
+  const img = $('#자막바탕', v.el), 폼 = 앱.폼;
+  const 첫 = 폼.자료.find(x => !x.영상 && x.url && x.상태 !== '오류') || 폼.자료.find(x => x.썸url);
+  img.onerror = () => { img.onerror = null; img.src = '바탕_기본.jpg'; };
+  img.src = 첫 ? (첫.썸url || 첫.url) : (폼.자료[0] && 폼.자료[0].서버썸 ? 주소(폼.자료[0].서버썸) : '바탕_기본.jpg');
+  requestAnimationFrame(자막무대그리기);
+  끌기붙이기($('#자막무대', v.el), $('#자막글', v.el), y => {
+    폼.설정.자막위치 = Math.round(Math.max(300, Math.min(1650, y)) / 5) * 5; 폼.프리셋 = null;
+    const m = $('[data-밀기="자막위치"]', v.el); if (m) { m.value = 폼.설정.자막위치; 밀기칠(m); }
+    $('#값_자막위치', v.el).textContent = 높이글(폼.설정.자막위치);
+    return 폼.설정.자막위치;
+  });
+};
+function 끌기붙이기(무대, 글, 바꿈) {           // 무대 위 자막을 손가락으로 위아래로 끌기
+  let 끌 = null;
+  const 선 = $('.안내선', 무대);
+  글.addEventListener('pointerdown', e => {
+    e.preventDefault(); try { 글.setPointerCapture(e.pointerId); } catch (_) {}
+    끌 = { y0: e.clientY, top0: parseFloat(글.style.top) || 0 }; 글.classList.add('끌림'); if (선) { 선.style.top = 글.style.top; 선.classList.add('켬'); }
+  });
+  글.addEventListener('pointermove', e => {
+    if (!끌) return;
+    const 비 = 무대.clientWidth / 1080, y = 바꿈((끌.top0 + (e.clientY - 끌.y0)) / 비);
+    글.style.top = (y * 비) + 'px'; if (선) 선.style.top = (y * 비) + 'px';
+  });
+  const 끝 = () => { if (!끌) return; 끌 = null; 글.classList.remove('끌림'); if (선) 선.classList.remove('켬'); };
+  글.addEventListener('pointerup', 끝); 글.addEventListener('pointercancel', 끝);
 }
-후처리.자막 = () => 미리보기새로();
 
-/* ---- 작업(진행·검수·완성) ---- */
+/* ── 작업(진행·검수·완성) ── */
 화면.작업 = v => {
   const j = v.자료;
   if (!j) return 막대('', '홈') + '<div class="전체말"><div class="돌이"></div></div>';
@@ -565,122 +867,195 @@ function 미리보기새로() {
   if (j.상태 === 'done') return 완성화면(j);
   return 진행화면(j);
 };
-function 진행화면(j) {
-  const 단계 = (j.단계 || []).map(s => `<div class="단계"><span class="점 ${s.상태}">${s.상태 === '완료' ? 아이콘.흰체크 : s.상태 === '진행중' ? '<i></i>' : ''}</span>
-      <span style="flex:1;${s.상태 === '남음' ? 'color:var(--sub2)' : s.상태 === '진행중' ? 'font-weight:700' : ''}">${esc(s.이름)}</span></div>`).join('');
-  const 남은 = j.상태 === 'running' && j.남은초 ? (j.남은초 < 60 ? '1분 안에 끝나요' : '약 ' + Math.ceil(j.남은초 / 60) + '분 남음') : j.표시;
-  let 상자 = '';
-  if (j.상태 === 'waiting') 상자 = `<div class="알림상자">${esc(j.표시)}</div>`;
-  if (j.상태 === 'failed') 상자 = `<div class="알림상자 빨">${esc(j.실패 || j.표시)}</div>`;
-  if (j.상태 === 'stopped') 상자 = `<div class="알림상자">멈춘 작업이에요. 다시 시작하면 멈춘 단계부터 이어서 해요.</div>`;
-  const 단추 = j.상태 === 'failed' || j.상태 === 'stopped' || j.상태 === 'waiting'
-    ? `<div class="둘"><button class="btn2" data-act="다시시도">${j.상태 === 'waiting' ? '지금 다시 해 보기' : '다시 시작'}</button><button class="btn2 빨강" data-act="지우기">지우기</button></div>`
-    : `<div class="둘"><button class="btn2" data-act="멈추기">멈추기</button><button class="btn2 빨강" data-act="지우기">지우기</button></div>`;
-  return 막대(j.제목, '홈') + `<div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 0 4px">
-      <div class="큰수">${j.진행}%</div><div class="막대"><i style="width:${j.진행}%"></i></div><div class="흐림">${esc(남은)}</div></div>
-    ${상자}<div class="group">${단계}</div>${단추}`;
+function 남은글(j) {
+  if (j.상태 === 'running') return j.남은초 ? (j.남은초 < 60 ? '1분 안에 끝나요' : '약 ' + Math.ceil(j.남은초 / 60) + '분 남음') : j.표시;
+  if (j.상태 === 'queued') return j.차례 ? `${j.차례}번째 차례예요` : '곧 시작해요';
+  return j.상태 === 'waiting' ? '잠시 기다리는 중' : j.상태 === 'failed' ? '만들지 못했어요' : '멈춘 작업이에요';
 }
+function 진행화면(j) {
+  const 단계 = (j.단계 || []).map(s => `<div class="단계" data-단계="${esc(s.이름)}"><span class="점 ${s.상태}">${s.상태 === '완료' ? 아이콘.흰체크 : s.상태 === '진행중' ? '<i></i>' : ''}</span>
+      <span style="flex:1;${s.상태 === '남음' ? 'color:var(--sub)' : s.상태 === '진행중' ? 'font-weight:600' : ''}">${esc(s.이름)}</span></div>`).join('');
+  let 글 = '';
+  if (j.상태 === 'waiting') 글 = `<div class="알림글"><b>기다리는 중</b>${esc(j.표시)}</div>`;
+  if (j.상태 === 'failed') 글 = `<div class="알림글 빨"><b>만들지 못했어요</b>${esc(j.실패 || j.표시)}</div>`;
+  if (j.상태 === 'stopped') 글 = `<div class="알림글">다시 시작하면 멈춘 단계부터 이어서 해요.</div>`;
+  const 단추 = ['failed', 'stopped', 'waiting'].includes(j.상태)
+    ? `<div class="둘"><button class="보조" data-act="다시시도">${j.상태 === 'waiting' ? '지금 해 보기' : '다시 시작'}</button><button class="보조 빨" data-act="지우기">삭제</button></div>`
+    : `<div class="둘"><button class="보조" data-act="멈추기">멈추기</button><button class="보조 빨" data-act="지우기">삭제</button></div>`;
+  return 막대(j.제목, '홈') + `<div class="고리판"><div class="고리" id="진행고리">${고리(j.진행)}<div class="수"><span id="진행수">${j.진행}</span><small>%</small></div></div>
+      <div class="흐림" id="남은글">${esc(남은글(j))}</div></div>
+    ${글}<div class="판">${단계}</div>${단추}`;
+}
+function 자막고치기단추(j) { return j.자막편집 && j.카테고리 !== '노트'; }
 function 검수화면(j) {
-  const 확인 = (j.확인할점 || []).length ? `<div class="알림상자">확인해 주세요<br>${j.확인할점.map(x => '· ' + esc(x.replace(/\s*—\s*사실인지 확인$/, ''))).join('<br>')}</div>` : '';
+  const 확인 = (j.확인할점 || []).length ? `<div class="알림글"><b>확인해 주세요</b>${j.확인할점.map(x => '· ' + esc(x.replace(/\s*—\s*(사실인지 확인|직접 들어 보기)$/, ''))).join('<br>')}</div>` : '';
   return 막대(j.제목, '홈') + `<div class="영상틀"><video src="${esc(주소(j.결과.저화질))}" controls playsinline preload="metadata" poster="${esc(주소(j.결과.썸네일 || j.썸))}"></video></div>
     ${확인}
-    <div class="sec"><div class="sec-h">고칠 점</div><div class="설명칸" style="min-height:0"><textarea class="글상자" id="고칠점" rows="2" placeholder="예: 가격 장면 더 길게, 첫 문장 더 짧게" style="background:transparent;padding:0"></textarea></div></div>
-    <div class="둘"><button class="btn2" data-act="설정고치기">설정 바꾸기</button><button class="btn2" data-act="고쳐다시">다시 만들기</button></div>
-    <button class="btn" data-act="좋아요">좋아요 · 고화질로</button>
-    <button class="btn2 빨강" data-act="지우기" style="background:transparent">지우기</button>`;
+    <div class="${자막고치기단추(j) ? '둘' : ''}">${자막고치기단추(j) ? '<button class="보조" data-act="자막편집">자막 고치기</button>' : ''}<button class="보조" data-act="설정고치기">설정 바꾸기</button></div>
+    <div class="묶음"><div class="머리">고칠 점</div><div class="설명판" style="min-height:0"><textarea class="글상자" id="고칠점" rows="2" placeholder="가격 장면 더 길게, 첫 문장 더 짧게"></textarea></div>
+      <button class="보조" data-act="고쳐다시">고칠 점 반영해서 다시 만들기</button></div>
+    <div class="아래바"><button class="단추" data-act="좋아요">좋아요 · 고화질로 만들기</button></div>
+    <button class="보조 빨 투명" data-act="지우기">삭제</button>`;
 }
 function 완성화면(j) {
   const u = j.업로드 || {};
-  const 줄 = (이름, 글, k) => `<div class="복사줄"><div class="글"><small>${이름}</small><span>${esc(글)}</span></div>
-      <button class="복사단추" data-act="복사" data-k="${k}" aria-label="${이름} 복사">${아이콘.복사}</button></div>`;
+  const 줄 = (이름, 글, k) => `<div class="복사줄"><div class="글"><small>${이름}</small><span>${esc(글)}</span></div><button class="복사단추" data-act="복사" data-k="${k}" aria-label="${이름} 복사">${아이콘.복사}</button></div>`;
   return 막대('완성', '홈') + `<div class="영상틀"><video src="${esc(주소(j.결과.고화질 || j.결과.저화질))}" controls playsinline preload="metadata" poster="${esc(주소(j.결과.썸네일 || j.썸))}"></video></div>
-    <div class="둘"><button class="btn" style="min-height:52px;font-size:16px;border-radius:14px" data-act="영상저장" id="영상저장">영상 저장</button>
-      <button class="btn2" data-act="썸네일저장" id="썸네일저장">썸네일 저장</button></div>
-    <div class="group">${줄('제목', u.제목 || '', '제목')}${줄('설명', u.설명 || '', '설명')}${줄('태그', (u.태그 || []).join(', '), '태그')}</div>
-    <div class="둘"><button class="btn2" data-act="설정고치기">설정 바꾸기</button><button class="btn2 빨강" data-act="지우기">지우기</button></div>`;
+    <div class="둘"><button class="단추" style="height:52px;font-size:16px;border-radius:16px" data-act="영상저장">영상 저장</button><button class="보조" data-act="썸네일저장">썸네일 저장</button></div>
+    <div class="판">${줄('제목', u.제목 || '', '제목')}${줄('설명', u.설명 || '', '설명')}${줄('태그', (u.태그 || []).join(', '), '태그')}</div>
+    <div class="${자막고치기단추(j) ? '둘' : ''}">${자막고치기단추(j) ? '<button class="보조" data-act="자막편집">자막 고치기</button>' : ''}<button class="보조" data-act="설정고치기">설정 바꾸기</button></div>
+    <button class="보조 빨 투명" data-act="지우기">삭제</button>`;
 }
-let 작업타이머 = 0;
-async function 작업새로(id, 그림 = true) {
+function 진행패치(v, j) {         // 같은 상태면 숫자·고리·점만 부드럽게 바꾼다(깜빡이지 않게)
+  const el = v.el, c = $('#진행고리 .값', el);
+  if (c) c.style.strokeDashoffset = 2 * Math.PI * 64 * (1 - j.진행 / 100);
+  const 수 = $('#진행수', el); if (수) 수.textContent = j.진행;
+  const 남 = $('#남은글', el); if (남) 남.textContent = 남은글(j);
+  (j.단계 || []).forEach(s => {
+    const 줄 = $$('.단계', el).find(x => x.dataset.단계 === s.이름); if (!줄) return;
+    const 점 = $('.점', 줄);
+    if (!점.classList.contains(s.상태)) {
+      점.className = '점 ' + s.상태; 점.innerHTML = s.상태 === '완료' ? 아이콘.흰체크 : s.상태 === '진행중' ? '<i></i>' : '';
+      줄.children[1].style.cssText = 'flex:1;' + (s.상태 === '남음' ? 'color:var(--sub)' : s.상태 === '진행중' ? 'font-weight:600' : '');
+    }
+  });
+}
+async function 작업새로(v) {
   try {
-    const j = await api('jobs/' + id);
-    const v = 지금보기();
-    if (v.이름 !== '작업' || v.id !== id) return;
-    const 전 = v.자료;
-    v.자료 = j;
-    const 영상화면 = 전 && (전.상태 === 'review' || 전.상태 === 'done') && 전.상태 === j.상태;
-    if (그림 && !영상화면) 그리기(!전);       // 영상을 보는 중이면 다시 그리지 않는다(재생이 끊기지 않게)
-  } catch (e) { if (e.코드 === 404) { 토스트('없는 작업이에요'); 앱.보기 = [{ 이름: '홈' }]; 그리기(true); } }
+    const j = await api('jobs/' + v.id);
+    if (!v.el.isConnected) return;
+    const 전 = v.자료; v.자료 = j;
+    if (!전) { 다시그리기(v, false); return; }
+    if (전.상태 === j.상태 && ['running', 'queued'].includes(j.상태) && (전.단계 || []).length === (j.단계 || []).length) { 진행패치(v, j); return; }
+    if (전.상태 === j.상태 && ['review', 'done'].includes(j.상태)) return;
+    다시그리기(v, true);
+  } catch (e) { if (e.코드 === 404) { 토스트('없는 작업이에요'); 맨처음으로(); } }
 }
-function 작업열기(id) {
-  가기('작업', { id, 자료: (앱.작업들.find(x => x.id === id) && null) });
-  작업새로(id);
-}
-function 작업돌기() {
-  clearTimeout(작업타이머);
-  작업타이머 = setTimeout(async () => {
-    const v = 지금보기();
-    if (!document.hidden) {
-      if (v.이름 === '작업' && v.자료 && !['review', 'done'].includes(v.자료.상태)) await 작업새로(v.id);
+function 작업열기(id) { const v = 가기('작업', { id, 자료: null }); 작업새로(v); }
+let 돌기타이머 = 0;
+function 돌기() {
+  clearTimeout(돌기타이머);
+  돌기타이머 = setTimeout(async () => {
+    const v = 지금();
+    if (!document.hidden && v) {
+      if (v.이름 === '작업' && v.자료 && !['review', 'done'].includes(v.자료.상태)) await 작업새로(v);
       if (v.이름 === '홈') await 홈새로();
     }
-    작업돌기();
-  }, 지금보기().이름 === '작업' ? 2500 : 5000);
+    돌기();
+  }, 지금() && 지금().이름 === '작업' ? 2500 : 5000);
 }
 async function 홈새로() {
   try {
     const [d, 나] = await Promise.all([api('jobs'), api('me')]);
     앱.작업들 = d.작업; 앱.나 = 나;
-    if (지금보기().이름 === '홈') {
-      const el = $('#작업목록');
-      if (el) el.innerHTML = 앱.작업들.length ? 앱.작업들.map(작업줄).join('') : '<div class="빈줄">아직 만든 영상이 없어요</div>';
+    const v = 쌓임[0]; if (!v || v.이름 !== '홈') return;
+    const 목록 = $('#작업목록', v.el);
+    if (목록 && !$('.행앞[data-열림="1"]', 목록) && !$('.행앞.끌림', 목록)) {
+      const 새 = 작업목록글(); if (목록.innerHTML.length !== 새.length || 목록.dataset.글 !== 새) { 목록.innerHTML = 새; 목록.dataset.글 = 새; }
     }
-  } catch (e) { /* 끊김 표시는 api가 */ }
+    const 칩 = $('#음성칩', v.el); if (칩) 칩.innerHTML = 음성칩글(나);
+  } catch (e) { /* 끊김 표시는 api 가 */ }
 }
 
-/* ---- 설정 ---- */
+/* ── 자막 고치기(만든 영상의 자막을 하나씩) ── */
+const 색표 = [['', '기본'], ['#FFFFFF', '흰색'], ['#FFD43B', '노랑'], ['#FF922B', '주황'], ['#FF6B6B', '빨강'], ['#FF8FAB', '분홍'], ['#63E6BE', '민트'], ['#74C0FC', '하늘'], ['#111111', '검정']];
+화면.자막편집 = v => {
+  const d = v.자료;
+  if (!d) return 막대('자막 고치기', '검수') + '<div class="전체말"><div class="돌이"></div></div>';
+  if (!d.자막.length) return 막대('자막 고치기', '검수') + '<div class="전체말"><b>고칠 자막이 없어요</b><span>말 자막을 끈 영상이에요</span></div>';
+  const x = d.자막[v.고른];
+  const 칩 = d.자막.map((y, i) => `<button class="자막칩${i === v.고른 ? ' 켬' : ''}" data-act="자막고름" data-i="${i}">
+      <small>${칩머리(y)}</small><span>${esc(y.숨김 ? '(숨김) ' + y.글 : y.글)}</span></button>`).join('');
+  const 색 = 색표.map(([c, 이름]) => `<button class="색${c ? '' : ' 기본'}" style="${c ? 'background:' + c : ''}" data-act="자막색" data-c="${c}" aria-pressed="${(x.색 || '') === c}" aria-label="${이름}"></button>`).join('');
+  return 막대('자막 고치기', '검수') + `
+    <div class="무대띠"><div class="화면틀" id="편집무대"><img class="바탕" id="편집바탕" alt="" style="opacity:0"><span class="돌이 흰" id="편집돌이"></span><div class="안내선"></div><div class="자막 선택" id="편집글"></div></div></div>
+    <div class="자막띠" id="자막띠">${칩}</div>
+    <div class="판">
+      <div class="칸"><input class="입력" id="자막입력" value="${esc(x.글.replace(/\n/g, ' '))}" maxlength="40" enterkeyhint="done" aria-label="자막 글"></div>
+      <div class="칸"><div class="밀기머리"><span>크기</span><b id="값_편집크기">${x.크기}</b></div>
+        <div class="밀기줄">${아이콘.작은글}${밀기('편집크기', x.크기, 24, 200)}${아이콘.큰글}</div></div>
+      <div class="칸"><span style="font-size:17px">색</span><div class="색들">${색}</div></div>
+      <div class="줄"><span>이 자막 숨기기</span>${스위치('자막숨김', x.숨김, '이 자막 숨기기')}</div>
+      <button class="줄" data-act="자막원래"><span style="color:var(--blue)">이 자막 원래대로</span></button>
+    </div>
+    <div class="흐림" style="font-size:13px">화면의 자막을 위아래로 끌면 이 자막만 높이가 바뀌어요</div>
+    <div class="아래바"><button class="단추" data-act="자막적용" ${d.자막.some(바뀜) || v.바뀐적 ? '' : 'disabled'}>적용해서 다시 만들기</button></div>`;
+};
+function 칩머리(y) { return `${y.시작.toFixed(1)}초${y.종류 === '큰글씨' ? ' · 큰 글씨' : ''}${바뀜(y) ? '<span class="점"></span>' : ''}`; }
+function 바뀜(y) { return y.글 !== y.원래 || y.크기 !== y.기본크기 || !!y.색 || y.y !== y.기본y || !!y.숨김; }
+function 편집그리기(v) {
+  const 무대 = $('#편집무대', v.el); if (!무대 || !v.자료 || !v.자료.자막.length) return;
+  const x = v.자료.자막[v.고른], 비 = 무대.clientWidth / 1080, el = $('#편집글', v.el);
+  자막그리기(el, 스타일(v.자료.스타일), x.글 || ' ', { px: x.크기, 비, 색: x.색 || null, 강조: x.강조, 크게: x.종류 === '큰글씨' });
+  el.style.top = (x.y * 비) + 'px';
+  el.style.opacity = x.숨김 ? '.35' : '1';
+}
+function 편집바탕(v) {
+  const img = $('#편집바탕', v.el), 돌 = $('#편집돌이', v.el), x = v.자료.자막[v.고른];
+  if (!img) return;
+  const 새 = 주소(x.프레임);
+  if (img.src === 새 && img.complete) return;
+  img.style.opacity = '0'; if (돌) 돌.style.display = '';
+  img.onload = () => { img.style.opacity = '1'; if (돌) 돌.style.display = 'none'; };
+  img.src = 새;
+  [v.고른 - 1, v.고른 + 1].forEach(i => { const y = v.자료.자막[i]; if (y) { const p = new Image(); p.src = 주소(y.프레임); } });
+}
+후처리.자막편집 = v => {
+  if (!v.자료 || !v.자료.자막.length) return;
+  requestAnimationFrame(() => { 편집그리기(v); 편집바탕(v); });
+  const 칩 = $('.자막칩.켬', v.el), 띠 = $('#자막띠', v.el); if (칩 && 띠) 띠.scrollLeft = 칩.offsetLeft - 띠.clientWidth / 2 + 칩.offsetWidth / 2;
+  끌기붙이기($('#편집무대', v.el), $('#편집글', v.el), y => { const x = v.자료.자막[v.고른]; x.y = Math.round(Math.max(200, Math.min(1720, y))); 편집표시(v); return x.y; });
+};
+function 편집표시(v) {
+  const 칩 = $$('.자막칩', v.el)[v.고른], x = v.자료.자막[v.고른];
+  if (칩) { $('small', 칩).innerHTML = 칩머리(x); $('span', 칩).textContent = x.숨김 ? '(숨김) ' + x.글 : x.글; }
+  const b = $('[data-act="자막적용"]', v.el); if (b) b.disabled = !(v.자료.자막.some(바뀜) || v.바뀐적);
+}
+async function 자막편집열기() {
+  const j = 지금().자료; if (!j) return;
+  const v = 가기('자막편집', { id: j.id, 자료: null, 고른: 0 });
+  try { v.자료 = await api(`jobs/${j.id}/captions`); v.바뀐적 = v.자료.자막.some(바뀜); 다시그리기(v, false); }
+  catch (e) { 토스트(e.message); 뒤로(); }
+}
+
+/* ── 설정 ── */
 화면.설정 = () => {
   const 나 = 앱.나 || {}, s = 나.설정 || {};
   const 알림가능 = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
   const 홈화면 = window.navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
   const 아이폰 = /iPhone|iPad|iPod/.test(navigator.userAgent);
   let 알림줄;
-  if (!알림가능 && 아이폰 && !홈화면) 알림줄 = `<div class="row"><span>알림</span><span class="값"><span>홈 화면 앱에서 켜기</span>${정보단추('알림')}</span></div>`;
-  else if (!알림가능) 알림줄 = `<div class="row"><span>알림</span><span class="값"><span>이 브라우저는 안 돼요</span></span></div>`;
-  else 알림줄 = `<div class="row"><span>알림</span>${스위치('알림', 앱.알림켬, '알림')}</div>` +
-    (앱.알림켬 ? `<button class="row" data-act="시험알림"><span style="color:var(--blue)">시험 알림 보내기</span></button>` : '');
-  const 프리셋 = 앱.프리셋.length ? 앱.프리셋.map(p => `<div class="row"><span>${esc(p.이름)}</span><button class="동그란" data-act="프리셋지우기" data-n="${esc(p.이름)}" aria-label="지우기" style="width:30px;height:30px;color:var(--red)">${아이콘.엑스}</button></div>`).join('')
-    : '<div class="빈줄" style="padding:14px">만들기 화면에서 \'지금 설정 저장\'을 누르면 여기 생겨요</div>';
-  const 링크 = 나.주인 && 나.링크들 ? 나.링크들.filter(x => x.이름 !== 나.이름).map(x => `<button class="row" data-act="링크복사" data-u="${esc(x.주소)}"><span>${esc(x.이름)} 링크</span><span class="값" style="color:var(--blue)"><span>복사</span>${아이콘.복사}</span></button>`).join('') : '';
+  if (!알림가능 && 아이폰 && !홈화면) 알림줄 = `<div class="줄"><span>알림</span><span class="값"><span>홈 화면 앱에서 켜기</span>${정보단추('알림')}</span></div>`;
+  else if (!알림가능) 알림줄 = `<div class="줄"><span>알림</span><span class="값"><span>이 브라우저는 안 돼요</span></span></div>`;
+  else 알림줄 = `<div class="줄"><span>알림</span>${스위치('알림', 앱.알림켬, '알림')}</div>` + (앱.알림켬 ? `<button class="줄" data-act="시험알림"><span style="color:var(--blue)">시험 알림 보내기</span></button>` : '');
+  const 프리셋 = 앱.프리셋.length ? 앱.프리셋.map(p => `<div class="줄"><span>${esc(p.이름)}</span><button class="듣기" data-act="프리셋지우기" data-n="${esc(p.이름)}" aria-label="지우기" style="width:30px;height:30px;color:var(--red)">${아이콘.엑스}</button></div>`).join('')
+    : `<div class="빈" style="padding:16px">만들기 화면에서 '지금 설정 저장'을 누르면 여기 생겨요</div>`;
+  const 공유 = 나.주인 && 나.링크들 ? 나.링크들.filter(x => x.이름 !== 나.이름).map(x => `<button class="줄" data-act="링크복사" data-u="${esc(x.주소)}"><span>공유 링크</span><span class="값" style="color:var(--blue)"><span>복사</span>${아이콘.복사}</span></button>`).join('') : '';
   return 막대('설정', '홈') + `
-    <div class="sec"><div class="group">${알림줄}</div>${정보창('알림', '사파리 아래 공유 단추 → \'홈 화면에 추가\'로 딸깍을 추가한 뒤, 홈 화면의 딸깍에서 알림을 켤 수 있어요.')}</div>
-    ${나.주인 ? `<div class="sec"><div class="sec-h">맥</div><div class="group">
-      <div class="row"><span>맥 깨워 두기</span><span style="display:flex;align-items:center;gap:4px">${정보단추('깨움')}${스위치('맥설정', s.맥깨움, '맥 깨워 두기', 'data-k="맥깨움"')}</span></div>
-      <div class="row"><span>지난 작업 정리</span><span style="display:flex;align-items:center;gap:4px">${정보단추('정리')}${스위치('맥설정', s.정리, '지난 작업 정리', 'data-k="정리"')}</span></div>
-    </div>${정보창('깨움', '맥이 잠들면 폰에서 딸깍이 열리지 않아요. 켜 두면 화면만 꺼지고 맥은 깨어 있어요.')}${정보창('정리', '완성한 지 30일 지난 작업은 영상·썸네일·대본만 남기고 원본 자료와 중간 파일을 지워요.')}</div>` : ''}
-    <div class="sec"><div class="sec-h">오늘</div><div class="group">
-      <div class="row"><span>음성</span><span class="값"><span>${esc(나.음성 || '')}${나.음성막힘 ? ' · ' + esc(나.음성막힘) + ' 풀림' : ''}</span></span></div>
-      <div class="row"><span>맥 남은 공간</span><span class="값"><span>${나.남은공간GB != null ? 나.남은공간GB + 'GB' : ''}</span></span></div></div></div>
-    <div class="sec"><div class="sec-h">프리셋</div><div class="group">${프리셋}</div></div>
-    ${링크 ? `<div class="sec"><div class="sec-h">함께 쓰기</div><div class="group">${링크}</div></div>` : ''}`;
+    <div class="묶음"><div class="판">${알림줄}</div>${정보창('알림', '사파리 아래 공유 단추 → \'홈 화면에 추가\'로 딸깍을 추가한 뒤, 홈 화면의 딸깍에서 알림을 켤 수 있어요.')}</div>
+    ${나.주인 ? `<div class="묶음"><div class="머리">맥</div><div class="판">
+      <div class="줄"><span>맥 깨워 두기</span><span style="display:flex;align-items:center;gap:2px">${정보단추('깨움')}${스위치('맥설정', s.맥깨움, '맥 깨워 두기', 'data-k="맥깨움"')}</span></div>
+      <div class="줄"><span>지난 작업 정리</span><span style="display:flex;align-items:center;gap:2px">${정보단추('정리')}${스위치('맥설정', s.정리, '지난 작업 정리', 'data-k="정리"')}</span></div>
+    </div>${정보창('깨움', '맥이 잠들면 폰에서 딸깍이 열리지 않아요. 켜 두면 화면만 꺼지고 맥은 깨어 있어요.')}${정보창('정리', '완성한 지 30일 지난 작업은 영상·썸네일·대본만 남기고 원본과 중간 파일을 지워요.')}</div>` : ''}
+    <div class="묶음"><div class="머리">오늘</div><div class="판">
+      <div class="줄"><span>음성</span><span class="값"><span>${esc(나.음성 || '')}${나.음성막힘 ? ' · ' + esc(나.음성막힘) + ' 풀림' : ''}</span></span></div>
+      ${나.주인 ? `<div class="줄"><span>맥 남은 공간</span><span class="값"><span>${나.남은공간GB != null ? 나.남은공간GB + 'GB' : ''}</span></span></div>` : ''}</div></div>
+    <div class="묶음"><div class="머리">프리셋</div><div class="판">${프리셋}</div></div>
+    ${공유 ? `<div class="묶음"><div class="머리">함께 쓰기</div><div class="판">${공유}</div></div>` : ''}`;
 };
 async function 알림상태() {
   try {
     if (!('serviceWorker' in navigator) || !('PushManager' in window)) { 앱.알림켬 = false; return; }
-    const reg = await navigator.serviceWorker.getRegistration();
-    const sub = reg && await reg.pushManager.getSubscription();
+    const reg = await navigator.serviceWorker.getRegistration(), sub = reg && await reg.pushManager.getSubscription();
     앱.알림켬 = !!sub && Notification.permission === 'granted';
   } catch (e) { 앱.알림켬 = false; }
 }
-function 열쇠바꾸기(b64) {
-  const p = '='.repeat((4 - b64.length % 4) % 4), s = atob((b64 + p).replace(/-/g, '+').replace(/_/g, '/'));
-  return Uint8Array.from(s, c => c.charCodeAt(0));
-}
+function 열쇠바꾸기(b64) { const p = '='.repeat((4 - b64.length % 4) % 4), s = atob((b64 + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(s, c => c.charCodeAt(0)); }
 async function 알림켜기() {
   if (!앱.설정표.알림열쇠) { 토스트('맥에서 알림 열쇠를 못 만들었어요'); return; }
   const 허락 = await Notification.requestPermission();
   if (허락 !== 'granted') { 토스트('알림이 꺼져 있어요. 설정 앱에서 허용해 주세요'); return; }
-  const reg = await navigator.serviceWorker.register('sw.js');
-  await navigator.serviceWorker.ready;
+  const reg = await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
   let sub = await reg.pushManager.getSubscription();
   if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: 열쇠바꾸기(앱.설정표.알림열쇠) });
   const j = sub.toJSON();
@@ -688,149 +1063,180 @@ async function 알림켜기() {
   앱.알림켬 = true; 토스트('알림을 켰어요');
 }
 async function 알림끄기() {
-  const reg = await navigator.serviceWorker.getRegistration();
-  const sub = reg && await reg.pushManager.getSubscription();
+  const reg = await navigator.serviceWorker.getRegistration(), sub = reg && await reg.pushManager.getSubscription();
   if (sub) { await api('push/subscribe', { method: 'DELETE', body: { endpoint: sub.endpoint } }).catch(() => {}); await sub.unsubscribe(); }
   앱.알림켬 = false; 토스트('알림을 껐어요');
 }
 
-/* ================= 눌렀을 때 ================= */
+/* ── 아래에서 올라오는 창 ── */
+function 시트(제목, 안, 확인글, 확인) {
+  const 배 = document.createElement('div'); 배.className = '시트배경';
+  const 창 = document.createElement('div'); 창.className = '시트';
+  창.innerHTML = `<div class="손잡이"></div><h3>${esc(제목)}</h3>${안}<div class="둘" style="margin-top:16px"><button class="보조" data-닫기>취소</button><button class="단추" style="height:50px;border-radius:16px" data-확인>${esc(확인글)}</button></div>`;
+  document.body.append(배, 창);
+  requestAnimationFrame(() => { 배.classList.add('켬'); 창.classList.add('켬'); const i = $('input', 창); if (i) setTimeout(() => i.focus(), 380); });
+  const 닫기 = () => { 배.classList.remove('켬'); 창.classList.remove('켬'); setTimeout(() => { 배.remove(); 창.remove(); }, 460); };
+  배.onclick = 닫기; $('[data-닫기]', 창).onclick = 닫기;
+  $('[data-확인]', 창).onclick = async () => { if (await 확인(창) !== false) 닫기(); };
+}
+
+/* ════════════════ 눌렀을 때 ════════════════ */
 const 행동 = {
-  뒤로,
-  정보: t => { 앱.정보 = 앱.정보 === t.dataset.k ? null : t.dataset.k; 그리기(); },
+  뒤로: () => 뒤로(),
+  정보: t => { 앱.정보 = 앱.정보 === t.dataset.k ? null : t.dataset.k; 다시그리기(); },
   설정: async () => { await 알림상태(); 가기('설정'); },
   새작업: t => { 앱.폼 = 새폼(t.dataset.c); 앱.정보 = null; 가기('만들기'); },
-  작업열기: t => 작업열기(t.dataset.id),
-  자료더하기: () => $('#파일고르기').click(),
+  작업열기: t => { if (t.dataset.막음) return; if (t.dataset.열림) { t.style.transform = ''; t.dataset.열림 = ''; return; } 작업열기(t.dataset.id); },
+  줄멈춤: async t => { try { await api(`jobs/${t.dataset.id}/stop`, { method: 'POST', body: {} }); 토스트('멈췄어요'); await 홈새로(); } catch (e) { 토스트(e.message); } },
+  줄삭제: async t => {
+    const j = 앱.작업들.find(x => x.id === t.dataset.id);
+    if (!confirm(`'${j ? j.제목 : '이 작업'}'을 삭제할까요? 맥의 휴지통으로 옮겨요.`)) return;
+    const 행 = t.closest('.행'); if (행) { 행.style.transition = 'opacity .3s'; 행.style.opacity = '0'; }
+    try { await api('jobs/' + t.dataset.id, { method: 'DELETE' }); 토스트('삭제했어요'); } catch (e) { 토스트(e.message); }
+    await 홈새로();
+  },
+  자료더하기: () => { 고르는중 = Date.now(); $('#파일고르기').click(); },
   자료빼기: t => {
     const i = 앱.폼.자료.findIndex(x => x.lid === t.dataset.lid); if (i < 0) return;
     const x = 앱.폼.자료[i]; x.상태 = '취소';
     if (x.올림id) api('uploads/' + x.올림id, { method: 'DELETE' }).catch(() => {});
     if (x.url) URL.revokeObjectURL(x.url);
-    앱.폼.자료.splice(i, 1); 그리기();
+    const el = document.getElementById('자료_' + x.lid);
+    앱.폼.자료.splice(i, 1);
+    if (el) { el.style.transition = 'transform .25s, opacity .25s'; el.style.transform = 'scale(.8)'; el.style.opacity = '0'; setTimeout(() => { el.remove(); 자료새로(); }, 250); }
   },
-  켜기: t => { const k = t.dataset.k; 앱.폼.설정[k] = !앱.폼.설정[k]; 앱.폼.프리셋 = null; 그리기(); },
-  길이: t => { 앱.폼.설정.길이 = +t.dataset.v; 앱.폼.프리셋 = null; 그리기(); },
-  배경음모드: t => { 앱.폼.설정.배경음모드 = t.dataset.v; 그리기(); },
+  켜기: t => {
+    const k = t.dataset.k; 앱.폼.설정[k] = !앱.폼.설정[k]; 앱.폼.프리셋 = null;
+    t.setAttribute('aria-checked', 앱.폼.설정[k]);
+    if (k === '배경음') setTimeout(() => 다시그리기(), 220);
+  },
+  길이: t => { 앱.폼.설정.길이 = +t.dataset.v; 앱.폼.프리셋 = null; 나눔칠(t); },
+  배경음모드: t => { 앱.폼.설정.배경음모드 = t.dataset.v; 나눔칠(t); setTimeout(() => 다시그리기(), 200); },
   목소리: () => 가기('목소리'),
-  목소리고름: t => { 앱.폼.설정.목소리 = t.dataset.n; 앱.폼.프리셋 = null; 그리기(); },
+  목소리고름: t => {
+    앱.폼.설정.목소리 = t.dataset.n; 앱.폼.프리셋 = null;
+    $$('.목줄 .고름', 지금().el).forEach(b => { const 체 = b.querySelector(':scope > svg'); if (체) 체.remove(); if (b.dataset.n === t.dataset.n) b.insertAdjacentHTML('beforeend', 아이콘.체크); });
+  },
   듣기: t => {
     const a = $('#소리'), n = t.dataset.n;
-    if (앱.듣는중 === n) { 멈추기소리(); 그리기(); return; }
+    if (앱.듣는중 === n) { 멈추기소리(); 듣기칠(); return; }
     const v = 앱.설정표.목소리.find(x => x.이름 === n); if (!v || !v.샘플) return;
     a.src = 주소(v.샘플); a.play().catch(() => 토스트('소리를 틀 수 없어요')); 앱.듣는중 = n;
-    a.onended = () => { 앱.듣는중 = null; if (지금보기().이름 === '목소리') 그리기(); };
-    그리기();
+    a.onended = () => { 앱.듣는중 = null; 듣기칠(); };
+    듣기칠();
   },
-  자막: () => 가기('자막', { 보기: '자막' }),
-  미리보기종류: t => { 지금보기().보기 = t.dataset.v; 그리기(); },
+  자막: () => 가기('자막'),
   스타일: t => {
-    const x = 앱.설정표.스타일.find(y => y.이름 === t.dataset.n); if (!x) return;
-    const s = 앱.폼.설정; s.자막 = x.이름; s.자막크기 = x.크기; s.이름크기 = Math.round(x.크기 * 1.25); 앱.폼.프리셋 = null;
-    그리기(); 토스트('크기는 이 스타일 기본으로 맞췄어요');
+    const x = 스타일(t.dataset.n), s = 앱.폼.설정, v = 지금();
+    s.자막 = x.이름; s.자막크기 = x.크기; s.이름크기 = Math.round(x.크기 * 1.25); 앱.폼.프리셋 = null;
+    $$('.스타일칸', v.el).forEach(b => b.setAttribute('aria-pressed', b.dataset.n === x.이름));
+    const m = $('[data-밀기="자막크기"]', v.el); if (m) { m.value = s.자막크기; 밀기칠(m); $('#값_자막크기', v.el).textContent = s.자막크기; }
+    자막무대그리기();
   },
-  한칸: t => {
-    const k = t.dataset.k, s = 앱.폼.설정, el = document.querySelector(`[data-밀기="${k}"]`);
-    s[k] = Math.max(+el.min, Math.min(+el.max, (+s[k]) + (+t.dataset.d))); el.value = s[k];
-    $('#값_' + k).textContent = s[k]; 지금보기().보기 = t.dataset.보기; 미리보기종류표시(); 미리보기새로();
-  },
-  프리셋적용: t => {
-    const p = 앱.프리셋.find(x => x.이름 === t.dataset.n); if (!p) return;
-    Object.assign(앱.폼.설정, p.설정); 앱.폼.프리셋 = p.이름; 그리기(); 토스트(`'${p.이름}' 설정을 불러왔어요`);
-  },
-  프리셋저장: async () => {
-    const 이름 = (prompt('프리셋 이름', 앱.폼.프리셋 || '') || '').trim(); if (!이름) return;
-    try { await api('presets', { method: 'POST', body: { 이름, 카테고리: 앱.폼.카테고리, 설정: 앱.폼.설정 } });
-      await 프리셋받기(); 앱.폼.프리셋 = 이름; 그리기(); 토스트('저장했어요'); } catch (e) { 토스트(e.message); }
-  },
+  프리셋적용: t => { const p = 앱.프리셋.find(x => x.이름 === t.dataset.n); if (!p) return; Object.assign(앱.폼.설정, p.설정); 앱.폼.프리셋 = p.이름; 다시그리기(); 토스트(`'${p.이름}' 불러왔어요`); },
+  프리셋저장: () => 시트('프리셋 저장', `<input class="입력" placeholder="이름 (예: 아내 쇼핑)" maxlength="30" value="${esc(앱.폼.프리셋 || '')}">`, '저장', async 창 => {
+    const 이름 = $('input', 창).value.trim(); if (!이름) { 토스트('이름을 적어 주세요'); return false; }
+    try { await api('presets', { method: 'POST', body: { 이름, 카테고리: 앱.폼.카테고리, 설정: 앱.폼.설정 } }); await 프리셋받기(); 앱.폼.프리셋 = 이름; 다시그리기(); 토스트('저장했어요'); }
+    catch (e) { 토스트(e.message); return false; }
+  }),
   프리셋지우기: async t => {
     if (!confirm(`'${t.dataset.n}' 프리셋을 지울까요?`)) return;
-    try { await api('presets/' + encodeURIComponent(t.dataset.n), { method: 'DELETE' }); await 프리셋받기(); 그리기(); } catch (e) { 토스트(e.message); }
+    try { await api('presets/' + encodeURIComponent(t.dataset.n), { method: 'DELETE' }); await 프리셋받기(); 다시그리기(); } catch (e) { 토스트(e.message); }
   },
   변환: async t => {
-    const 폼 = 앱.폼; t.disabled = true; t.textContent = '보내는 중';
+    const 폼 = 앱.폼; t.disabled = true; t.innerHTML = '<span class="돌이 작게"></span>';
     try {
       const 링크 = 폼.링크.map(x => x.trim()).filter(Boolean);
       let id;
-      if (폼.편집) {
-        await api(`jobs/${폼.편집}/redo`, { method: 'POST', body: { 글: 폼.글, 설명: 폼.설명, 링크, 설정: 폼.설정 } });
-        id = 폼.편집;
-      } else {
-        const r = await api('jobs', { method: 'POST', body: { 카테고리: 폼.카테고리, 글: 폼.글, 설명: 폼.설명, 링크, 설정: 폼.설정,
-          올림: 폼.자료.filter(x => x.상태 === '완료').map(x => x.올림id) } });
-        id = r.id;
-        폼.자료.forEach(x => x.url && URL.revokeObjectURL(x.url));
+      if (폼.편집) { await api(`jobs/${폼.편집}/redo`, { method: 'POST', body: { 글: 폼.글, 설명: 폼.설명, 링크, 설정: 폼.설정 } }); id = 폼.편집; }
+      else {
+        const r = await api('jobs', { method: 'POST', body: { 카테고리: 폼.카테고리, 글: 폼.글, 설명: 폼.설명, 링크, 설정: 폼.설정, 올림: 폼.자료.filter(x => x.상태 === '완료').map(x => x.올림id) } });
+        id = r.id; 폼.자료.forEach(x => x.url && URL.revokeObjectURL(x.url));
       }
-      앱.폼 = null;
-      앱.보기 = [{ 이름: '홈' }];
-      홈새로();
-      작업열기(id);
-    } catch (e) { 토스트(e.message); t.disabled = false; t.textContent = 폼.편집 ? '다시 만들기' : '변환'; }
+      앱.폼 = null; 화면깨워두기(false);
+      맨처음으로(); 홈새로(); 작업열기(id);
+    } catch (e) { 토스트(e.message); t.disabled = false; t.textContent = 변환상태()[0]; }
   },
-  멈추기: async () => { if (!confirm('만들던 것을 멈출까요? 나중에 다시 시작하면 멈춘 단계부터 이어서 해요.')) return; await 작업명령('stop'); },
-  다시시도: async () => { await 작업명령('retry'); },
+  멈추기: async () => { if (!confirm('만들던 것을 멈출까요? 다시 시작하면 멈춘 단계부터 이어서 해요.')) return; await 작업명령('stop'); },
+  다시시도: () => 작업명령('retry'),
   좋아요: async () => { await 작업명령('approve'); 토스트('고화질로 만들게요'); },
   고쳐다시: async () => {
-    const 글 = ($('#고칠점').value || '').trim();
-    if (!글) { 토스트('고칠 점을 적어 주세요'); $('#고칠점').focus(); return; }
+    const 칸 = $('#고칠점', 지금().el), 글 = (칸.value || '').trim();
+    if (!글) { 토스트('고칠 점을 적어 주세요'); 칸.focus(); return; }
     await 작업명령('redo', { 고칠점: 글 });
   },
-  설정고치기: () => {
-    const j = 지금보기().자료; if (!j) return;
-    앱.폼 = 새폼(j.카테고리, j); 앱.정보 = null; 가기('만들기');
+  설정고치기: () => { const j = 지금().자료; if (!j) return; 앱.폼 = 새폼(j.카테고리, j); 앱.정보 = null; 가기('만들기'); },
+  자막편집: () => 자막편집열기(),
+  자막고름: t => {
+    const v = 지금(); v.고른 = +t.dataset.i;
+    $$('.자막칩', v.el).forEach((b, i) => b.classList.toggle('켬', i === v.고른));
+    const x = v.자료.자막[v.고른];
+    $('#자막입력', v.el).value = x.글.replace(/\n/g, ' ');
+    const m = $('[data-밀기="편집크기"]', v.el); m.value = x.크기; 밀기칠(m); $('#값_편집크기', v.el).textContent = x.크기;
+    $$('.색', v.el).forEach(b => b.setAttribute('aria-pressed', (x.색 || '') === b.dataset.c));
+    $('[data-act="자막숨김"]', v.el).setAttribute('aria-checked', !!x.숨김);
+    편집그리기(v); 편집바탕(v);
+    const 띠 = $('#자막띠', v.el); if (띠) 띠.scrollTo({ left: t.offsetLeft - 띠.clientWidth / 2 + t.offsetWidth / 2, behavior: 'smooth' });
+  },
+  자막색: t => { const v = 지금(), x = v.자료.자막[v.고른]; x.색 = t.dataset.c || null; $$('.색', v.el).forEach(b => b.setAttribute('aria-pressed', b === t)); 편집그리기(v); 편집표시(v); },
+  자막숨김: t => { const v = 지금(), x = v.자료.자막[v.고른]; x.숨김 = !x.숨김; t.setAttribute('aria-checked', x.숨김); 편집그리기(v); 편집표시(v); },
+  자막원래: () => {
+    const v = 지금(), x = v.자료.자막[v.고른];
+    Object.assign(x, { 글: x.원래, 크기: x.기본크기, 색: null, y: x.기본y, 숨김: false });
+    행동.자막고름($$('.자막칩', v.el)[v.고른]); 편집표시(v);
+  },
+  자막적용: async t => {
+    const v = 지금(), 고침 = {};
+    v.자료.자막.filter(바뀜).forEach(x => { 고침[x.열쇠] = { 글: x.글, 크기: x.크기, 색: x.색 || undefined, y: x.y, 숨김: x.숨김 || undefined }; });
+    t.disabled = true; t.innerHTML = '<span class="돌이 작게"></span>';
+    try {
+      const j = await api(`jobs/${v.id}/captions`, { method: 'POST', body: { 고침 } });
+      뒤로(); const 위 = 지금(); if (위.이름 === '작업') { 위.자료 = j; 다시그리기(위, false); 돌기(); }
+      토스트('자막만 바꿔서 다시 만들어요');
+    } catch (e) { 토스트(e.message); t.disabled = false; t.textContent = '적용해서 다시 만들기'; }
   },
   지우기: async () => {
-    const j = 지금보기().자료; if (!j) return;
-    if (!confirm(`'${j.제목}' 작업을 지울까요? 맥의 휴지통으로 옮겨요.`)) return;
-    try { await api('jobs/' + j.id, { method: 'DELETE' }); 앱.보기 = [{ 이름: '홈' }]; await 홈새로(); 그리기(true); 토스트('지웠어요'); }
-    catch (e) { 토스트(e.message); }
+    const j = 지금().자료; if (!j) return;
+    if (!confirm(`'${j.제목}'을 삭제할까요? 맥의 휴지통으로 옮겨요.`)) return;
+    try { await api('jobs/' + j.id, { method: 'DELETE' }); 뒤로(); 토스트('삭제했어요'); } catch (e) { 토스트(e.message); }
   },
   복사: async t => {
-    const u = (지금보기().자료 || {}).업로드 || {};
-    const 글 = t.dataset.k === '태그' ? (u.태그 || []).join(', ') : (u[t.dataset.k] || '');
+    const u = (지금().자료 || {}).업로드 || {}, 글 = t.dataset.k === '태그' ? (u.태그 || []).join(', ') : (u[t.dataset.k] || '');
     try { await navigator.clipboard.writeText(글); 토스트('복사했어요'); } catch (e) { 토스트('복사하지 못했어요'); }
   },
-  링크복사: async t => { try { await navigator.clipboard.writeText(t.dataset.u); 토스트('링크를 복사했어요'); } catch (e) { 토스트('복사하지 못했어요'); } },
+  링크복사: async t => { try { await navigator.clipboard.writeText(t.dataset.u); 토스트('공유 링크를 복사했어요'); } catch (e) { 토스트('복사하지 못했어요'); } },
   영상저장: t => 저장하기(t, '고화질', 'video/mp4'),
   썸네일저장: t => 저장하기(t, '썸네일', 'image/jpeg'),
-  알림: async () => { try { if (앱.알림켬) await 알림끄기(); else await 알림켜기(); } catch (e) { 토스트('알림을 켜지 못했어요: ' + e.message); } 그리기(); },
+  알림: async () => { try { if (앱.알림켬) await 알림끄기(); else await 알림켜기(); } catch (e) { 토스트('알림을 켜지 못했어요'); 오류보내기('알림: ' + e.message); } 다시그리기(); },
   시험알림: async () => { try { await api('push/test', { method: 'POST' }); 토스트('보냈어요. 곧 알림이 와요'); } catch (e) { 토스트(e.message); } },
   맥설정: async t => {
     const k = t.dataset.k, 새 = !(앱.나.설정 || {})[k];
-    try { 앱.나.설정 = await api('settings', { method: 'POST', body: { [k]: 새 } }); 그리기(); } catch (e) { 토스트(e.message); }
+    t.setAttribute('aria-checked', 새);
+    try { 앱.나.설정 = await api('settings', { method: 'POST', body: { [k]: 새 } }); } catch (e) { t.setAttribute('aria-checked', !새); 토스트(e.message); }
   },
 };
+function 나눔칠(t) { const seg = t.closest('.seg'), 단추들 = $$('button', seg); seg.style.setProperty('--i', 단추들.indexOf(t)); 단추들.forEach(b => b.setAttribute('aria-pressed', b === t)); }
 async function 작업명령(무엇, 몸) {
-  const v = 지금보기();
-  try { v.자료 = await api(`jobs/${v.id}/${무엇}`, { method: 'POST', body: 몸 || {} }); 그리기(true); 작업돌기(); }
+  const v = 지금();
+  try { v.자료 = await api(`jobs/${v.id}/${무엇}`, { method: 'POST', body: 몸 || {} }); 다시그리기(v, false); v.el.scrollTo({ top: 0, behavior: 'smooth' }); 돌기(); }
   catch (e) { 토스트(e.message); }
 }
 const 저장중 = {};
 async function 저장하기(t, 종류, 형식) {
-  const j = 지금보기().자료; if (!j) return;
-  const 이름키 = (종류 === '고화질' && !j.결과.고화질) ? '저화질' : 종류;
-  const 파일주소 = 주소(j.결과[이름키]), 파일이름 = j.결과[이름키 + '이름'] || ('딸깍.' + (형식 === 'video/mp4' ? 'mp4' : 'jpg'));
+  const j = 지금().자료; if (!j) return;
+  const 키이름 = (종류 === '고화질' && !j.결과.고화질) ? '저화질' : 종류;
+  const 파일주소 = 주소(j.결과[키이름]), 파일이름 = j.결과[키이름 + '이름'] || ('딸깍.' + (형식 === 'video/mp4' ? 'mp4' : 'jpg'));
   if (!파일주소) return;
   const 미리 = 저장중[파일주소];
-  if (미리 && 미리.파일) {                         // 두 번째 누름: 바로 공유 창(아이폰 '비디오 저장')
-    try { await navigator.share({ files: [미리.파일] }); } catch (e) { if (e.name !== 'AbortError') location.href = 파일주소 + '&dl=1'; }
-    return;
-  }
+  if (미리 && 미리.파일) { try { await navigator.share({ files: [미리.파일] }); } catch (e) { if (e.name !== 'AbortError') location.href = 파일주소 + '&dl=1'; } return; }
   if (!navigator.canShare) { location.href = 파일주소 + '&dl=1'; return; }
-  const 원래 = t.textContent; t.textContent = '준비 중';
+  const 원래 = t.textContent; t.innerHTML = '<span class="돌이 작게"></span>';
   try {
-    const r = await fetch(파일주소);
-    const b = await r.blob();
-    const 파일 = new File([b], 파일이름, { type: 형식 });
+    const b = await (await fetch(파일주소)).blob(), 파일 = new File([b], 파일이름, { type: 형식 });
     if (!navigator.canShare({ files: [파일] })) { location.href = 파일주소 + '&dl=1'; t.textContent = 원래; return; }
-    저장중[파일주소] = { 파일 };
-    t.textContent = '눌러서 저장';
-    try { await navigator.share({ files: [파일] }); t.textContent = 원래; } catch (e) { /* 아이폰은 다시 눌러야 할 때가 있음 */ }
+    저장중[파일주소] = { 파일 }; t.textContent = '눌러서 저장';
+    try { await navigator.share({ files: [파일] }); t.textContent = 원래; } catch (e) { /* 아이폰은 한 번 더 눌러야 할 때가 있음 */ }
   } catch (e) { t.textContent = 원래; 토스트('받지 못했어요'); }
-}
-function 미리보기종류표시() {
-  const v = 지금보기();
-  document.querySelectorAll('[data-act="미리보기종류"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v.보기));
 }
 
 document.addEventListener('click', e => {
@@ -840,67 +1246,75 @@ document.addEventListener('click', e => {
   if (f) { e.preventDefault(); f(t, e); }
 });
 document.addEventListener('input', e => {
-  const t = e.target, 폼 = 앱.폼;
+  const t = e.target, 폼 = 앱.폼, v = 지금();
+  if (t.dataset.밀기) 밀기칠(t);
+  if (v && v.이름 === '자막편집' && v.자료) {
+    const x = v.자료.자막[v.고른];
+    if (t.id === '자막입력') { x.글 = t.value; 편집그리기(v); 편집표시(v); }
+    if (t.dataset.밀기 === '편집크기') { x.크기 = +t.value; $('#값_편집크기', v.el).textContent = t.value; 편집그리기(v); 편집표시(v); }
+    return;
+  }
   if (!폼) return;
-  if (t.dataset.글 !== undefined) { 폼.글[t.dataset.글] = t.value; }
+  if (t.dataset.글 !== undefined) 폼.글[t.dataset.글] = t.value;
   else if (t.dataset.링크 !== undefined) {
     폼.링크[+t.dataset.링크] = t.value;
     if (t.value.trim() && +t.dataset.링크 === 폼.링크.length - 1 && 폼.링크.length < 5) {
       폼.링크.push('');
-      const row = t.closest('.row');
-      row.insertAdjacentHTML('afterend', `<label class="row"><span>링크</span><input type="url" inputmode="url" data-링크="${폼.링크.length - 1}" value="" placeholder="관련 정보 주소" autocapitalize="off" autocorrect="off"></label>`);
+      t.closest('.줄').insertAdjacentHTML('afterend', `<label class="줄"><span>링크</span><input type="url" inputmode="url" data-링크="${폼.링크.length - 1}" value="" placeholder="참고할 주소" autocapitalize="off" autocorrect="off"></label>`);
     }
   }
   else if (t.dataset.설명 !== undefined) { 폼.설명 = t.value; 늘이기(t); }
   else if (t.dataset.설정) { 폼.설정[t.dataset.설정] = t.value; 늘이기(t); }
-  else if (t.dataset.밀기) {
-    const k = t.dataset.밀기; 폼.설정[k] = +t.value; 폼.프리셋 = null;
-    const 값 = $('#값_' + k);
-    if (값) 값.textContent = k === '자막위치' ? '위에서 ' + Math.round(100 * t.value / 1920) + '%' : t.value;
-    if (t.dataset.보기) { 지금보기().보기 = t.dataset.보기; 미리보기종류표시(); }
-    미리보기새로();
+  else if (t.dataset.밀기 === '자막크기' || t.dataset.밀기 === '자막위치') {
+    폼.설정[t.dataset.밀기] = +t.value; 폼.프리셋 = null;
+    const 값 = $('#값_' + t.dataset.밀기, v.el); if (값) 값.textContent = t.dataset.밀기 === '자막위치' ? 높이글(+t.value) : t.value;
+    자막무대그리기();
   }
 });
 $('#파일고르기').addEventListener('change', e => {
-  const 파일들 = Array.from(e.target.files || []);
-  e.target.value = '';
-  if (!파일들.length || !앱.폼) return;
-  for (const f of 파일들) 올리개.넣기(f);
-  그리기(); 올리개.돌기();
-  setTimeout(() => { const 줄 = $('#자료줄'); if (줄) 줄.scrollLeft = 줄.scrollWidth; }, 50);
+  const 파일들 = Array.from(e.target.files || []); e.target.value = '';
+  고르는중 = 0;
+  if (!앱.폼) return;
+  앱.폼.준비 = false;
+  if (!파일들.length) { 다시그리기(); return; }
+  파일들.forEach(f => 올리개.넣기(f));
+  다시그리기(); 올리개.돌기();
+  setTimeout(() => { const 줄 = $('#자료줄', 지금().el); if (줄) 줄.scrollTo({ left: 줄.scrollWidth, behavior: 'smooth' }); }, 60);
 });
+$('#파일고르기').addEventListener('cancel', () => { 고르는중 = 0; if (앱.폼 && 앱.폼.준비) { 앱.폼.준비 = false; 다시그리기(); } });
+window.addEventListener('resize', () => { const v = 지금(); if (!v) return; if (v.이름 === '자막') 자막무대그리기(); if (v.이름 === '자막편집') 편집그리기(v); });
 
-/* ================= 시작 ================= */
+/* ════════════════ 시작 ════════════════ */
 async function 프리셋받기() { try { 앱.프리셋 = (await api('presets')).프리셋; } catch (e) { 앱.프리셋 = []; } }
+function 한쪽(안) { $('#무대').innerHTML = `<section class="쪽"><div class="안">${안}</div></section>`; }
 function 키없음() {
-  $('#앱').innerHTML = `<div class="전체말"><b>키가 없는 주소예요</b><span>처음 받은 전체 링크로 다시 열어 주세요.<br>링크를 붙여 넣어도 돼요.</span>
-    <input id="링크칸" type="url" placeholder="받은 링크" style="margin-top:12px;width:100%;max-width:340px;height:46px;border-radius:12px;border:none;background:var(--card);padding:0 14px;font-size:16px">
-    <button class="btn" style="max-width:340px;margin-top:8px" onclick="(function(){const v=document.getElementById('링크칸').value;const m=v.match(/[#&]k=([A-Za-z0-9_-]+)/);if(m){localStorage.setItem('딸깍키',m[1]);location.reload();}})()">열기</button></div>`;
+  한쪽(`<div class="전체말"><b>키가 없는 주소예요</b><span>처음 받은 전체 링크로 다시 열어 주세요.<br>링크를 붙여 넣어도 돼요.</span>
+    <input id="링크칸" class="입력" type="url" placeholder="받은 링크" style="margin-top:12px;max-width:340px">
+    <button class="단추" style="max-width:340px" onclick="(function(){const v=document.getElementById('링크칸').value;const m=v.match(/[#&]k=([A-Za-z0-9_-]+)/);if(m){localStorage.setItem('딸깍키',m[1]);location.reload();}})()">열기</button></div>`);
 }
 async function 시작() {
   if (!키) { 키없음(); return; }
+  한쪽('<div class="전체말"><div class="돌이"></div></div>');
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   for (let n = 0; ; n++) {
-    try {
-      const [설정표, 나] = await Promise.all([api('config'), api('me')]);
-      앱.설정표 = 설정표; 앱.나 = 나; break;
-    } catch (e) {
+    try { const [설정표, 나] = await Promise.all([api('config'), api('me')]); 앱.설정표 = 설정표; 앱.나 = 나; break; }
+    catch (e) {
       if (e.코드 === 401) { localStorage.removeItem('딸깍키'); 키없음(); return; }
-      $('#앱').innerHTML = `<div class="전체말"><b>맥이 잠들어 있어요</b><span>맥이 깨어나면 저절로 다시 연결돼요</span></div>`;
-      $('#끊김').classList.remove('켬');
-      await 쉼(Math.min(15000, 3000 + n * 2000));
+      한쪽('<div class="전체말"><b>맥이 잠들어 있어요</b><span>맥이 깨어나면 저절로 다시 연결돼요</span></div>');
+      끊김표시(false); await 쉼(Math.min(15000, 3000 + n * 2000));
     }
   }
   await Promise.all([홈새로(), 프리셋받기()]);
-  앱.보기 = [{ 이름: '홈' }];
-  그리기(true);
+  $('#무대').innerHTML = '';
+  가기('홈', {}, false);
+  const 첫스타일 = 스타일('기본'); 글꼴불러오기(첫스타일.글꼴);
   if (열작업) 작업열기(열작업);
-  작업돌기();
+  돌기();
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => {
-  if (e.data && e.data.type === '열기') { try { const j = new URL(e.data.url).searchParams.get('job'); if (j) { 앱.보기 = [{ 이름: '홈' }]; 작업열기(j); } } catch (_) {} }
+  if (e.data && e.data.type === '열기') { try { const j = new URL(e.data.url).searchParams.get('job'); if (j) { 맨처음으로(); 작업열기(j); } } catch (_) {} }
 });
-document.addEventListener('visibilitychange', () => { if (!document.hidden && 앱.설정표) { 홈새로(); 작업돌기(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && 앱.설정표) { 홈새로(); 돌기(); } });
 시작();
 </script>
 </body>
