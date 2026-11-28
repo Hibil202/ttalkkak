@@ -250,6 +250,11 @@ input[type=range].밀기::-moz-range-thumb{width:28px;height:28px;border:none;bo
 .목줄 .이름들 small{font-size:13px;color:var(--sub)}
 .듣기{width:36px;height:36px;border-radius:50%;border:none;background:var(--fill);display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0;color:var(--fg)}
 .듣기[disabled]{opacity:.3}
+.판.한줄 .줄{min-height:46px;font-size:16px}
+.판.한줄 .줄 .값{font-size:16px}
+.시트 .판{box-shadow:none;margin-bottom:14px}
+.시트 .목줄{min-height:56px}.시트 .목줄 .고름{min-height:56px}
+.체크칸{display:flex;align-items:center;color:var(--blue)}
 .듣기.켬{background:var(--blue);color:#fff}
 .막대들{display:flex;gap:2px;align-items:center;height:14px}
 .막대들 i{width:2.5px;border-radius:2px;background:currentColor;animation:출렁 .9s ease-in-out infinite}
@@ -413,7 +418,7 @@ body.시트열림 #토스트{bottom:auto;top:calc(env(safe-area-inset-top) + 58p
 <script>
 'use strict';
 /* ════════════════ 기본 ════════════════ */
-const 화면버전 = '2026-11-28-썸네일저장';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
+const 화면버전 = '2026-11-28-말빠르기';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
 const 고정페이지 = location.hostname.endsWith('github.io');
 const 안전주소 = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/;
 let API = 고정페이지 ? '' : location.origin;
@@ -631,6 +636,18 @@ function 막대(제목, 뒤글 = '홈', 오른 = '') {
 function 스위치(act, 켬, 라벨, 더 = '') { return `<button class="sw" role="switch" aria-checked="${!!켬}" aria-label="${esc(라벨)}" data-act="${act}" ${더}><i></i></button>`; }
 function 정보단추(k) { return `<button class="정보" data-act="정보" data-k="${k}" aria-label="안내">${아이콘.정보}</button>`; }
 function 정보창(k, 글) { return 앱.정보 === k ? `<div class="정보창">${글}</div>` : ''; }
+// 나레이션 말 빠르기(%) — 서버 말빠르기목록과 같게(2026-11-28 아내: 말이 너무 빠름)
+const 말빠르기들 = [[85, '느리게'], [92, '조금 느리게'], [100, '보통'], [108, '빠르게']];
+const 말빠르기말 = v => (말빠르기들.find(x => x[0] === +v) || [0, '보통'])[1];
+function 빠르게틀기(a, 배) {             // 소리 높낮이는 그대로 빠르기만(사파리는 src 를 바꾸면 playbackRate 를 되돌려서 default 도)
+  a.defaultPlaybackRate = 배; a.playbackRate = 배; a.preservesPitch = true; a.webkitPreservesPitch = true;
+}
+// 목소리 샘플은 다듬지 않은 원래 말 → 고른 카테고리·말 빠르기로 영상과 같은 빠르기에 맞춰 튼다(샘플 빠르기를 모르면 고른 배율만)
+function 샘플배속(목) {
+  const 폼 = 앱.폼, 배율 = ((폼 && 폼.설정.말빠르기) || 100) / 100;
+  if (!목 || !목.초당 || !폼 || !폼.c.말기준) return 배율;
+  return Math.max(0.7, Math.min(1.6, 폼.c.말기준 * 배율 / 목.초당));
+}
 function 나눔(이름, 목록, 지금값) {
   const i = Math.max(0, 목록.findIndex(([v]) => String(v) === String(지금값)));
   return `<div class="seg" style="--n:${목록.length};--i:${i}"><span class="표"></span>${목록.map(([v, 글]) =>
@@ -832,7 +849,8 @@ function 날짜글(iso) {
 /* ── 만들기 ── */
 function 새폼(카테고리, 편집 = null) {
   const c = 앱.설정표.카테고리.find(x => x.이름 === 카테고리);
-  const 기본 = Object.assign({ 자막줄: '한줄', 자막표시: true, 이름표시: true, 효과: true, 효과음: true, 배경음모드: '자동', 배경음요청: '', 원래소리켬: true, 나레이션: true, 제휴광고: false }, c.기본);
+  const 기본 = Object.assign({ 자막줄: '한줄', 자막표시: true, 이름표시: true, 효과: true, 효과음: true, 배경음모드: '자동', 배경음요청: '', 원래소리켬: true, 나레이션: true, 제휴광고: false,
+    말빠르기: (앱.나 && 앱.나.말빠르기) || 100 }, c.기본);
   const 폼 = { 카테고리, c, 글: {}, 설명: '', 링크: [''], 설정: 기본, 자료: [], 편집: null, 프리셋: null, 준비: false };
   if (편집) {
     폼.편집 = 편집.id;
@@ -840,6 +858,7 @@ function 새폼(카테고리, 편집 = null) {
     폼.설명 = 편집.설정.설명 || '';
     폼.링크 = (편집.설정.링크 || []).concat(['']).slice(0, 5);
     Object.assign(폼.설정, 편집.설정.자세히 || {});
+    폼.설정.말빠르기 = (편집.설정.자세히 || {}).말빠르기 || 100;     // 그 영상의 빠르기(사람 기본값이 아니라)
     폼.자료 = (편집.자료 || []).map((u, i) => ({ lid: 'e' + i, 서버썸: u, 상태: '완료', 고정: true }));
   }
   return 폼;
@@ -869,6 +888,7 @@ function 새폼(카테고리, 편집 = null) {
     <div class="설명판"><textarea class="글상자" ${글속성} data-설명 rows="3" placeholder="자유롭게 적어 주세요">${esc(폼.설명)}</textarea></div></div>
   <div class="묶음"><div class="머리">설정</div><div class="판">
     <button class="줄" data-act="목소리"><span>목소리</span><span class="값"><span>${esc(목.느낌 || s.목소리 || '')}</span>${아이콘.다음}</span></button>
+    <div class="칸"><span style="font-size:17px;display:flex;align-items:center">말 빠르기${정보단추('말빠르기')}</span>${나눔('말빠르기', 말빠르기들, s.말빠르기 || 100)}</div>
     <div class="칸"><span style="font-size:17px">길이</span>${나눔('길이', 앱.설정표.길이.map(n => [n, n + '초']), s.길이)}</div>
     <div class="줄"><span>나레이션</span>${스위치('켜기', s.나레이션, '나레이션', 'data-k="나레이션"')}</div>
     ${손글씨 ? '' : `<div class="줄"><span>말 자막</span>${스위치('켜기', s.자막표시, '말 자막', 'data-k="자막표시"')}</div>
@@ -882,6 +902,7 @@ function 새폼(카테고리, 편집 = null) {
     ${광고 ? `<div class="칸 광고칸${s.제휴광고 ? '' : ' 꺼짐'}"><div class="칸머리"><span style="display:flex;align-items:center">광고 표시${정보단추('광고')}</span>${스위치('켜기', s.제휴광고, '광고 표시', 'data-k="제휴광고"')}</div>
       <div class="펼침${s.제휴광고 ? ' 열림' : ''}"><div><div style="margin-top:12px">${나눔('제휴종류', [['쿠팡', '쿠팡 파트너스'], ['기타', '다른 제휴']], s.제휴종류 === '기타' ? '기타' : '쿠팡')}</div></div></div></div>` : ''}
   </div>
+  ${정보창('말빠르기', '나레이션을 읽는 빠르기예요. 대본은 그대로 두고 말만 천천히(또는 빠르게) 읽어서, 느리게 하면 영상이 그만큼 조금 길어져요(느리게는 약 15%). 자막은 말에 맞춰 저절로 맞춰져요. 고른 빠르기는 다음 영상에도 그대로 쓰고, 다 만든 뒤에도 검수 화면에서 들어 보고 바꿀 수 있어요. 목소리 고르는 화면의 ▶도 이 빠르기로 들려요.')}
   ${정보창('효과', '사진이 가만히 있지 않게 천천히 확대·이동하고, 감정 문장에서 화면을 확 당기는 움직임이에요. 끄면 천천히 확대만 해요.')}
   ${정보창('효과음', '제품 이름·가격이 나올 때 \'팝\', 장면이 넘어갈 때 \'휙\'처럼 큰 순간에만 짧은 소리를 작게 넣어요. 영상 하나에 몇 번만 나와요.')}
   ${정보창('원래소리', '올린 영상에 담긴 소리(가게 소리, 말소리 등)를 나레이션 뒤에 작게 깔아요. 끄면 나레이션과 배경음만 나와요.')}
@@ -1113,7 +1134,8 @@ window.addEventListener('focus', () => {
   const 줄 = g => (앱.설정표.목소리 || []).filter(v => v.성별 === g).map(v => `<div class="목줄">
       <button class="듣기${앱.듣는중 === v.이름 ? ' 켬' : ''}" data-act="듣기" data-n="${esc(v.이름)}" aria-label="미리 듣기" ${v.샘플 ? '' : 'disabled'}>${앱.듣는중 === v.이름 ? '<span class="막대들"><i></i><i></i><i></i></span>' : 아이콘.재생}</button>
       <button class="고름" data-act="목소리고름" data-n="${esc(v.이름)}"><span class="이름들"><b>${esc(v.느낌)}${v.이름 === 기본 ? '<span class="추천">추천</span>' : ''}</b><small>${esc(v.이름)}${v.샘플 ? '' : ' · 미리 듣기 준비 중'}</small></span>${s.목소리 === v.이름 ? 아이콘.체크 : ''}</button></div>`).join('');
-  return 막대('목소리', 앱.폼.c.이름) + `<div class="묶음"><div class="머리">여자</div><div class="판">${줄('여')}</div></div>
+  return 막대('목소리', 앱.폼.c.이름) + `<div class="고르기안내">▶는 말 빠르기 '${esc(말빠르기말(s.말빠르기 || 100))}'로 들려 드려요. 빠르기는 앞 화면에서 바꿀 수 있어요.</div>
+    <div class="묶음"><div class="머리">여자</div><div class="판">${줄('여')}</div></div>
     <div class="묶음"><div class="머리">남자</div><div class="판">${줄('남')}</div></div>`;
 };
 function 멈추기소리() { const a = $('#소리'); if (a && !a.paused) a.pause(); 앱.듣는중 = null; }
@@ -1218,12 +1240,17 @@ function 진행화면(j) {
     ${글}<div class="판 단계판">${단계}</div>${단추}</div>`;
 }
 function 자막고치기단추(j) { return j.자막편집 && j.카테고리 !== '노트'; }
+function 말빠르기줄(j) {
+  return j.나레이션 ? `<div class="판 한줄"><button class="줄" data-act="말빠르기시트"><span>말 빠르기</span><span class="값"><span>${esc(말빠르기말(j.말빠르기))}</span>${아이콘.다음}</span></button></div>` : '';
+}
 function 검수화면(j) {
   const 자막단추 = 자막고치기단추(j), 숫자 = (j.숫자확인 || []).length;
   // 한 화면에 들어가게: 숫자 줄이 있으면 영상을 그만큼 줄인다
-  const 영상키 = 숫자 ? 'height:clamp(220px,calc(100dvh - 368px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),560px)' : '';
+  const 덜 = 324 + (숫자 ? 44 : 0) + (j.나레이션 ? 62 : 0);     // 숫자 줄·말 빠르기 줄만큼 영상을 줄여 한 화면에
+  const 영상키 = 덜 > 324 ? `height:clamp(220px,calc(100dvh - ${덜}px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),560px)` : '';
   return 막대(j.제목, '홈', '<button class="빨글" data-act="지우기">삭제</button>') + `<div class="영상틀 맞춤" style="${영상키}"><video src="${esc(주소(j.결과.저화질))}" controls playsinline preload="metadata" poster="${esc(주소(j.결과.썸네일 || j.썸))}"></video></div>
     <div class="${자막단추 ? '넷' : '셋'}">${자막단추 ? '<button class="보조" data-act="자막편집">자막 고치기</button>' : ''}<button class="보조 작게" data-act="설정고치기">설정 바꾸기</button><button class="보조 작게" data-act="제목설명">제목·설명</button><button class="보조 작게" data-act="저화질저장">저화질 저장</button></div>
+    ${말빠르기줄(j)}
     ${숫자 ? `<button class="숫자줄" data-act="숫자보기">확인 안 된 숫자가 ${숫자}개 있어요 · 보기</button>` : ''}
     <div class="고칠줄"><textarea class="글상자" ${글속성} id="고칠점" rows="1" placeholder="고칠 점(말·내용): 첫 문장 더 짧게"></textarea><button class="보조" data-act="고쳐다시">다시 만들기</button></div>
     <div class="아래바" style="margin-top:auto"><button class="단추" data-act="좋아요">좋아요 · 고화질로 만들기</button></div>`;
@@ -1234,6 +1261,7 @@ function 완성화면(j) {
   return 막대('완성', '홈', '<button class="빨글" data-act="지우기">삭제</button>') + `<div class="영상틀 맞춤" style="height:min(44dvh,500px)"><video src="${esc(주소(j.결과.고화질 || j.결과.저화질))}" controls playsinline preload="metadata" poster="${esc(주소(j.결과.썸네일 || j.썸))}"></video></div>
     <div class="둘"><button class="단추" style="height:52px;font-size:16px;border-radius:16px" data-act="영상저장">영상 저장</button><button class="보조" data-act="썸네일저장">썸네일 저장</button></div>
     <div class="판">${줄('제목', u.제목 || '', '제목')}${줄('설명', u.설명 || '', '설명')}${줄('태그', (u.태그 || []).join(', '), '태그')}${u.고정댓글 ? 줄('고정 댓글', u.고정댓글, '고정댓글') : ''}</div>
+    ${말빠르기줄(j)}
     <div class="${자막고치기단추(j) ? '둘' : ''}">${자막고치기단추(j) ? '<button class="보조 작게" data-act="자막편집">자막 고치기</button>' : ''}<button class="보조 작게" data-act="설정고치기">설정 바꾸기</button></div>`;
 }
 function 올림줄글(j) {
@@ -1485,6 +1513,36 @@ function 고르기시트(제목, 글, 단추들) {
     $$('[data-i]', 창).forEach(b => { b.onclick = () => { const i = +b.dataset.i; 닫기(i < 0 ? null : 단추들[i].값); }; });
   });
 }
+function 말빠르기시트(j) {
+  const 지금값 = +j.말빠르기 || 100, 끝난 = j.상태 === 'done', a = $('#소리');
+  let 고른 = 지금값, 듣는 = null;
+  const 초 = n => Math.round((j.말초 || 0) * 지금값 / n + 0.5);
+  const 줄 = ([n, 말]) => `<div class="목줄"><button class="듣기" data-듣기="${n}" aria-label="${말}로 들어 보기">${아이콘.재생}</button>
+    <button class="고름" data-고름="${n}"><span class="이름들"><b>${말}${n === 지금값 ? '<span class="추천">지금</span>' : ''}</b><small>영상 약 ${초(n)}초</small></span><span class="체크칸"></span></button></div>`;
+  const { 배, 창, 닫기: 내리기 } = 시트띄우기(`<div class="손잡이"></div><h3>말 빠르기</h3>
+    <div class="안글">고르면 그 빠르기로 이 영상의 나레이션을 들려 드려요. 대본·자막 글은 그대로이고, 자막과 장면은 바뀐 말에 맞춰 저절로 맞춰져요.${끝난 ? ' 저화질로 먼저 만들어 보여 드리니, 확인한 뒤 고화질로 만들어 주세요.' : ''}</div>
+    <div class="판">${말빠르기들.map(줄).join('')}</div>
+    <div class="세로단추"><button class="단추" data-만들기></button><button class="보조 투명" data-닫기>닫기</button></div>`);
+  const 칠 = () => {
+    $$('[data-듣기]', 창).forEach(b => { const 켬 = +b.dataset.듣기 === 듣는; b.classList.toggle('켬', 켬); b.innerHTML = 켬 ? '<span class="막대들"><i></i><i></i><i></i></span>' : 아이콘.재생; });
+    $$('[data-고름]', 창).forEach(b => { b.querySelector('.체크칸').innerHTML = +b.dataset.고름 === 고른 ? 아이콘.체크 : ''; });
+    const m = $('[data-만들기]', 창); m.disabled = 고른 === 지금값;
+    m.textContent = 고른 === 지금값 ? '지금 이 빠르기예요' : `'${말빠르기말(고른)}'로 다시 만들기`;
+  };
+  const 멈춤 = () => { if (!a.paused) a.pause(); 듣는 = null; 칠(); };
+  const 듣기 = n => {
+    if (듣는 === n) { 멈춤(); return; }
+    a.src = 주소(j.나레이션); 빠르게틀기(a, n / 지금값);      // 만들 때와 같은 방식(높낮이 그대로 빠르기만)이라 거의 그대로 들림
+    a.play().catch(() => 토스트('소리를 틀 수 없어요')); 듣는 = n; a.onended = () => { 듣는 = null; 칠(); }; 칠();
+  };
+  let 끝 = false;
+  const 닫기 = () => { if (끝) return; 끝 = true; 멈춤(); 빠르게틀기(a, 1); 내리기(); };
+  배.onclick = 닫기; $('[data-닫기]', 창).onclick = 닫기;
+  $$('[data-듣기]', 창).forEach(b => { b.onclick = () => 듣기(+b.dataset.듣기); });
+  $$('[data-고름]', 창).forEach(b => { b.onclick = () => { 고른 = +b.dataset.고름; if (듣는 !== 고른) 듣기(고른); else 칠(); }; });
+  $('[data-만들기]', 창).onclick = async () => { if (고른 === 지금값) return; 닫기(); await 작업명령('redo', { 설정: { 말빠르기: 고른 } }); };
+  칠();
+}
 async function 확인시트(제목, 글, 확인글, 위험 = true) { return (await 고르기시트(제목, 글, [{ 글: 확인글, 값: true, 종류: 위험 ? '빨' : '단추' }])) === true; }
 function 목록시트(제목, 안) {          // 읽기·복사용(닫기만)
   const { 배, 창, 닫기 } = 시트띄우기(`<div class="손잡이"></div><h3>${esc(제목)}</h3><div class="목록">${안}</div><div class="세로단추"><button class="보조 투명" data-닫기>닫기</button></div>`);
@@ -1539,6 +1597,7 @@ const 행동 = {
   },
   제휴종류: t => { 앱.폼.설정.제휴종류 = t.dataset.v; 앱.폼.프리셋 = null; 나눔칠(t); },
   길이: t => { 앱.폼.설정.길이 = +t.dataset.v; 앱.폼.프리셋 = null; 나눔칠(t); },
+  말빠르기: t => { 앱.폼.설정.말빠르기 = +t.dataset.v; 앱.폼.프리셋 = null; 나눔칠(t); },
   배경음모드: t => { 앱.폼.설정.배경음모드 = t.dataset.v; 나눔칠(t); t.closest('.배경음칸').querySelector('.펼침').classList.toggle('열림', t.dataset.v === '직접'); },
   자막줄: t => { 앱.폼.설정.자막줄 = t.dataset.v; 앱.폼.프리셋 = null; 나눔칠(t); 자막무대그리기(); },
   목소리: () => 가기('목소리'),
@@ -1550,7 +1609,7 @@ const 행동 = {
     const a = $('#소리'), n = t.dataset.n;
     if (앱.듣는중 === n) { 멈추기소리(); 듣기칠(); return; }
     const v = 앱.설정표.목소리.find(x => x.이름 === n); if (!v || !v.샘플) return;
-    a.src = 주소(v.샘플); a.play().catch(() => 토스트('소리를 틀 수 없어요')); 앱.듣는중 = n;
+    a.src = 주소(v.샘플); 빠르게틀기(a, 샘플배속(v)); a.play().catch(() => 토스트('소리를 틀 수 없어요')); 앱.듣는중 = n;
     a.onended = () => { 앱.듣는중 = null; 듣기칠(); };
     듣기칠();
   },
@@ -1611,6 +1670,7 @@ const 행동 = {
     }
     await 작업명령('redo', { 고칠점: 글 });
   },
+  말빠르기시트: () => { const j = 지금().자료; if (j && j.나레이션) 말빠르기시트(j); },
   제목설명: () => {
     const j = 지금().자료; if (!j) return;
     const u = j.업로드 || {};
