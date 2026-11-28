@@ -534,7 +534,7 @@ function 자막그리기(el, 명세, 글, { px, 비, 색, 강조 = [], 크게 = 
   el.innerHTML = 줄들.map((줄, i) => {
     const 안 = 강조꾸밈 ? 강조칠(줄, 강조, 강조꾸밈) : esc(줄);
     if (상) return `<span class="줄글" data-k="${배[i]}" style="margin:${줄들.length > 1 ? 4 * 비 : 0}px 0"><span class="상자" style="${css}background:${상[0]};border-radius:${상[1] * 비}px;padding:${상[3] * 비}px ${상[2] * 비}px;box-shadow:0 ${3 * 비}px ${6 * 비}px rgba(0,0,0,.2)">${안}</span></span>`;
-    return `<span class="줄글" data-k="${배[i]}" style="${css}">${안}</span>`;
+    return `<span class="줄글" data-k="${배[i]}" style="${css}${i && 배[0] !== 1 ? `margin-top:${10 * 비}px;` : ''}">${안}</span>`;
   }).join('');
   el.dataset.fs = fs; el.dataset.따로 = (!크게 && 두줄로) ? '1' : '';
   맞추기(el, 비);
