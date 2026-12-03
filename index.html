@@ -28,8 +28,8 @@
 })();
 </script>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="아이콘_180.png?v=2">
-<link rel="icon" href="아이콘_180.png?v=2">
+<link rel="apple-touch-icon" href="아이콘_180.png">
+<link rel="icon" href="아이콘_180.png">
 <title>딸깍</title>
 <style>
 :root{
@@ -172,7 +172,6 @@ input[type=range].밀기::-moz-range-thumb{width:28px;height:28px;border:none;bo
 .잠금{display:flex;align-items:center;gap:9px}
 .잠금 b{font-size:34px;font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--fg);padding-top:9px}
 .잠금 svg{height:64px;width:auto;display:block}
-.잠금 svg.슬로건{height:34px;margin-top:-5px;color:var(--fg)}
 .인사{padding:6px 4px 0}
 .인사 h2{margin:0;font-size:26px;font-weight:800;letter-spacing:-.045em;line-height:1.3}
 .인사 p{margin:0;font-size:15px;color:var(--sub);letter-spacing:-.02em}
@@ -419,7 +418,7 @@ body.시트열림 #토스트{bottom:auto;top:calc(env(safe-area-inset-top) + 58p
 <script>
 'use strict';
 /* ════════════════ 기본 ════════════════ */
-const 화면버전 = '2026-12-03-로고';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
+const 화면버전 = '2026-11-28-말빠르기2';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
 const 고정페이지 = location.hostname.endsWith('github.io');
 const 안전주소 = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/;
 let API = 고정페이지 ? '' : location.origin;
@@ -728,10 +727,8 @@ const 미리두줄 = { 쇼핑: ['이 가격이면 그냥 무조건 사요', '무
   브이로그: ['오늘은 아무 생각 없이 쉬는 날', '쉬는 날'], 노트: ['이건 진짜 꼭 알아 두세요', '꼭'] };
 
 /* ── 홈 ── */
-// 로고(2026-12-03): 획 하나를 뜻 있는 모양으로 — 딸 ㅏ 가로획 ▶ 재생 단추, 깍 ㅏ 가로획 누르는 마우스 화살표+딸깍 빛. 만든 스크립트 서버/로고만들기.py(글자 잉크 상자 단추 정가운데)
-const 로고SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 183.2 109.0" role="img" aria-label="딸깍"><defs><linearGradient id="딸깍면" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A92FF"/><stop offset="1" stop-color="#2E73F2"/></linearGradient></defs><rect x="0" y="9.0" width="183.2" height="100.0" rx="30.0" fill="#1B54C8"/><rect x="0" y="0" width="183.2" height="100.0" rx="30.0" fill="url(#딸깍면)"/><g transform="translate(23.14 74.65) scale(0.03400)"><path d="M1554 -658L278 -658L278 -438L1270 -438L1270 -348L280 -348L280 172L1610 172L1610 -52L564 -52L564 -142L1554 -142ZM566 -1538L84 -1538L84 -780L180 -780C346 -780 454 -782 602 -808L578 -1034C501 -1020 433 -1014 358 -1012L358 -1312L566 -1312ZM1146 -1538L652 -1538L652 -784L750 -784C992 -784 1084 -784 1202 -812L1180 -1040C1101 -1019 1036 -1012 928 -1010L928 -1312L1146 -1312ZM1262 -1644L1554 -1644L1554 -722L1262 -722ZM1524 -1369Q1524 -1429 1575.87 -1398.84L1902.13 -1209.16Q1954 -1179 1902.13 -1148.84L1575.87 -959.157Q1524 -929 1524 -989ZM2552 -1524L2056 -1524L2056 -1292L2278 -1292C2249 -1081 2163 -950 1968 -814L2154 -640C2470 -870 2550 -1126 2552 -1524ZM3470 -476L2224 -476L2224 -246L3182 -246L3182 194L3470 194ZM3072 -1524L2622 -1524L2622 -1292L2798 -1292C2770 -1056 2681 -905 2486 -750L2690 -584C2988 -832 3072 -1110 3072 -1524ZM3182 -1644L3470 -1644L3470 -546L3182 -546Z" fill="#fff"/><path d="M3505.56 -1174.44Q3490 -1190 3490 -1168L3490 -583Q3490 -561 3505.95 -576.152L3622.05 -686.448Q3638 -701.6 3647.08 -681.561L3736.22 -484.839Q3745.3 -464.8 3765.52 -473.466L3828.68 -500.534Q3848.9 -509.2 3839.85 -529.25L3754.35 -718.55Q3745.3 -738.6 3767.3 -738.6L3919.4 -738.6Q3941.4 -738.6 3925.84 -754.156Z" fill="#FFC21A"/><line x1="3713.53" y1="-1239.18" x2="3877.73" y2="-1283.17" stroke="#FFC21A" stroke-width="85" stroke-linecap="round"/><line x1="3664.35" y1="-1324.35" x2="3784.56" y2="-1444.56" stroke="#FFC21A" stroke-width="85" stroke-linecap="round"/><line x1="3579.18" y1="-1373.53" x2="3623.17" y2="-1537.73" stroke="#FFC21A" stroke-width="85" stroke-linecap="round"/></g></svg>`;
-// 슬로건 '쇼츠를': 츠의 ㅡ 가 영상 재생 막대(currentColor 라 다크 모드도 따라감)
-const 슬로건SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 97.5 34.0" role="img" aria-label="쇼츠를" class="슬로건"><g transform="scale(0.01891) translate(-48 1620)"><path d="M736 -606L450 -606L450 -246L48 -246L48 -16L1726 -16L1726 -246L1320 -246L1320 -606L1034 -606L1034 -246L736 -246ZM1030 -1418L1030 -1548L722 -1548L722 -1418C720 -1190 524 -920 80 -852L196 -614C526 -667 755 -829 876 -1040C995 -830 1223 -671 1558 -614L1672 -852C1224 -918 1028 -1184 1030 -1418ZM3324 -1400L2768 -1400L2768 -1620L2484 -1620L2484 -1400L1930 -1400L1930 -1170L2476 -1170C2450 -969 2263 -750 1832 -696L1940 -468C2272 -515 2501 -657 2624 -848C2748 -657 2977 -515 3312 -468L3422 -696C2987 -750 2802 -969 2778 -1170L3324 -1170Z" fill="currentColor"/><path d="M1885 -228H3369A97 97 0 0 1 3369 -34H1885A97 97 0 0 1 1885 -228Z" fill="currentColor" fill-opacity="0.25"/><path d="M1885 -228H2664.24A97 97 0 0 1 2664.24 -34H1885A97 97 0 0 1 1885 -228ZM2596.24 -131A165 165 0 1 0 2926.24 -131A165 165 0 1 0 2596.24 -131Z" fill="#3182F6"/><path d="M5204 -830L3526 -830L3526 -620L5204 -620ZM5006 -546L3714 -546L3714 -350L4720 -350L4720 -278L3716 -278L3716 178L5058 178L5058 -16L4002 -16L4002 -98L5006 -98ZM5006 -1616L3730 -1616L3730 -1424L4716 -1424L4716 -1350L3732 -1350L3732 -900L5036 -900L5036 -1092L4018 -1092L4018 -1170L5006 -1170Z" fill="currentColor"/></g></svg>`;
+// 로고: '딸깍' 글자를 누르는 파란 단추 + 딸깍 빛 세 줄(글자는 프리텐다드 윤곽, 단추 안 정가운데)
+const 로고SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 201.2 139.0" role="img" aria-label="딸깍"><defs><linearGradient id="딸깍면" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A92FF"/><stop offset="1" stop-color="#2E73F2"/></linearGradient></defs><rect x="0" y="39.0" width="167.2" height="100.0" rx="30.0" fill="#1B54C8"/><rect x="0" y="30.0" width="167.2" height="100.0" rx="30.0" fill="url(#딸깍면)"/><path transform="translate(23.39 104.65) scale(0.03400)" d="M1554 -1644H1262V-722H1554V-1064H1750V-1294H1554ZM1554 -658H278V-438H1270V-348H280V172H1610V-52H564V-142H1554ZM566 -1538H84V-780H180C346 -780 454 -782 602 -808L578 -1034C501 -1020 433 -1014 358 -1012V-1312H566ZM1146 -1538H652V-784H750C992 -784 1084 -784 1202 -812L1180 -1040C1101 -1019 1036 -1012 928 -1010V-1312H1146ZM3218.56 -1644H2930.56V-546H3218.56V-952H3456.56V-1186H3218.56ZM2300.56 -1524H1804.56V-1292H2026.56C1997.56 -1081 1911.56 -950 1716.56 -814L1902.56 -640C2218.56 -870 2298.56 -1126 2300.56 -1524ZM3218.56 -476H1972.56V-246H2930.56V194H3218.56ZM2820.56 -1524H2370.56V-1292H2546.56C2518.56 -1056 2429.56 -905 2234.56 -750L2438.56 -584C2736.56 -832 2820.56 -1110 2820.56 -1524Z" fill="#fff"/><line x1="159.0" y1="17.4" x2="161.6" y2="2.6" stroke="#FFB800" stroke-width="6.5" stroke-linecap="round"/><line x1="175.6" y1="27.9" x2="189.5" y2="18.2" stroke="#FFB800" stroke-width="6.5" stroke-linecap="round"/><line x1="179.8" y1="47.0" x2="194.6" y2="49.7" stroke="#FFB800" stroke-width="6.5" stroke-linecap="round"/></svg>`;
 // 카테고리 카드: 큰 이름 + 한 줄 소개 + 색 상징(그림 대신)
 const 카드꼴 = {
   쇼핑: { 소개: '제품 리뷰 쇼츠', c: '#3182F6', t: '#E8F3FF',
@@ -751,7 +748,7 @@ const 카드꼴 = {
   }).join('');
   const 막힘 = 손님막힘글(나);
   const 칩 = 음성칩글(나);
-  return `<div class="큰제목"><h1 class="잠금" aria-label="쇼츠를 딸깍">${슬로건SVG}${로고SVG}</h1>
+  return `<div class="큰제목"><h1 class="잠금" aria-label="쇼츠를 딸깍"><b>쇼츠를</b>${로고SVG}</h1>
       <button class="동글" data-act="설정" aria-label="설정">${아이콘.설정}</button></div>
     <div class="인사"><p>사진·영상만 올리면 대본·목소리·자막까지 알아서 만들어요</p>
       <div style="margin-top:10px${칩 ? '' : ';display:none'}" id="음성칩줄"><span class="작은칩" id="음성칩">${칩}</span></div></div>
