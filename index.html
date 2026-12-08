@@ -300,6 +300,7 @@ input[type=range].밀기::-moz-range-thumb{width:28px;height:28px;border:none;bo
 .색{width:34px;height:34px;border-radius:50%;border:none;padding:0;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.18);position:relative;transition:transform .15s var(--ease)}
 .색:active{transform:scale(.9)}
 .색[aria-pressed=true]::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2.5px solid var(--blue)}
+:root.어둠 .색{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
 .색.기본{background:conic-gradient(#fff 0 25%,#FFD43B 0 50%,#63E6BE 0 75%,#FF8FAB 0)}
 .입력{width:100%;height:46px;border:none;outline:none;border-radius:12px;background:var(--fill);padding:0 14px;font-size:17px}
 
@@ -407,6 +408,80 @@ body.시트열림 #토스트{bottom:auto;top:calc(env(safe-area-inset-top) + 58p
 :root.어둠 .seg .표{background:#3A3B42;box-shadow:none}
 :root.어둠 .더하기,:root.어둠 .칩,:root.어둠 .보조{box-shadow:inset 0 0 0 .5px var(--line)}
 :root.어둠 .보조.투명{box-shadow:none}
+
+/* ── 2026-12-08 영상 스타일 카드(참고 영상 묶음) */
+.묶음카드들{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none;scroll-snap-type:x proximity}
+.묶음카드들::-webkit-scrollbar{display:none}
+.묶음카드{flex-shrink:0;width:148px;display:flex;flex-direction:column;gap:0;padding:0;border:none;border-radius:18px;overflow:hidden;background:var(--card);
+  box-shadow:var(--shadow);text-align:left;scroll-snap-align:start;outline:2.5px solid transparent;outline-offset:-2.5px;
+  transition:outline-color .25s var(--ease),transform .2s var(--ease)}
+.묶음카드:active{transform:scale(.96)}
+.묶음카드[aria-pressed=true]{outline-color:var(--blue)}
+.묶음카드 .미니{position:relative;height:96px;background:#16171A;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.묶음카드 .미니 i{position:absolute;inset:0;background:linear-gradient(160deg,#2A2C31,#121315)}
+.묶음카드 .미니 .샘{position:relative;text-align:center;line-height:1.08;white-space:nowrap}
+.묶음카드 .미니 .띠{position:absolute;left:12px;right:12px;bottom:12px;height:9px;border-radius:5px;background:rgba(255,255,255,.18)}
+.묶음카드 b{display:block;font-size:15px;font-weight:700;padding:10px 12px 2px}
+.묶음카드 small{display:block;font-size:12px;line-height:1.45;color:var(--sub);padding:0 12px 11px;min-height:46px}
+
+/* ── 제목 화면: 무대 위 제목 미리보기(영상과 같은 글꼴·색·테두리) */
+.제블록{position:absolute;left:0;top:0;display:flex;flex-direction:column;pointer-events:auto;touch-action:none;cursor:grab;will-change:transform}
+.제블록.끌림{cursor:grabbing}
+.제블록 .로고칸{background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.제블록 .로고칸 img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.제블록 .윗상자{display:block}
+.제블록 .줄들{display:flex;flex-direction:column}
+.제줄{position:relative;white-space:nowrap;width:max-content}
+.제줄 .겹{display:block}
+.제줄 .겹.위{position:absolute;left:0;top:0}
+.제블록.팝{animation:제팝 .42s cubic-bezier(.34,1.56,.64,1) both}
+.제블록.줌인{animation:제줌 .6s cubic-bezier(.22,1,.36,1) both}
+.제블록.나타남{animation:제나 .4s var(--ease) both}
+.제블록.쓰기{animation:제쓰 .9s ease-out both}
+@keyframes 제팝{from{opacity:0;transform:var(--자리) scale(.72)}to{opacity:1;transform:var(--자리) scale(1)}}
+@keyframes 제줌{from{opacity:.35;transform:var(--자리) scale(1.3)}to{opacity:1;transform:var(--자리) scale(1)}}
+@keyframes 제나{from{opacity:0;transform:var(--자리) translateY(8px)}to{opacity:1;transform:var(--자리)}}
+@keyframes 제쓰{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.줄입력들{display:flex;flex-direction:column;gap:8px}
+.줄입력{display:flex;align-items:center;gap:8px}
+.줄입력 .입력{flex:1}
+.줄입력 .빼기{width:34px;height:34px;border-radius:50%;border:none;background:var(--fill);color:var(--sub);display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0;transition:transform .15s var(--ease)}
+.줄입력 .빼기:active{transform:scale(.9)}
+.단어들{display:flex;gap:6px;flex-wrap:wrap}
+.단어{height:38px;min-width:38px;padding:1px 12px 0;border-radius:12px;border:none;background:#2A2C31;font-size:17px;display:inline-flex;align-items:center;justify-content:center;
+  transition:transform .15s var(--ease),box-shadow .2s;box-shadow:inset 0 0 0 0 var(--blue)}
+.단어:active{transform:scale(.94)}
+.단어[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--blue),0 0 0 3px var(--accentSoft)}
+.단어줄{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.단어줄+.단어줄{margin-top:6px}
+.칩띠{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px;scrollbar-width:none}
+.칩띠::-webkit-scrollbar{display:none}
+.칩띠 .칩{flex-shrink:0;box-shadow:inset 0 0 0 .5px var(--line);background:var(--card)}
+.칩띠 .칩[aria-pressed=true]{background:var(--accent);color:#fff;box-shadow:none}
+.테마칸들{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px;scrollbar-width:none}
+.테마칸들::-webkit-scrollbar{display:none}
+.테마칸{flex-shrink:0;width:104px;padding:0;border:none;border-radius:16px;overflow:hidden;background:var(--card);box-shadow:var(--shadow);
+  outline:2.5px solid transparent;outline-offset:-2.5px;transition:outline-color .25s var(--ease),transform .2s var(--ease)}
+.테마칸:active{transform:scale(.95)}
+.테마칸[aria-pressed=true]{outline-color:var(--blue)}
+.테마칸 .미니{flex-direction:column;height:70px;background:linear-gradient(160deg,#2A2C31,#121315);display:flex;align-items:center;justify-content:center;line-height:1.05;white-space:nowrap;overflow:hidden}
+.테마칸>span:last-child{display:flex;align-items:center;justify-content:center;height:32px;padding:1px 4px 0;font-size:12px;font-weight:600}
+.색들.작게{gap:9px}
+.색들.작게 .색{width:30px;height:30px}
+.로고줄{display:flex;align-items:center;gap:12px}
+.로고줄 .로고미리{width:64px;height:40px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 .5px var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+.로고줄 .로고미리 img{max-width:86%;max-height:80%;object-fit:contain}
+.로고줄 .글{flex:1;font-size:14px;color:var(--sub);line-height:1.45}
+.접이{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s var(--ease)}
+.접이.열림{grid-template-rows:1fr}
+.접이>div{overflow:hidden;min-height:0}
+.묶음접이>div{display:flex;flex-direction:column;gap:16px}
+.제줄 span{transition:color .3s var(--ease),-webkit-text-stroke-color .3s var(--ease)}
+.제블록{transition:filter .3s var(--ease),opacity .3s var(--ease)}
+.제블록.부드럽게{transition:transform .42s var(--ease),filter .3s,opacity .3s}
+.단어.전체{color:#fff;font-size:15px;font-weight:600}
+.자막칩.제목칩{background:var(--accentSoft);color:var(--accentText)}
+.자막칩.제목칩.켬{background:var(--accent);color:#fff}
 </style>
 </head>
 <body>
@@ -418,7 +493,7 @@ body.시트열림 #토스트{bottom:auto;top:calc(env(safe-area-inset-top) + 58p
 <script>
 'use strict';
 /* ════════════════ 기본 ════════════════ */
-const 화면버전 = '2026-11-28-말빠르기2';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
+const 화면버전 = '2026-12-08-제목스타일';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
 const 고정페이지 = location.hostname.endsWith('github.io');
 const 안전주소 = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/;
 let API = 고정페이지 ? '' : location.origin;
@@ -690,17 +765,21 @@ function 두줄나누기(글) {            // 엔진(자막스타일.두줄나�
   for (let i = 1; i < w.length; i++) { const a = w.slice(0, i).join(' ').length, b = w.slice(i).join(' ').length, d = Math.abs(a - b) + (a > b ? .5 : 0); if (d < 차) { 차 = d; 고른 = i; } }
   return [w.slice(0, 고른).join(' '), w.slice(고른).join(' ')];
 }
-function 자막그리기(el, 명세, 글, { px, 비, 색, 강조 = [], 크게 = false, 두줄: 두줄로 = false }) {
+function 자막그리기(el, 명세, 글, { px, 비, 색, 강조 = [], 크게 = false, 두줄: 두줄로 = false, 꾸밈 = null }) {
   const 글꼴 = 크게 ? 명세.굵은글꼴 : 명세.글꼴;
   글꼴불러오기(글꼴).then(ok => { if (ok && el.isConnected) 맞추기(el, 비); });
-  const 줄들 = 크게 ? 두줄(글) : 두줄로 ? 두줄나누기(글) : [글], 상 = 명세.상자, 테 = 명세.테두리, 그 = 명세.그림자, fs = px * 비;
+  const 나눔줄 = !크게 && !두줄로 && 명세.줄나눔 && 글.replace(/\s/g, '').length > 명세.줄나눔;   // 엔진: 스타일 '줄나눔'보다 긴 조각은 같은 크기 두 줄
+  const 줄들 = 크게 ? 두줄(글) : 두줄로 || 나눔줄 ? 두줄나누기(글) : [글], 상 = 명세.상자, 그 = 명세.그림자, fs = px * 비;
+  const 꾸 = 꾸밈 || {}, 테있음 = 꾸.테 !== undefined && 꾸.테 !== null && 꾸.테 !== '';
+  let 테 = 명세.테두리;                                   // 엔진 _꾸민스타일 과 같게
+  if (테있음 || 꾸.테색) { const 원 = 명세.테두리 || ['rgba(10,10,12,.92)', 0], 두께 = 테있음 ? +꾸.테 : (명세.테두리 ? 원[1] : 4); 테 = 두께 > 0 ? [꾸.테색 || 원[0], 두께] : null; }
   const 배 = (!크게 && 두줄로 && 줄들.length > 1) ? [.8, 1] : 줄들.map(() => 1);
-  let css = `font-family:'딸깍_${글꼴}',-apple-system,sans-serif;color:${색 || 명세.색 || '#fff'};`;
+  let css = `font-family:'딸깍_${글꼴}',-apple-system,sans-serif;color:${색 || 꾸.색 || 명세.색 || '#fff'};`;
   if (테) css += `-webkit-text-stroke:${Math.max(.6, 테[1] * 2 * 비)}px ${테[0]};paint-order:stroke fill;`;
   if (그) css += `text-shadow:${그[2] * 비}px ${그[3] * 비}px ${Math.max(1, 그[1] * 비 * 1.4)}px ${그[0]};`;
   let 강조꾸밈 = null;                      // 강조박스: 핵심 단어 뒤 노란 상자 / 포인트: 핵심 단어 색만
   if (명세.강조상자) { const b = 명세.강조상자; 강조꾸밈 = `display:inline-block;background:${b[0]};color:${명세.강조글색 || '#111'};-webkit-text-stroke:0;text-shadow:none;border-radius:${b[1] * 비}px;padding:${b[3] * 비}px ${b[2] * 비}px;margin:0 ${4 * 비}px;line-height:1.05`; }
-  else if (명세.강조색 && !색) 강조꾸밈 = `color:${명세.강조색}`;
+  else if (명세.강조색 && !색 && !꾸.색) 강조꾸밈 = `color:${명세.강조색}`;
   el.innerHTML = 줄들.map((줄, i) => {
     const 안 = 강조꾸밈 ? 강조칠(줄, 강조, 강조꾸밈) : esc(줄);
     if (상) return `<span class="줄글" data-k="${배[i]}" style="margin:${줄들.length > 1 ? 4 * 비 : 0}px 0"><span class="상자" style="${css}background:${상[0]};border-radius:${상[1] * 비}px;padding:${상[3] * 비}px ${상[2] * 비}px;box-shadow:0 ${3 * 비}px ${6 * 비}px rgba(0,0,0,.2)">${안}</span></span>`;
@@ -716,6 +795,113 @@ function 맞추기(el, 비) {            // 영상처럼 화면 폭(820/1080)보
   if (el.dataset.따로) { 글들.forEach(([x, k]) => { const w = x.scrollWidth || 0; if (w > 최대) x.style.fontSize = (기본 * k * 최대 / w) + 'px'; }); return; }
   const 넓이 = Math.max(0, ...글들.map(([x]) => x.scrollWidth || 0));
   if (넓이 > 최대) 글들.forEach(([x, k]) => { x.style.fontSize = (기본 * k * 최대 / 넓이) + 'px'; });
+}
+
+/* ════════════════ 제목 카드(2026-12-08) — 엔진 제목.py 와 같은 값·같은 모양 ════════════════ */
+// 테마 목록은 서버(/api/config 의 제목.테마)에서. 값을 바꾸면 엔진 제목.py 와 이 화면을 같이 고친다
+function 제목테마(이름) { const 목 = ((앱.설정표 || {}).제목 || {}).테마 || []; return 목.find(t => t.이름 === 이름) || 목.find(t => t.이름 === '깔끔') || 목[0] || {}; }
+const 제목키들 = ['글꼴', '크기', '테두리', '굵게', '그림자', '정렬', 'y', '투명', '글자폭', '줄간격', '로고', '움직임', '길이'];
+function 제목합치기(설정) {             // 엔진 제목.합치기 와 같음: 사용자 값 + 테마 기본값
+  설정 = 설정 || {};
+  const th = 제목테마(설정.테마), o = { 테마: th.이름, 방식: ['자동', '직접', '끔'].includes(설정.방식) ? 설정.방식 : '자동' };
+  제목키들.forEach(k => { o[k] = 설정[k] !== undefined && 설정[k] !== null && 설정[k] !== '' ? 설정[k] : (th[k] !== undefined ? th[k] : 0); });
+  o.윗줄 = 설정.윗줄 || ''; o.매장 = 설정.매장 || ''; o.줄 = 설정.줄 || [];
+  return o;
+}
+function 제목칠하기(글줄들, 테마) {     // 엔진 제목.자동칠하기 와 같음(테마 줄색, 맛집 썸네일은 단어마다)
+  글줄들 = (글줄들 || []).map(x => String(x).trim()).filter(Boolean).slice(0, 6);
+  if (!글줄들.length) return [];
+  const th = 제목테마(테마), 표 = th.줄색 || { 1: [['#FFFFFF', '#111111']] }, n = 글줄들.length, 큰 = Math.max(...Object.keys(표).map(Number));
+  let 색들 = 표[n];
+  if (!색들) { const m = 표[큰]; 색들 = n > 2 ? [m[0], ...Array(n - 2).fill(m[Math.min(m.length - 1, 1)]), m[m.length - 1]] : m.slice(0, n); }
+  if (th.단어색) return 글줄들.map((글, i) => {
+    const 말 = 글.split(/\s+/);
+    if (말.length < 2) { const c = th.단어색[i % 2]; return [{ 글, 색: c[0], 테: c[1] }]; }
+    return [{ 글: 말.slice(0, -1).join(' ') + ' ', 색: th.단어색[0][0], 테: th.단어색[0][1] }, { 글: 말[말.length - 1], 색: th.단어색[1][0], 테: th.단어색[1][1] }];
+  });
+  return 글줄들.map((글, i) => { const c = 색들[Math.min(i, 색들.length - 1)]; return [{ 글, 색: c[0], 테: c[1] }]; });
+}
+const 제목예시 = { 쇼핑: ['코스트코', '방금 나왔어요', '따끈따끈한', '핫신상템'], 맛집: ['성심당', '홍시케이크'], 브이로그: ['보증금 100 월 11', '신축 복층 사는 법'], 노트: ['꼭 알아야 할', '3가지'] };
+function 제목줄글(줄) { return (줄 || []).map(z => z.map(c => c.글).join('').replace(/\s+/g, ' ').trim()); }
+// 무대(el) 위에 제목을 그린다. st = 제목합치기 결과(줄 포함), 비 = 무대 폭/1080. 돌려줌: 블록 요소
+function 제목그리기(무대, st, { 로고주소 = null, 움직임 = false } = {}) {
+  let b = $('.제블록', 무대);
+  if (!b) { b = document.createElement('div'); b.className = '제블록'; 무대.appendChild(b); }
+  const 비 = 무대.clientWidth / 1080;
+  if (!비 || (!st.줄.length && !st.윗줄 && !로고주소) || st.방식 === '끔') { b.style.display = 'none'; return b; }
+  b.style.display = '';
+  글꼴불러오기(st.글꼴).then(ok => { if (ok && b.isConnected) 제목맞추기(무대, b, st); });
+  if (st.윗줄) 글꼴불러오기('바른고딕');
+  const fs = st.크기 / 0.72, 테 = +st.테두리 || 0, 굵 = +st.굵게 || 0, 정 = st.정렬, 정렬 = 정 === '왼쪽' ? 'flex-start' : 정 === '오른쪽' ? 'flex-end' : 'center';
+  const 조각 = (z, 위) => z.map(c => {
+    const 글색 = c.색 || '#FFFFFF', 테색 = c.테 || '#111111';
+    const css = 위 ? `color:${글색};${굵 ? `-webkit-text-stroke:${굵 * 2}px ${글색};` : ''}`
+      : `color:${테색};-webkit-text-stroke:${(테 + 굵) * 2}px ${테색};`;
+    return `<span style="${css}paint-order:stroke fill">${esc(c.글).replace(/ /g, '&nbsp;')}</span>`;
+  }).join('');
+  const 줄높이 = st.크기 * (st.줄간격 / 100 + .22);
+  const 줄들 = st.줄.map(z => `<div class="제줄" style="height:${줄높이}px;line-height:${줄높이}px;transform-origin:${정 === '왼쪽' ? 'left' : 정 === '오른쪽' ? 'right' : 'center'} center;transform:scaleX(${st.글자폭 / 100})">${테 > 0 ? `<span class="겹">${조각(z, false)}</span><span class="겹 위">${조각(z, true)}</span>` : `<span class="겹">${조각(z, true)}</span>`}</div>`).join('');
+  b.style.alignItems = 정렬;
+  const 새글 = (로고주소 ? `<div class="로고칸" style="padding:54px;margin-bottom:54px"><img src="${esc(로고주소)}" alt="" style="width:492px;height:auto"></div>` : '') +
+    (st.윗줄 ? `<canvas class="윗상자" data-글="${esc(st.윗줄)}" style="margin-bottom:30px"></canvas>` : '') +
+    `<div class="줄들" style="font-family:'딸깍_${esc(st.글꼴)}',-apple-system,sans-serif;font-size:${fs}px;opacity:${st.투명 / 100};align-items:${정렬}">${줄들}</div>`;
+  const 틀 = JSON.stringify([st.줄.map(z => z.map(c => c.글)), 테 > 0, 로고주소, st.윗줄]);
+  if (b.dataset.틀 === 틀) {                          // 글·모양 틀이 같으면 style 만 바꾼다(색·굵기가 뚝 끊기지 않고 부드럽게)
+    const 임 = document.createElement('div'); 임.innerHTML = 새글;
+    const 새것 = 임.querySelectorAll('*'), 옛것 = b.querySelectorAll('*');
+    if (새것.length === 옛것.length) {
+      새것.forEach((n, i) => { const o = 옛것[i]; if (o.tagName !== 'IMG' && o.getAttribute('style') !== n.getAttribute('style')) o.setAttribute('style', n.getAttribute('style') || ''); });
+      b.style.filter = st.그림자 > 0 ? `drop-shadow(0 5px 8px rgba(0,0,0,${Math.min(1, st.그림자 / 100 * 1.15).toFixed(2)}))` : 'none';
+      제목맞추기(무대, b, st);
+      if (움직임 && st.움직임 && st.움직임 !== '없음') { b.classList.remove('팝', '줌인', '나타남', '쓰기'); void b.offsetWidth; b.classList.add(st.움직임); }
+      return b;
+    }
+  }
+  b.innerHTML = 새글; b.dataset.틀 = 틀;
+  b.onanimationend = () => b.classList.remove('팝', '줌인', '나타남', '쓰기');
+  const 로고img = $('.로고칸 img', b);
+  if (로고img) {                                   // 엔진 로고.카드: 안쪽 폭 492, 높이 152 를 넘으면 높이에 맞춤
+    const 크기잡기 = () => { const w = 로고img.naturalWidth, h = 로고img.naturalHeight; if (!w || !h) return; const k = Math.min(492 / w, 152 / h); 로고img.style.width = w * k + 'px'; 로고img.style.height = h * k + 'px'; 제목맞추기(무대, b, st); };
+    if (로고img.complete) 크기잡기(); else 로고img.onload = 크기잡기;
+  }
+  b.style.filter = st.그림자 > 0 ? `drop-shadow(0 5px 8px rgba(0,0,0,${Math.min(1, st.그림자 / 100 * 1.15).toFixed(2)}))` : 'none';
+  제목맞추기(무대, b, st);
+  if (움직임 && st.움직임 && st.움직임 !== '없음') { b.classList.remove('팝', '줌인', '나타남', '쓰기'); void b.offsetWidth; b.classList.add(st.움직임); }
+  return b;
+}
+// 윗줄 상자: 엔진 자막스타일.상자글 과 같게 — 가로는 그 글의 잉크, 세로는 한글 '가' 잉크 기준으로 여백(22, 12)을 똑같이(글씨 정가운데)
+function 윗상자그리기(cv) {
+  const 글 = cv.dataset.글 || '', k = 2, c = cv.getContext('2d'), f = `44px '딸깍_바른고딕', -apple-system, sans-serif`;
+  c.font = f;
+  const m = c.measureText(글), g = c.measureText('가');
+  const 왼 = m.actualBoundingBoxLeft, 오 = m.actualBoundingBoxRight, 위 = g.actualBoundingBoxAscent, 아래 = g.actualBoundingBoxDescent;
+  const w = Math.ceil(왼 + 오 + 44), h = Math.ceil(위 + 아래 + 24);
+  cv.width = w * k; cv.height = h * k; cv.style.width = w + 'px'; cv.style.height = h + 'px';
+  c.setTransform(k, 0, 0, k, 0, 0);
+  c.fillStyle = 'rgba(20,20,22,.745)'; c.beginPath();
+  if (c.roundRect) c.roundRect(0, 0, w, h, 4); else c.rect(0, 0, w, h);
+  c.fill();
+  c.font = f; c.fillStyle = '#fff'; c.textBaseline = 'alphabetic';
+  c.fillText(글, (w - (왼 + 오)) / 2 + 왼, (h - (위 + 아래)) / 2 + 위);
+}
+function 제목맞추기(무대, b, st) {          // 1080 폭 좌표로 만든 블록을 무대 크기로 줄이고, 가장 긴 줄을 960 안에(엔진과 같게)
+  const 비 = 무대.clientWidth / 1080, 줄들 = $('.줄들', b); if (!줄들 || !비) return;
+  $$('canvas.윗상자', b).forEach(윗상자그리기);
+  줄들.style.fontSize = (st.크기 / 0.72) + 'px';
+  $$('.제줄', b).forEach(x => { x.style.transform = `scaleX(${st.글자폭 / 100})`; });
+  const 넓 = Math.max(1, ...$$('.제줄', b).map(x => x.scrollWidth * st.글자폭 / 100));
+  if (넓 > 960) { const k = 960 / 넓; 줄들.style.fontSize = (st.크기 / 0.72 * k) + 'px'; $$('.제줄', b).forEach(x => { x.style.height = x.style.lineHeight = (parseFloat(x.style.height) * k) + 'px'; }); }
+  const w = b.offsetWidth, h = b.offsetHeight;
+  const x = st.정렬 === '왼쪽' ? 60 : st.정렬 === '오른쪽' ? 1020 - w : 540 - w / 2, y = st.y - h / 2;
+  const 자리 = `translate(${x * 비}px,${y * 비}px) scale(${비})`;
+  b.style.transformOrigin = '0 0'; b.style.setProperty('--자리', 자리); b.style.transform = 자리;
+}
+// 테마 미리보기(카드 속 작은 글씨) — 그 테마 글꼴로 '가나다'
+function 테마샘플(t) {
+  const 줄 = 제목칠하기(t.이름 === '마트하울' ? ['코스트코', '신상템'] : t.이름 === '맛집손글씨' ? ['대전 빵지순례'] : t.이름 === '감성손글씨' ? ['하루 기록'] : ['딸깍 제목', '이렇게'], t.이름);
+  글꼴불러오기(t.글꼴);
+  const 테 = Math.min(2.4, (t.테두리 || 0) * .28), 굵 = (t.굵게 || 0) * .2;
+  return 줄.map(z => `<div style="font-family:'딸깍_${esc(t.글꼴)}',sans-serif;font-size:${Math.min(22, t.크기 / 6.4)}px">${z.map(c => `<span style="color:${c.색};${테 || 굵 ? `-webkit-text-stroke:${(테 + 굵) * 2}px ${테 ? c.테 : c.색};paint-order:stroke fill;` : ''}">${esc(c.글)}</span>`).join('')}</div>`).join('');
 }
 
 /* ════════════════ 화면들 ════════════════ */
@@ -847,17 +1033,20 @@ function 날짜글(iso) {
 })();
 
 /* ── 만들기 ── */
+const 새스타일키 = ['스타일묶음', '컷속도', '제목글씨', '썸네일스타일', '썸네일테마', '자막색', '자막테두리', '자막테두리색'];
 function 새폼(카테고리, 편집 = null) {
   const c = 앱.설정표.카테고리.find(x => x.이름 === 카테고리);
   const 기본 = Object.assign({ 자막줄: '한줄', 자막표시: true, 이름표시: true, 효과: true, 효과음: true, 배경음모드: '자동', 배경음요청: '', 원래소리켬: true, 나레이션: true, 제휴광고: false,
-    말빠르기: (앱.나 && 앱.나.말빠르기) || 100 }, c.기본);
+    말빠르기: (앱.나 && 앱.나.말빠르기) || 100 }, JSON.parse(JSON.stringify(c.기본)));
+  if (편집 && !(편집.설정.자세히 || {}).스타일묶음)          // 예전 작업 고치기: 새로 생긴 스타일 묶음 값이 끼어들지 않게(다시 만들어도 예전 모양 그대로)
+    Object.assign(기본, JSON.parse(JSON.stringify(c.기본원래 || {})), { 스타일묶음: '' }), 새스타일키.forEach(k => { if (k !== '스타일묶음') delete 기본[k]; });
   const 폼 = { 카테고리, c, 글: {}, 설명: '', 링크: [''], 설정: 기본, 자료: [], 편집: null, 프리셋: null, 준비: false };
   if (편집) {
     폼.편집 = 편집.id;
     폼.글 = Object.assign({}, 편집.설정.글);
     폼.설명 = 편집.설정.설명 || '';
     폼.링크 = (편집.설정.링크 || []).concat(['']).slice(0, 5);
-    Object.assign(폼.설정, 편집.설정.자세히 || {});
+    Object.assign(폼.설정, JSON.parse(JSON.stringify(편집.설정.자세히 || {})));
     폼.설정.말빠르기 = (편집.설정.자세히 || {}).말빠르기 || 100;     // 그 영상의 빠르기(사람 기본값이 아니라)
     폼.자료 = (편집.자료 || []).map((u, i) => ({ lid: 'e' + i, 서버썸: u, 상태: '완료', 고정: true }));
   }
@@ -886,13 +1075,15 @@ function 새폼(카테고리, 편집 = null) {
   <div class="묶음"><div class="머리">내용</div><div class="판">${글칸}${링크}</div></div>
   <div class="묶음"><div class="머리">설명${정보단추('설명')}</div>${정보창('설명', '담고 싶은 내용·상황·말투를 마음껏 적어 주세요. 대본에 꼭 반영해요.')}
     <div class="설명판"><textarea class="글상자" ${글속성} data-설명 rows="3" placeholder="자유롭게 적어 주세요">${esc(폼.설명)}</textarea></div></div>
+  ${손글씨 ? '' : 묶음고르기글(폼)}
   <div class="묶음"><div class="머리">설정</div><div class="판">
     <button class="줄" data-act="목소리"><span>목소리</span><span class="값"><span>${esc(목.느낌 || s.목소리 || '')}</span>${아이콘.다음}</span></button>
     <div class="칸"><span style="font-size:17px;display:flex;align-items:center">말 빠르기${정보단추('말빠르기')}</span>${나눔('말빠르기', 말빠르기들, s.말빠르기 || 100)}</div>
     <div class="칸"><span style="font-size:17px">길이</span>${나눔('길이', 앱.설정표.길이.map(n => [n, n + '초']), s.길이)}</div>
     <div class="줄"><span>나레이션</span>${스위치('켜기', s.나레이션, '나레이션', 'data-k="나레이션"')}</div>
     ${손글씨 ? '' : `<div class="줄"><span>말 자막</span>${스위치('켜기', s.자막표시, '말 자막', 'data-k="자막표시"')}</div>
-    <button class="줄" data-act="자막"><span>자막 모양</span><span class="값"><span id="자막요약">${esc(자막요약글(s))}</span>${아이콘.다음}</span></button>`}
+    <button class="줄" data-act="자막"><span>자막 모양</span><span class="값"><span id="자막요약">${esc(자막요약글(s))}</span>${아이콘.다음}</span></button>
+    <button class="줄" data-act="제목열기"><span>제목</span><span class="값"><span id="제목요약">${esc(제목요약글(s))}</span>${아이콘.다음}</span></button>`}
     <div class="칸 배경음칸${s.배경음 ? '' : ' 꺼짐'}"><div class="칸머리"><span>배경음</span>${스위치('켜기', s.배경음, '배경음', 'data-k="배경음"')}</div>
       <div class="흐리게">${나눔('배경음모드', [['자동', '배경음 자동'], ['직접', '직접 적기']], s.배경음모드 === '직접' ? '직접' : '자동')}</div>
       <div class="펼침 흐리게${s.배경음모드 === '직접' ? ' 열림' : ''}"><div><textarea class="글상자" ${글속성} data-설정="배경음요청" rows="1" placeholder="잔잔한 피아노, 카페 느낌">${esc(s.배경음요청 || '')}</textarea></div></div></div>
@@ -914,7 +1105,32 @@ function 새폼(카테고리, 편집 = null) {
 // 자막 크기는 px(영상 기준) 대신 스타일 기본 크기에 견준 말로(2026-11-28 검수: '흰글씨 · 64'의 64는 뜻을 알 수 없음)
 function 크기퍼(크기, 기본) { return Math.round(100 * 크기 / Math.max(1, 기본 || 크기)); }
 function 크기말(퍼) { return 퍼 < 88 ? '작게' : 퍼 <= 114 ? '보통' : 퍼 <= 140 ? '크게' : '아주 크게'; }
-function 자막요약글(s) { const 퍼 = 크기퍼(s.자막크기, 스타일(s.자막).크기); return `${s.자막}${s.자막줄 === '두줄' ? ' · 두 줄' : ''} · ${크기말(퍼)}`; }
+function 자막요약글(s) { const 퍼 = 크기퍼(s.자막크기, 스타일(s.자막).크기); return `${s.자막}${s.자막줄 === '두줄' ? ' · 두 줄' : s.자막줄 === '문장' ? ' · 한 문장' : ''} · ${크기말(퍼)}`; }
+function 제목요약글(s) {
+  const t = s.제목글씨; if (!t) return '기본';
+  if (t.방식 === '끔') return '끔';
+  const 테 = t.테마 ? 테마이름(t.테마) : '';
+  if (t.방식 === '직접') return 제목줄글(t.줄).join(' ') || '직접 입력';
+  return '자동' + (테 ? ' · ' + 테 : '');
+}
+const 테마이름표 = { 마트하울: '마트 하울', 큰제목: '큰 제목', 감성손글씨: '감성 손글씨', 맛집손글씨: '맛집 손글씨', 깔끔: '깔끔' };
+function 테마이름(n) { return 테마이름표[n] || n; }
+// 영상 스타일(참고 영상 묶음) — 자막·제목·컷 빠르기·썸네일을 한 번에. 고른 뒤 하나하나 바꿀 수 있다
+function 묶음미니(k) {
+  const 묶 = ((앱.설정표 || {}).묶음 || []).find(x => x.열쇠 === k);
+  if (!묶) return `<span class="샘" style="font-size:15px;font-weight:700;color:#fff">딸깍</span><span class="띠"></span>`;
+  const t = 제목테마((묶.설정.제목글씨 || {}).테마), 명 = 스타일(묶.설정.자막);
+  글꼴불러오기(명.글꼴);
+  return `<span class="샘">${테마샘플(t)}</span>` + (명.상자 ? `<span class="띠" style="background:${명.상자[0]}"></span>` : '');
+}
+function 묶음고르기글(폼) {
+  const 목 = ((앱.설정표 || {}).묶음 || []).filter(x => x.카테고리 === 폼.카테고리);
+  if (!목.length) return '';
+  const 지금 = 폼.설정.스타일묶음 || '';
+  const 카드 = 목.map(x => `<button class="묶음카드" data-act="묶음고름" data-k="${esc(x.열쇠)}" aria-pressed="${지금 === x.열쇠}"><span class="미니"><i></i>${묶음미니(x.열쇠)}</span><b>${esc(x.이름)}</b><small>${esc(x.설명)}</small></button>`).join('') +
+    `<button class="묶음카드" data-act="묶음고름" data-k="" aria-pressed="${!지금}"><span class="미니"><i></i>${묶음미니('')}</span><b>기본</b><small>예전 딸깍 모양 · 자막 스타일을 직접 골라요</small></button>`;
+  return `<div class="묶음"><div class="머리">영상 스타일${정보단추('묶음')}</div>${정보창('묶음', '보내 주신 참고 영상처럼 자막·제목·컷 빠르기·썸네일을 한 번에 맞춰요. 고른 뒤에도 아래 자막 모양·제목에서 하나하나 바꿀 수 있어요.')}<div class="묶음카드들">${카드}</div></div>`;
+}
 function 폼내용있음(폼) {
   return !!폼 && (폼.자료.some(x => x.상태 !== '취소') || Object.values(폼.글).some(x => String(x || '').trim()) || (폼.설명 || '').trim() || 폼.링크.some(x => (x || '').trim()));
 }
@@ -1153,22 +1369,34 @@ function 듣기칠() {          // 재생 표시만 바꾼다(목록을 다시 �
     <div class="무대띠"><div class="화면틀" id="자막무대"><img class="바탕" id="자막바탕" alt=""><div class="안내선"></div><div class="자막" id="자막글"></div></div></div>
     <div class="흐림" style="font-size:13px;margin-top:-14px">자막을 위아래로 끌어도 높이가 바뀌어요</div>
     <div class="판">
-      <div class="칸"><span style="font-size:17px;display:flex;align-items:center">줄 수${정보단추('자막줄')}</span>${나눔('자막줄', [['한줄', '한 줄'], ['두줄', '두 줄']], s.자막줄 === '두줄' ? '두줄' : '한줄')}
-        ${정보창('자막줄', '두 줄: 문장 하나를 위 작은 줄 + 아래 큰 줄로 보여 줘요(핵심 단어 노란 상자). 한 줄: 말에 맞춰 짧게 한 줄씩 바뀌어요.')}</div>
+      <div class="칸"><span style="font-size:17px;display:flex;align-items:center">줄 수${정보단추('자막줄')}</span>${나눔('자막줄', [['한줄', '한 줄'], ['두줄', '두 줄'], ['문장', '한 문장']], ['두줄', '문장'].includes(s.자막줄) ? s.자막줄 : '한줄')}
+        ${정보창('자막줄', '한 줄: 말에 맞춰 짧게 한 줄씩 바뀌어요. 두 줄: 문장 하나를 위 작은 줄 + 아래 큰 줄로(핵심 단어 노란 상자). 한 문장: 문장 하나를 한 줄로 문장 내내 보여 줘요(먹방·브이로그 상자 자막).')}</div>
       <div class="칸"><div class="밀기머리"><span>크기</span><b id="값_자막크기">${크기표시(s.자막크기, 스타일(s.자막).크기)}</b></div>
         <div class="밀기줄">${아이콘.작은글}${밀기('자막크기', s.자막크기, 30, 130)}${아이콘.큰글}</div></div>
       <div class="칸"><div class="밀기머리"><span>높이</span><b id="값_자막위치">${높이글(s.자막위치)}</b></div>
         <div class="밀기줄">${아이콘.위}${밀기('자막위치', s.자막위치, 300, 1650, 5)}${아이콘.아래}</div></div>
     </div>
+    <div class="묶음"><div class="머리">색</div><div class="판">
+      <div class="칸"><span style="font-size:17px">글자색</span><div class="색들 작게">${자막색글('자막색', s.자막색)}</div></div>
+      <div class="칸"><div class="밀기머리"><span>테두리 굵기</span><b id="값_자막테두리">${자막테두리글(s.자막테두리)}</b></div>
+        <div class="밀기줄"><svg width="22" height="22" viewBox="0 0 22 22"><rect x="3" y="10" width="16" height="2" rx="1" fill="currentColor"/></svg>${밀기('자막테두리', s.자막테두리 === undefined || s.자막테두리 === '' ? 스타일테두리(s.자막) : s.자막테두리, 0, 16, 1)}<svg width="22" height="22" viewBox="0 0 22 22"><rect x="3" y="7.5" width="16" height="7" rx="3.5" fill="currentColor"/></svg></div></div>
+      <div class="칸"><span style="font-size:17px">테두리 색</span><div class="색들 작게">${자막색글('자막테두리색', s.자막테두리색)}</div></div>
+      <button class="줄" data-act="자막색원래"><span style="color:var(--blue)">스타일 색으로 되돌리기</span></button>
+    </div></div>
     <div class="묶음"><div class="머리">스타일</div><div class="스타일판">${스}</div></div>`;
 };
+function 자막색글(k, 지금값) { return 색표.map(([c, 이름]) => `<button class="색${c ? '' : ' 기본'}" style="${c ? 'background:' + c : ''}" data-act="자막꾸밈색" data-k="${k}" data-c="${c}" aria-pressed="${(지금값 || '') === c}" aria-label="${이름}"></button>`).join(''); }
+function 스타일테두리(이름) { const 테 = 스타일(이름).테두리; return 테 ? Math.round(테[1]) : 0; }
+function 자막테두리글(n) { return n === undefined || n === '' || n === null ? '기본' : (+n ? n + '' : '없음'); }
+function 자막꾸밈(s) { return { 색: s.자막색 || '', 테: s.자막테두리, 테색: s.자막테두리색 || '' }; }
 function 크기표시(크기, 기본) { const 퍼 = 크기퍼(크기, 기본); return `${크기말(퍼)} · ${퍼}%`; }
 function 높이글(y) { return '위에서 ' + Math.round(100 * y / 1920) + '%'; }
 function 자막무대그리기() {
   const v = 지금(); if (!v || v.이름 !== '자막') return;
   const 무대 = $('#자막무대', v.el), s = 앱.폼.설정, 비 = 무대.clientWidth / 1080, el = $('#자막글', v.el);
   const 두 = s.자막줄 === '두줄', 예 = 미리두줄[앱.폼.c.이름] || 미리두줄.쇼핑;
-  자막그리기(el, 스타일(s.자막), 두 ? 예[0] : (미리글[앱.폼.c.이름] || '이 가격 실화예요?'), { px: s.자막크기, 비, 강조: [두 ? 예[1] : (미리강조[앱.폼.c.이름] || '실화')], 두줄: 두 });
+  const 문 = s.자막줄 === '문장';
+  자막그리기(el, 스타일(s.자막), 두 || 문 ? 예[0] : (미리글[앱.폼.c.이름] || '이 가격 실화예요?'), { px: s.자막크기, 비, 강조: [두 ? 예[1] : (미리강조[앱.폼.c.이름] || '실화')], 두줄: 두, 꾸밈: 자막꾸밈(s) });
   el.style.top = (s.자막위치 * 비) + 'px';
 }
 후처리.자막 = v => {
@@ -1199,6 +1427,255 @@ function 끌기붙이기(무대, 글, 바꿈) {           // 무대 위 자막�
   const 끝 = () => { if (!끌) return; 끌 = null; 글.classList.remove('끌림'); if (선) 선.classList.remove('켬'); };
   글.addEventListener('pointerup', 끝); 글.addEventListener('pointercancel', 끝);
 }
+
+/* ── 제목(2026-12-08: 자동·직접 쓰기, 단어마다 글자색·테두리색, 테마, 굵기·크기, 로고, 내 스타일) ── */
+// v.대상 = '폼'(만들기) | '편집'(자막 고치기). v.t = 저장되는 제목글씨(사용자가 바꾼 값만, 나머지는 테마 값)
+const 움직임이름 = { 팝: '톡 튀어나오기', 줌인: '확 다가오기', 나타남: '스르륵', 쓰기: '써지듯', 없음: '움직임 없음' };
+function 단어나누기(글) { const w = String(글 || '').trim().split(/\s+/).filter(Boolean); return w.map((x, j) => j < w.length - 1 ? x + ' ' : x); }
+function 조각펼치기(z) {              // [{글:'앞 단어들 ',..},{글:'끝'}] → 단어마다 한 칸(색은 그 조각 색)
+  const out = []; (z || []).forEach(c => String(c.글 || '').trim().split(/\s+/).filter(Boolean).forEach(w => out.push({ 글: w, 색: c.색 || '#FFFFFF', 테: c.테 || '#111111' }))); return out;
+}
+function 제목뷰아래(v) { return 쌓임[쌓임.indexOf(v) - 1]; }
+function 제목예시줄(v) {              // 자동일 때 미리보기 글: 고치기면 그 영상 제목, 만들기면 카테고리 예시
+  if (v.대상 === '편집') { const d = 제목뷰아래(v).자료.제목; return 제목줄글(d && d.줄); }
+  return 제목예시[앱.폼.카테고리] || 제목예시.쇼핑;
+}
+function 테마색칸(v, i, j, n) {
+  const 칠 = 제목칠하기(v.줄글.map(x => x.trim() || '가'), v.t.테마)[i] || [{ 색: '#FFFFFF', 테: '#111111' }];
+  const c = 칠.length === 1 ? 칠[0] : (j === n - 1 ? 칠[칠.length - 1] : 칠[0]);
+  return { 색: c.색, 테: c.테 };
+}
+function 색맞추기(v) {                // 단어 수가 바뀌면 색 칸도 맞춘다(색을 직접 고른 적 없으면 늘 테마 색)
+  v.색 = v.줄글.map((글, i) => {
+    const n = Math.max(1, 단어나누기(글).length), 전 = (v.색 || [])[i] || [];
+    return Array.from({ length: n }, (_, j) => (v.직접색 && 전[j]) ? 전[j] : (v.직접색 && 전.length ? { ...전[전.length - 1] } : 테마색칸(v, i, j, n)));
+  });
+}
+function 제목줄만들기(v) {
+  v.t.줄 = v.줄글.map((글, i) => 단어나누기(글).map((w, j) => ({ 글: w, 색: v.색[i][j].색, 테: v.색[i][j].테 }))).filter(z => z.length);
+}
+function 줄불러오기(v, 줄) {          // 저장된 조각 줄 → 입력칸 글 + 단어 색
+  const 펼 = (줄 || []).map(조각펼치기).filter(z => z.length);
+  v.줄글 = 펼.length ? 펼.map(z => z.map(c => c.글).join(' ')) : [''];
+  v.색 = 펼.length ? 펼.map(z => z.map(c => ({ 색: c.색, 테: c.테 }))) : [[{ 색: '#FFFFFF', 테: '#111111' }]];
+}
+function 제목저장(v) {
+  if (v.대상 === '폼') { 앱.폼.설정.제목글씨 = v.t; 앱.폼.프리셋 = null; }
+  else { const 아래 = 제목뷰아래(v); 아래.제목새 = v.t; }
+}
+function 매장이름(v) {
+  if (v.t.매장) return v.t.매장;
+  if (v.대상 === '폼') return String(앱.폼.글['매장'] || '').trim();
+  const 작 = 쌓임.find(x => x.이름 === '작업'), j = 작 && 작.자료;
+  return String((((j || {}).설정 || {}).글 || {})['매장'] || '').trim();
+}
+function 제목열기(대상) {
+  let t, 처음줄 = null, 직접색 = false;
+  if (대상 === '폼') {
+    const s = 앱.폼.설정, 묶 = ((앱.설정표.묶음 || []).find(x => x.열쇠 === s.스타일묶음) || {}).설정 || {};
+    if (!s.제목글씨) s.제목글씨 = { 방식: '자동', 테마: (묶.제목글씨 || {}).테마 || (앱.폼.카테고리 === '쇼핑' ? '마트하울' : '깔끔') };
+    t = s.제목글씨; 처음줄 = t.줄; 직접색 = t.방식 === '직접';
+  } else {
+    const 아래 = 지금(), d = 아래.자료.제목;
+    t = 아래.제목새 || JSON.parse(JSON.stringify(Object.assign({}, d.설정, { 줄: d.설정.방식 === '직접' ? d.줄 : [] })));
+    처음줄 = t.방식 === '직접' ? t.줄 : d.줄; 직접색 = t.방식 === '직접';
+  }
+  const v = { 대상, t, 직접색, 고른: null, 색쪽: '글자', 더: false, 로고: { 상태: '모름' } };
+  줄불러오기(v, 처음줄);
+  if (!직접색) 색맞추기(v);
+  가기('제목', v);
+}
+화면.제목 = v => {
+  const st = 제목합치기(v.t), th = 제목테마(st.테마), 표 = 앱.설정표.제목 || {}, 쇼핑 = v.대상 === '폼' ? 앱.폼.카테고리 === '쇼핑' : !!st.로고 || 매장이름(v);
+  const 테마들 = (표.테마 || []).map(t => `<button class="테마칸" data-act="제목테마" data-n="${esc(t.이름)}" aria-pressed="${t.이름 === st.테마}"><span class="미니">${테마샘플(t)}</span><span>${esc(테마이름(t.이름))}</span></button>`).join('');
+  const 글꼴들목 = (표.글꼴 || []).map(f => { 글꼴불러오기(f.키); return `<button class="칩" data-act="제목글꼴" data-n="${esc(f.키)}" aria-pressed="${f.키 === st.글꼴}" style="font-family:'딸깍_${esc(f.키)}',-apple-system,sans-serif">${esc(f.이름)}</button>`; }).join('');
+  const 움직임들 = (표.움직임 || []).map(m => `<button class="칩" data-act="제목움직임" data-n="${esc(m)}" aria-pressed="${m === st.움직임}">${esc(움직임이름[m] || m)}</button>`).join('');
+  const 밀칸 = (k, 이름, 값, 작, 큰, 단계, 왼, 오) => `<div class="칸"><div class="밀기머리"><span>${이름}</span><b id="제값_${k}">${제목값글(k, st, th)}</b></div>
+      <div class="밀기줄">${왼}${밀기('제목_' + k, 값, 작, 큰, 단계)}${오}</div></div>`;
+  const 작점 = `<svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="3.5" fill="currentColor"/></svg>`, 큰점 = `<svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8" fill="currentColor"/></svg>`;
+  const 얇 = `<svg width="22" height="22" viewBox="0 0 22 22"><rect x="3" y="10" width="16" height="2" rx="1" fill="currentColor"/></svg>`, 굵 = `<svg width="22" height="22" viewBox="0 0 22 22"><rect x="3" y="7.5" width="16" height="7" rx="3.5" fill="currentColor"/></svg>`;
+  const 줄칸 = v.줄글.map((글, i) => 줄입력글(v, i)).join('');
+  const 내것 = 앱.프리셋.filter(p => p.카테고리 === '제목');
+  return 막대('제목', v.대상 === '폼' ? 앱.폼.c.이름 : '자막 고치기') + `
+    <div class="무대띠"><div class="화면틀" id="제목무대"><img class="바탕" id="제목바탕" alt=""><div class="안내선"></div></div></div>
+    <div class="흐림" style="font-size:13px;margin-top:-14px">제목을 위아래로 끌어도 높이가 바뀌어요</div>
+    <div class="판"><div class="칸">${나눔('제목방식', [['자동', '자동으로'], ['직접', '직접 쓰기'], ['끔', '끄기']], st.방식)}
+      <div class="설명글" id="제목방식글" style="margin-top:10px">${제목방식설명(st.방식)}</div></div></div>
+    <div class="접이 묶음접이${st.방식 === '직접' ? ' 열림' : ''}" id="직접칸"><div>
+      <div class="묶음"><div class="머리">제목 글</div><div class="판"><div class="칸"><div class="줄입력들" id="줄입력들">${줄칸}</div>
+        <button class="칩 점선" data-act="제목줄더" id="줄더단추" style="margin-top:10px;${v.줄글.length >= 4 ? 'display:none' : ''}">+ 줄 더하기</button></div></div></div>
+      <div class="묶음"><div class="머리">단어 색<span class="오른" style="font-size:13px;font-weight:500">단어를 누르고 색을 골라요</span></div><div class="판">
+        <div class="칸" id="단어칸">${단어글(v)}</div>
+        <div class="칸">${나눔('제목색쪽', [['글자', '글자색'], ['테두리', '테두리색']], v.색쪽)}<div class="색들 작게" id="제목색들" style="margin-top:12px">${제목색글(v)}</div></div>
+      </div></div>
+    </div></div>
+    <div class="접이 묶음접이${st.방식 !== '끔' ? ' 열림' : ''}" id="설정칸"><div>
+      <div class="묶음"><div class="머리">내 제목 스타일</div><div class="칩들" id="내제목들">${내제목글(내것)}</div></div>
+      <div class="묶음"><div class="머리">테마</div><div class="테마칸들">${테마들}</div></div>
+      <div class="묶음"><div class="머리">글씨</div><div class="판">
+        <div class="칸"><div class="칩띠" id="글꼴띠">${글꼴들목}</div></div>
+        ${밀칸('크기', '크기', st.크기, 60, 220, 1, 아이콘.작은글, 아이콘.큰글)}
+        ${밀칸('테두리', '테두리 굵기', st.테두리, 0, 20, .5, 얇, 굵)}
+        ${밀칸('굵게', '글자 두께', st.굵게, 0, 12, .5, 얇, 굵)}
+        ${밀칸('그림자', '그림자', st.그림자, 0, 100, 1, 작점, 큰점)}
+        <div class="칸"><span style="font-size:17px">정렬</span>${나눔('제목정렬', [['왼쪽', '왼쪽'], ['가운데', '가운데'], ['오른쪽', '오른쪽']], st.정렬)}</div>
+        ${밀칸('y', '높이', st.y, 160, 1760, 5, 아이콘.위, 아이콘.아래)}
+      </div></div>
+      <div class="묶음"><div class="머리">더하기</div><div class="판">
+        <label class="줄"><span>위 작은 글</span><input type="text" ${글속성} data-제목글="윗줄" value="${esc(v.t.윗줄 || '')}" maxlength="24" placeholder="없음" enterkeyhint="done"></label>
+        ${쇼핑 ? `<div class="줄"><span>매장 로고</span>${스위치('제목로고', st.로고, '매장 로고')}</div>
+        <div class="접이${st.로고 ? ' 열림' : ''}" id="로고칸"><div>
+          <label class="줄"><span>매장 이름</span><input type="text" ${글속성} data-제목글="매장" value="${esc(v.t.매장 || '')}" maxlength="20" placeholder="${esc(매장이름(v) || '예: 코스트코')}" enterkeyhint="search"></label>
+          <div class="칸"><div class="로고줄" id="로고줄">${로고줄글(v)}</div></div>
+        </div></div>` : ''}
+      </div></div>
+      <div class="묶음"><div class="머리">나타날 때</div><div class="칩띠" id="움직임띠">${움직임들}</div></div>
+      <div class="판"><button class="줄" data-act="제목더"><span>더 세밀하게</span><span class="값"><span id="더글">${v.더 ? '접기' : '진하기·글자 폭·줄 간격·시간'}</span>${아이콘.다음}</span></button>
+        <div class="접이${v.더 ? ' 열림' : ''}" id="더칸"><div>
+          ${밀칸('투명', '글자 진하기', st.투명, 20, 100, 1, 작점, 큰점)}
+          ${밀칸('글자폭', '글자 폭', st.글자폭, 70, 115, 1, 아이콘.작은글, 아이콘.큰글)}
+          ${밀칸('줄간격', '줄 간격', st.줄간격, 80, 140, 1, 얇, 굵)}
+          ${밀칸('길이', '보여 주는 시간', st.길이, 1, 6, .1, 작점, 큰점)}
+          <button class="줄" data-act="제목원래"><span style="color:var(--blue)">테마 값으로 되돌리기</span></button>
+        </div></div></div>
+    </div></div>
+    <div class="아래바"><button class="단추" data-act="뒤로">완료</button></div>`;
+};
+function 제목방식설명(방식) {
+  return 방식 === '자동' ? '대본에 맞춰 제목을 지어요. 색은 테마대로 칠해요.' : 방식 === '직접' ? '쓴 글 그대로 제목이 돼요. 단어마다 색을 바꿀 수 있어요.' : '영상 앞에 제목을 넣지 않아요.';
+}
+function 제목값글(k, st, th) {
+  const n = +st[k] || 0;
+  if (k === '크기') return Math.round(100 * n / Math.max(1, th.크기 || n)) + '%';
+  if (k === '테두리' || k === '굵게') return n ? (Math.round(n * 2) / 2) + '' : '없음';
+  if (k === 'y') return 높이글(n);
+  if (k === '길이') return n.toFixed(1) + '초';
+  return Math.round(n) + '%';
+}
+function 단어글(v) {
+  const 고른 = (i, j) => v.고른 && v.고른[0] === i && v.고른[1] === j;
+  const 줄들 = v.줄글.map((글, i) => {
+    const w = 단어나누기(글); if (!w.length) return '';
+    return `<div class="단어줄">${i === 0 || !v.줄글.slice(0, i).some(x => x.trim()) ? `<button class="단어 전체" data-act="단어고름" data-i="-1" aria-pressed="${!v.고른}">전체</button>` : ''}${w.map((x, j) => {
+      const c = v.색[i][j]; return `<button class="단어" data-act="단어고름" data-i="${i}" data-j="${j}" aria-pressed="${고른(i, j)}" style="color:${c.색};-webkit-text-stroke:3px ${c.테};paint-order:stroke fill">${esc(x.trim())}</button>`;
+    }).join('')}</div>`;
+  }).join('');
+  return 줄들 || '<div class="설명글">위에 제목을 쓰면 단어가 여기 나와요</div>';
+}
+function 제목색글(v) {
+  const 키 = v.색쪽 === '테두리' ? '테' : '색';
+  const 고른색 = v.고른 ? (v.색[v.고른[0]] || [])[v.고른[1]] : null;
+  const 모두 = [].concat(...v.줄글.map((글, i) => 단어나누기(글).length ? v.색[i] : []));
+  const 지금색 = 고른색 ? 고른색[키] : (모두.length && 모두.every(c => c[키] === 모두[0][키]) ? 모두[0][키] : '');
+  return ((앱.설정표.제목 || {}).색 || []).map(c => `<button class="색" style="background:${c}" data-act="제목색" data-c="${c}" aria-pressed="${String(지금색).toUpperCase() === c.toUpperCase()}" aria-label="${c}"></button>`).join('');
+}
+function 내제목글(목) {
+  return 목.map(p => `<button class="칩" data-act="제목스타일" data-n="${esc(p.이름)}">${esc(p.이름)}</button>`).join('') + `<button class="칩 점선" data-act="제목스타일저장">지금 스타일 저장</button>`;
+}
+function 로고줄글(v) {
+  const L = v.로고, 이름 = 매장이름(v);
+  const 미리 = L.상태 === '있음' ? `<img src="${esc(주소(L.주소))}" alt="">` : L.상태 === '찾는중' ? '<span class="돌이 작게"></span>' : '';
+  const 글 = !이름 ? '매장 이름을 적으면 웹에서 로고를 찾아요' : L.상태 === '찾는중' ? `'${esc(이름)}' 로고를 찾는 중` : L.상태 === '있음' ? `'${esc(이름)}' 로고를 넣어요` :
+    L.상태 === '없음' ? `'${esc(이름)}' 로고를 못 찾았어요. 사진으로 넣어 주세요` : '';
+  return `<span class="로고미리">${미리}</span><span class="글">${글}</span>
+    <span class="칩들" style="flex-wrap:nowrap">${이름 ? `<button class="칩" data-act="로고찾기" style="height:32px;padding:1px 12px 0;font-size:14px">${L.상태 === '있음' ? '다시' : '찾기'}</button>` : ''}<button class="칩" data-act="로고사진" style="height:32px;padding:1px 12px 0;font-size:14px">사진</button></span>`;
+}
+function 제목미리(v, 움직임 = false) {
+  const 무대 = $('#제목무대', v.el); if (!무대) return;
+  const st = 제목합치기(v.t);
+  let 줄, 흐림 = false;
+  if (st.방식 === '직접' && v.t.줄 && v.t.줄.length) 줄 = v.t.줄;
+  else if (st.방식 === '직접') { 줄 = 제목칠하기(제목예시줄(v), st.테마); 흐림 = true; }
+  else 줄 = 제목칠하기(제목예시줄(v), st.테마);
+  st.줄 = 줄;
+  const 로고주소 = st.로고 && v.로고.상태 === '있음' ? 주소(v.로고.주소) : null;
+  const b = 제목그리기(무대, st, { 로고주소, 움직임 });
+  b.style.opacity = 흐림 ? '.45' : '';
+}
+function 제목예약(v) { if (v.예약) return; v.예약 = requestAnimationFrame(() => { v.예약 = 0; 제목미리(v); }); }
+function 제목값칠(v) {              // 테마·스타일을 바꾼 뒤 아래 단추·밀기를 새 값으로(화면을 다시 그리지 않고)
+  const st = 제목합치기(v.t), th = 제목테마(st.테마);
+  ['크기', '테두리', '굵게', '그림자', 'y', '투명', '글자폭', '줄간격', '길이'].forEach(k => {
+    const m = $(`[data-밀기="제목_${k}"]`, v.el); if (m) { m.value = st[k]; 밀기칠(m); }
+    const b = $('#제값_' + k, v.el); if (b) b.textContent = 제목값글(k, st, th);
+  });
+  $$('[data-act="제목테마"]', v.el).forEach(b => b.setAttribute('aria-pressed', b.dataset.n === st.테마));
+  $$('[data-act="제목글꼴"]', v.el).forEach(b => b.setAttribute('aria-pressed', b.dataset.n === st.글꼴));
+  $$('[data-act="제목움직임"]', v.el).forEach(b => b.setAttribute('aria-pressed', b.dataset.n === st.움직임));
+  const 정 = $(`[data-act="제목정렬"][data-v="${st.정렬}"]`, v.el); if (정) 나눔칠(정);
+  const 로 = $('[data-act="제목로고"]', v.el); if (로) { 로.setAttribute('aria-checked', !!st.로고); const 칸 = $('#로고칸', v.el); if (칸) 칸.classList.toggle('열림', !!st.로고); }
+  단어칠(v);
+}
+function 단어칠(v) {
+  const 칸 = $('#단어칸', v.el); if (칸) 칸.innerHTML = 단어글(v);
+  const 색 = $('#제목색들', v.el); if (색) 색.innerHTML = 제목색글(v);
+}
+function 로고칠(v) { const el = $('#로고줄', v.el); if (el) el.innerHTML = 로고줄글(v); }
+async function 로고찾기(v, 다시 = false) {
+  const 이름 = 매장이름(v); if (!이름) { v.로고 = { 상태: '모름' }; 로고칠(v); 제목미리(v); return; }
+  v.로고 = { 상태: '찾는중', 이름 }; 로고칠(v);
+  try {
+    const r = await api(`logo?name=${encodeURIComponent(이름)}${다시 ? '&again=1' : ''}`);
+    if (매장이름(v) !== 이름) return;
+    v.로고 = r.있음 ? { 상태: '있음', 주소: r.주소, 이름 } : { 상태: '없음', 이름 };
+  } catch (e) { v.로고 = { 상태: '없음', 이름 }; }
+  로고칠(v); 제목미리(v, true);
+}
+function 그림줄이기(f, 최대) {
+  return new Promise((ok, no) => {
+    const u = URL.createObjectURL(f), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 최대 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL('image/png'));
+    };
+    img.onerror = () => { URL.revokeObjectURL(u); no(new Error('그림을 읽지 못했어요')); };
+    img.src = u;
+  });
+}
+function 로고사진(v) {
+  const 이름 = 매장이름(v); if (!이름) { 토스트('매장 이름을 먼저 적어 주세요'); const i = $('[data-제목글="매장"]', v.el); if (i) i.focus(); return; }
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+  inp.onchange = async () => {
+    const f = inp.files && inp.files[0]; if (!f) return;
+    v.로고 = { 상태: '찾는중', 이름 }; 로고칠(v);
+    try { const r = await api('logo', { method: 'POST', body: { 이름, 그림: await 그림줄이기(f, 1600) } }); v.로고 = { 상태: '있음', 주소: r.주소, 이름 }; 토스트('로고를 넣었어요'); }
+    catch (e) { v.로고 = { 상태: '없음', 이름 }; 토스트(e.message); }
+    로고칠(v); 제목미리(v, true);
+  };
+  inp.click();
+}
+후처리.제목 = v => {
+  const img = $('#제목바탕', v.el);
+  img.onerror = () => { img.onerror = null; img.src = '바탕_기본.jpg'; };
+  if (v.대상 === '폼') {
+    const 폼 = 앱.폼, 첫 = 폼.자료.find(x => !x.영상 && x.url && x.상태 !== '오류') || 폼.자료.find(x => x.썸url);
+    img.src = 첫 ? (첫.썸url || 첫.url) : (폼.자료[0] && 폼.자료[0].서버썸 ? 주소(폼.자료[0].서버썸) : '바탕_기본.jpg');
+  } else {                                           // 제목이 사라진 뒤의 장면(밑에 옛 제목이 겹쳐 보이지 않게)
+    const d = 제목뷰아래(v).자료, 뒤 = d.자막.find(x => x.시작 >= d.제목.끝) || d.자막[d.자막.length - 1];
+    img.src = 주소(뒤 ? 뒤.프레임 : d.제목.프레임);
+  }
+  requestAnimationFrame(() => 제목미리(v, true));
+  if (v.로고.상태 === '모름' && 제목합치기(v.t).로고 && $('#로고줄', v.el)) 로고찾기(v);
+  // 제목 끌기(위아래) — 손가락을 따라 바로
+  const 무대 = $('#제목무대', v.el), 선 = $('.안내선', 무대);
+  let 끌 = null;
+  무대.addEventListener('pointerdown', e => {
+    const b = e.target.closest('.제블록'); if (!b) return;
+    e.preventDefault(); try { 무대.setPointerCapture(e.pointerId); } catch (_) {}
+    끌 = { y0: e.clientY, 값0: 제목합치기(v.t).y }; b.classList.add('끌림'); b.classList.remove('팝', '줌인', '나타남', '쓰기'); 선.classList.add('켬');
+  });
+  무대.addEventListener('pointermove', e => {
+    if (!끌) return;
+    const 비 = 무대.clientWidth / 1080, y = Math.round(Math.max(160, Math.min(1760, 끌.값0 + (e.clientY - 끌.y0) / 비)) / 5) * 5;
+    v.t.y = y; 제목저장(v);
+    const st = 제목합치기(v.t), b = $('.제블록', 무대); st.줄 = []; if (b) 제목맞추기(무대, b, st);
+    선.style.top = (y * 비) + 'px';
+    const m = $('[data-밀기="제목_y"]', v.el); if (m) { m.value = y; 밀기칠(m); } $('#제값_y', v.el).textContent = 높이글(y);
+  });
+  const 끝 = () => { if (!끌) return; 끌 = null; const b = $('.제블록', 무대); if (b) b.classList.remove('끌림'); 선.classList.remove('켬'); };
+  무대.addEventListener('pointerup', 끝); 무대.addEventListener('pointercancel', 끝);
+};
 
 /* ── 작업(진행·검수·완성) ── */
 화면.작업 = v => {
@@ -1356,7 +1833,8 @@ const 색표 = [['', '기본'], ['#FFFFFF', '흰색'], ['#FFD43B', '노랑'], ['
   if (!d) return 막대('자막 고치기', '검수') + '<div class="전체말"><div class="돌이"></div></div>';
   if (!d.자막.length) return 막대('자막 고치기', '검수') + '<div class="전체말"><b>고칠 자막이 없어요</b><span>말 자막을 끈 영상이에요</span></div>';
   const x = d.자막[v.고른];
-  const 칩 = d.자막.map((y, i) => `<button class="자막칩${i === v.고른 ? ' 켬' : ''}" data-act="자막고름" data-i="${i}">
+  const 제목칩글 = d.제목 ? (v.제목새 && v.제목새.방식 === '끔' ? '(끔)' : 제목줄글(v.제목새 && v.제목새.방식 === '직접' ? v.제목새.줄 : d.제목.줄).join(' ') || '제목') : '';
+  const 칩 = (d.제목 ? `<button class="자막칩 제목칩" data-act="제목칩"><small>제목${v.제목새 ? '<span class="점"></span>' : ''}</small><span>${esc(제목칩글)}</span></button>` : '') + d.자막.map((y, i) => `<button class="자막칩${i === v.고른 ? ' 켬' : ''}" data-act="자막고름" data-i="${i}">
       <small>${칩머리(y)}</small><span>${esc(y.숨김 ? '(숨김) ' + y.글 : y.글)}</span></button>`).join('');
   const 색 = 색표.map(([c, 이름]) => `<button class="색${c ? '' : ' 기본'}" style="${c ? 'background:' + c : ''}" data-act="자막색" data-c="${c}" aria-pressed="${(x.색 || '') === c}" aria-label="${이름}"></button>`).join('');
   return 막대('자막 고치기', '검수') + `
@@ -1371,7 +1849,7 @@ const 색표 = [['', '기본'], ['#FFFFFF', '흰색'], ['#FFD43B', '노랑'], ['
       <button class="줄" data-act="자막원래"><span style="color:var(--blue)">이 자막 원래대로</span></button>
     </div>
     <div class="흐림" style="font-size:13px">화면의 자막을 위아래로 끌면 이 자막만 높이가 바뀌어요</div>
-    <div class="아래바"><button class="단추" data-act="자막적용" ${d.자막.some(바뀜) || v.바뀐적 ? '' : 'disabled'}>적용해서 다시 만들기</button></div>`;
+    <div class="아래바"><button class="단추" data-act="자막적용" ${d.자막.some(바뀜) || v.바뀐적 || v.제목새 ? '' : 'disabled'}>적용해서 다시 만들기</button></div>`;
 };
 function 칩머리(y) { return `${y.시작.toFixed(1)}초${y.종류 === '큰글씨' ? ' · 큰 글씨' : ''}${바뀜(y) ? '<span class="점"></span>' : ''}`; }
 function 바뀜(y) { return y.글 !== y.원래 || y.크기 !== y.기본크기 || !!y.색 || y.y !== y.기본y || !!y.숨김; }
@@ -1395,13 +1873,13 @@ function 편집바탕(v) {
 후처리.자막편집 = v => {
   if (!v.자료 || !v.자료.자막.length) return;
   requestAnimationFrame(() => { 편집그리기(v); 편집바탕(v); });
-  const 칩 = $('.자막칩.켬', v.el), 띠 = $('#자막띠', v.el); if (칩 && 띠) 띠.scrollLeft = 칩.offsetLeft - 띠.clientWidth / 2 + 칩.offsetWidth / 2;
+  const 칩 = $('.자막칩.켬:not(.제목칩)', v.el), 띠 = $('#자막띠', v.el); if (칩 && 띠) 띠.scrollLeft = v.고른 === 0 ? 0 : 칩.offsetLeft - 띠.clientWidth / 2 + 칩.offsetWidth / 2;
   끌기붙이기($('#편집무대', v.el), $('#편집글', v.el), y => { const x = v.자료.자막[v.고른]; x.y = Math.round(Math.max(200, Math.min(1720, y))); 편집표시(v); return x.y; });
 };
 function 편집표시(v) {
-  const 칩 = $$('.자막칩', v.el)[v.고른], x = v.자료.자막[v.고른];
+  const 칩 = $$('.자막칩:not(.제목칩)', v.el)[v.고른], x = v.자료.자막[v.고른];
   if (칩) { $('small', 칩).innerHTML = 칩머리(x); $('span', 칩).textContent = x.숨김 ? '(숨김) ' + x.글 : x.글; }
-  const b = $('[data-act="자막적용"]', v.el); if (b) b.disabled = !(v.자료.자막.some(바뀜) || v.바뀐적);
+  const b = $('[data-act="자막적용"]', v.el); if (b) b.disabled = !(v.자료.자막.some(바뀜) || v.바뀐적 || v.제목새);
 }
 async function 자막편집열기() {
   const j = 지금().자료; if (!j) return;
@@ -1614,9 +2092,12 @@ const 행동 = {
     듣기칠();
   },
   자막: () => 가기('자막'),
+  자막꾸밈색: t => { const s = 앱.폼.설정, v = 지금(); s[t.dataset.k] = t.dataset.c; 앱.폼.프리셋 = null; $$(`[data-act="자막꾸밈색"][data-k="${t.dataset.k}"]`, v.el).forEach(b => b.setAttribute('aria-pressed', b === t)); 자막무대그리기(); },
+  자막색원래: () => { const s = 앱.폼.설정; delete s.자막색; delete s.자막테두리; delete s.자막테두리색; 다시그리기(); },
   스타일: t => {
     const x = 스타일(t.dataset.n), s = 앱.폼.설정, v = 지금();
-    s.자막 = x.이름; s.자막크기 = x.크기; s.이름크기 = Math.round(x.크기 * 1.25); 앱.폼.프리셋 = null;
+    s.자막 = x.이름; s.자막크기 = x.크기; s.이름크기 = Math.round(x.크기 * (x.이름배 || 1.25)); 앱.폼.프리셋 = null;
+    if (s.자막테두리 === undefined || s.자막테두리 === '') { const m2 = $('[data-밀기="자막테두리"]', v.el); if (m2) { m2.value = 스타일테두리(x.이름); 밀기칠(m2); } }
     $$('.스타일칸', v.el).forEach(b => b.setAttribute('aria-pressed', b.dataset.n === x.이름));
     const m = $('[data-밀기="자막크기"]', v.el); if (m) { m.value = s.자막크기; 밀기칠(m); $('#값_자막크기', v.el).textContent = 크기표시(s.자막크기, x.크기); }
     자막무대그리기();
@@ -1694,7 +2175,7 @@ const 행동 = {
   자막편집: () => 자막편집열기(),
   자막고름: t => {
     const v = 지금(); v.고른 = +t.dataset.i;
-    $$('.자막칩', v.el).forEach((b, i) => b.classList.toggle('켬', i === v.고른));
+    $$('.자막칩:not(.제목칩)', v.el).forEach((b, i) => b.classList.toggle('켬', i === v.고른));
     const x = v.자료.자막[v.고른];
     $('#자막입력', v.el).value = x.글.replace(/\n/g, ' ');
     const m = $('[data-밀기="편집크기"]', v.el); m.value = x.크기; 밀기칠(m); $('#값_편집크기', v.el).textContent = 크기표시(x.크기, x.기본크기);
@@ -1708,14 +2189,14 @@ const 행동 = {
   자막원래: () => {
     const v = 지금(), x = v.자료.자막[v.고른];
     Object.assign(x, { 글: x.원래, 크기: x.기본크기, 색: null, y: x.기본y, 숨김: false });
-    행동.자막고름($$('.자막칩', v.el)[v.고른]); 편집표시(v);
+    행동.자막고름($$('.자막칩:not(.제목칩)', v.el)[v.고른]); 편집표시(v);
   },
   자막적용: async t => {
     const v = 지금(), 고침 = {};
     v.자료.자막.filter(바뀜).forEach(x => { 고침[x.열쇠] = { 글: x.글, 크기: x.크기, 색: x.색 || undefined, y: x.y, 숨김: x.숨김 || undefined }; });
     t.disabled = true; t.innerHTML = '<span class="돌이 작게"></span>';
     try {
-      const j = await api(`jobs/${v.id}/captions`, { method: 'POST', body: { 고침 } });
+      const j = await api(`jobs/${v.id}/captions`, { method: 'POST', body: v.제목새 ? { 고침, 제목: v.제목새 } : { 고침 } });
       뒤로(); const 위 = 지금(); if (위.이름 === '작업') { 위.자료 = j; 다시그리기(위, false); 돌기(); }
       토스트('자막만 바꿔서 다시 만들어요');
     } catch (e) { 토스트(e.message); t.disabled = false; t.textContent = '적용해서 다시 만들기'; }
@@ -1792,6 +2273,132 @@ async function 저장하기(t, 종류, 형식) {
   } catch (e) { t.textContent = 원래; 받기열기(쓸주소 + '&dl=1'); }
 }
 
+Object.assign(행동, {
+  제목열기: () => 제목열기('폼'),
+  묶음고름: t => {
+    const 폼 = 앱.폼, s = 폼.설정, k = t.dataset.k, 묶 = ((앱.설정표.묶음 || []).find(x => x.열쇠 === k) || {}).설정;
+    새스타일키.forEach(x => delete s[x]);
+    if (묶) Object.assign(s, JSON.parse(JSON.stringify(묶)), { 스타일묶음: k });
+    else Object.assign(s, JSON.parse(JSON.stringify(폼.c.기본원래 || {})), { 스타일묶음: '' });
+    폼.프리셋 = null;
+    $$('.묶음카드', 지금().el).forEach(b => b.setAttribute('aria-pressed', b === t));
+    const 자 = $('#자막요약', 지금().el); if (자) 자.textContent = 자막요약글(s);
+    const 제 = $('#제목요약', 지금().el); if (제) 제.textContent = 제목요약글(s);
+  },
+  제목방식: t => {
+    const v = 지금(), 전 = v.t.방식 || '자동', 새 = t.dataset.v; v.t.방식 = 새; 나눔칠(t);
+    if (새 === '직접' && 전 !== '직접' && !v.줄글.some(x => x.trim()) && v.대상 === '편집') { 줄불러오기(v, 제목뷰아래(v).자료.제목.줄); v.직접색 = true; }
+    if (새 === '직접') { 색맞추기(v); 제목줄만들기(v); const 칸 = $('#줄입력들', v.el); if (칸 && v.대상 === '편집') { 칸.innerHTML = v.줄글.map((글, i) => 줄입력글(v, i)).join(''); } 단어칠(v); }
+    $('#직접칸', v.el).classList.toggle('열림', 새 === '직접');
+    $('#설정칸', v.el).classList.toggle('열림', 새 !== '끔');
+    $('#제목방식글', v.el).textContent = 제목방식설명(새);
+    제목저장(v); 제목미리(v, true);
+  },
+  제목줄더: () => {
+    const v = 지금(); if (v.줄글.length >= 4) return;
+    v.줄글.push(''); 색맞추기(v);
+    const 칸 = $('#줄입력들', v.el); 칸.innerHTML = v.줄글.map((글, i) => 줄입력글(v, i)).join('');
+    if (v.줄글.length >= 4) $('#줄더단추', v.el).style.display = 'none';
+    const 새 = $(`[data-제목줄="${v.줄글.length - 1}"]`, v.el); if (새) 새.focus();
+  },
+  제목줄빼기: t => {
+    const v = 지금(), i = +t.dataset.i; if (v.줄글.length < 2) return;
+    v.줄글.splice(i, 1); v.색.splice(i, 1); v.고른 = null; 색맞추기(v); 제목줄만들기(v); 제목저장(v);
+    $('#줄입력들', v.el).innerHTML = v.줄글.map((글, k) => 줄입력글(v, k)).join('');
+    $('#줄더단추', v.el).style.display = '';
+    단어칠(v); 제목미리(v);
+  },
+  단어고름: t => {
+    const v = 지금(), i = +t.dataset.i;
+    v.고른 = i < 0 ? null : (v.고른 && v.고른[0] === i && v.고른[1] === +t.dataset.j ? null : [i, +t.dataset.j]);
+    $$('#단어칸 .단어', v.el).forEach(b => b.setAttribute('aria-pressed', b.dataset.i === '-1' ? !v.고른 : !!v.고른 && +b.dataset.i === v.고른[0] && +b.dataset.j === v.고른[1]));
+    $('#제목색들', v.el).innerHTML = 제목색글(v);
+  },
+  제목색쪽: t => { const v = 지금(); v.색쪽 = t.dataset.v; 나눔칠(t); $('#제목색들', v.el).innerHTML = 제목색글(v); },
+  제목색: t => {
+    const v = 지금(), 키 = v.색쪽 === '테두리' ? '테' : '색', c = t.dataset.c;
+    if (!v.줄글.some(x => x.trim())) { 토스트('먼저 제목을 써 주세요'); return; }
+    v.직접색 = true;
+    v.색.forEach((줄, i) => 줄.forEach((칸, j) => { if (!v.고른 || (v.고른[0] === i && v.고른[1] === j)) 칸[키] = c; }));
+    if (키 === '테' && !(+제목합치기(v.t).테두리)) { v.t.테두리 = 6; 제목값칠(v); }      // 테두리가 없는 테마에서 테두리색을 고르면 보이게
+    제목줄만들기(v); 제목저장(v); 단어칠(v); 제목미리(v);
+  },
+  제목테마: t => {
+    const v = 지금(), 남길 = { 방식: v.t.방식 || '자동', 테마: t.dataset.n, 윗줄: v.t.윗줄 || '', 매장: v.t.매장 || '' };
+    Object.keys(v.t).forEach(k => delete v.t[k]); Object.assign(v.t, 남길);
+    v.직접색 = false; 색맞추기(v); 제목줄만들기(v); if (v.t.방식 !== '직접') v.t.줄 = [];
+    제목저장(v); 제목값칠(v); 제목미리(v, true);
+    if (제목합치기(v.t).로고 && v.로고.상태 === '모름') 로고찾기(v);
+  },
+  제목글꼴: t => {
+    const v = 지금(); v.t.글꼴 = t.dataset.n; 제목저장(v);
+    $$('[data-act="제목글꼴"]', v.el).forEach(b => b.setAttribute('aria-pressed', b === t));
+    글꼴불러오기(t.dataset.n).then(() => 제목미리(v));
+  },
+  제목정렬: t => { const v = 지금(); v.t.정렬 = t.dataset.v; 나눔칠(t); 제목저장(v); const b = $('#제목무대 .제블록', v.el); if (b) b.classList.add('부드럽게'); 제목미리(v); setTimeout(() => b && b.classList.remove('부드럽게'), 460); },
+  제목움직임: t => { const v = 지금(); v.t.움직임 = t.dataset.n; 제목저장(v); $$('[data-act="제목움직임"]', v.el).forEach(b => b.setAttribute('aria-pressed', b === t)); 제목미리(v, true); },
+  제목로고: t => {
+    const v = 지금(), 켬 = !제목합치기(v.t).로고; v.t.로고 = 켬; 제목저장(v);
+    t.setAttribute('aria-checked', 켬); $('#로고칸', v.el).classList.toggle('열림', 켬);
+    if (켬 && v.로고.상태 === '모름') 로고찾기(v); else 제목미리(v, true);
+  },
+  로고찾기: () => 로고찾기(지금(), true),
+  로고사진: () => 로고사진(지금()),
+  제목더: () => { const v = 지금(); v.더 = !v.더; $('#더칸', v.el).classList.toggle('열림', v.더); $('#더글', v.el).textContent = v.더 ? '접기' : '진하기·글자 폭·줄 간격·시간'; },
+  제목원래: () => { const v = 지금(); ['글꼴', '크기', '테두리', '굵게', '그림자', '정렬', 'y', '투명', '글자폭', '줄간격', '움직임', '길이'].forEach(k => delete v.t[k]); 제목저장(v); 제목값칠(v); 제목미리(v, true); },
+  제목스타일: t => {
+    const v = 지금(), p = 앱.프리셋.find(x => x.이름 === t.dataset.n && x.카테고리 === '제목'); if (!p) return;
+    const s = JSON.parse(JSON.stringify((p.설정 || {}).제목글씨 || {})), 방식 = v.t.방식 || '자동', 글있음 = v.줄글.some(x => x.trim());
+    const 줄 = s.줄 || []; delete s.줄;
+    Object.keys(v.t).forEach(k => { if (k !== '매장' && k !== '윗줄') delete v.t[k]; });
+    Object.assign(v.t, s, { 방식: 방식 === '끔' ? (s.방식 || '자동') : 방식, 매장: v.t.매장 || '', 윗줄: s.윗줄 || v.t.윗줄 || '' });
+    if (v.t.방식 === '직접') {
+      if (글있음 && 줄.length) {                         // 지금 쓴 글은 그대로, 색만 저장한 스타일대로(줄·단어 순서로)
+        const 펼 = 줄.map(조각펼치기);
+        v.색 = v.줄글.map((글, i) => { const z = 펼[Math.min(i, 펼.length - 1)] || [], n = Math.max(1, 단어나누기(글).length);
+          return Array.from({ length: n }, (_, j) => { const c = z.length ? (j === n - 1 ? z[z.length - 1] : z[Math.min(j, z.length - 2 < 0 ? 0 : z.length - 2)]) : null; return c ? { 색: c.색, 테: c.테 } : 테마색칸(v, i, j, n); }); });
+        v.직접색 = true;
+      } else if (줄.length) { 줄불러오기(v, 줄); v.직접색 = true; $('#줄입력들', v.el).innerHTML = v.줄글.map((글, i) => 줄입력글(v, i)).join(''); }
+      else { v.직접색 = false; 색맞추기(v); }
+      제목줄만들기(v);
+    } else v.t.줄 = [];
+    제목저장(v); 제목값칠(v); 제목미리(v, true); 토스트(`'${p.이름}' 불러왔어요`);
+  },
+  제목스타일저장: () => 시트('제목 스타일 저장', `<input class="입력" ${글속성} placeholder="이름 (예: 코스트코 하울)" maxlength="30">`, '저장', async 창 => {
+    const v = 지금(), 이름 = $('input', 창).value.trim(); if (!이름) { 토스트('이름을 적어 주세요'); return false; }
+    try {
+      await api('presets', { method: 'POST', body: { 이름, 카테고리: '제목', 설정: { 제목글씨: Object.assign({}, v.t, { 매장: '' }) } } });
+      await 프리셋받기(); const 칸 = $('#내제목들', v.el); if (칸) 칸.innerHTML = 내제목글(앱.프리셋.filter(p => p.카테고리 === '제목')); 토스트('저장했어요');
+    } catch (e) { 토스트(e.message); return false; }
+  }),
+  제목칩: () => 제목열기('편집'),
+});
+function 줄입력글(v, i) {
+  return `<div class="줄입력"><input class="입력" ${글속성} data-제목줄="${i}" value="${esc(v.줄글[i])}" maxlength="24" placeholder="${esc((제목예시[v.대상 === '폼' ? 앱.폼.카테고리 : '쇼핑'] || [])[i] || (i + 1) + '번째 줄')}" enterkeyhint="${i < 3 ? 'next' : 'done'}" aria-label="${i + 1}번째 줄">
+      ${v.줄글.length > 1 ? `<button class="빼기" data-act="제목줄빼기" data-i="${i}" aria-label="이 줄 빼기">${아이콘.엑스}</button>` : ''}</div>`;
+}
+let 로고시계 = 0;
+document.addEventListener('input', e => {
+  const v = 지금(), t = e.target; if (!v || v.이름 !== '제목') return;
+  const 밀 = t.dataset.밀기;
+  if (밀 && 밀.startsWith('제목_')) {
+    const k = 밀.slice(3); v.t[k] = +t.value; 제목저장(v);
+    const st = 제목합치기(v.t); $('#제값_' + k, v.el).textContent = 제목값글(k, st, 제목테마(st.테마));
+    제목예약(v); return;
+  }
+  if (t.dataset.제목줄 !== undefined) {
+    const i = +t.dataset.제목줄; v.줄글[i] = t.value;
+    if (v.고른 && v.고른[0] === i && v.고른[1] >= 단어나누기(t.value).length) v.고른 = null;
+    색맞추기(v); 제목줄만들기(v); 제목저장(v); 단어칠(v); 제목예약(v); return;
+  }
+  if (t.dataset.제목글) {
+    v.t[t.dataset.제목글] = t.value.trim(); 제목저장(v);
+    if (t.dataset.제목글 === '매장') { clearTimeout(로고시계); 로고시계 = setTimeout(() => 로고찾기(v), 700); }
+    else 제목예약(v);
+  }
+});
+window.addEventListener('resize', () => { const v = 지금(); if (v && v.이름 === '제목') 제목미리(v); });
+
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-act]');
   if (!t || t.disabled) return;
@@ -1818,6 +2425,7 @@ document.addEventListener('input', e => {
   }
   else if (t.dataset.설명 !== undefined) { 폼.설명 = t.value; 늘이기(t); }
   else if (t.dataset.설정) { 폼.설정[t.dataset.설정] = t.value; 늘이기(t); }
+  else if (t.dataset.밀기 === '자막테두리') { 폼.설정.자막테두리 = +t.value; 폼.프리셋 = null; $('#값_자막테두리', v.el).textContent = 자막테두리글(+t.value); 자막무대그리기(); }
   else if (t.dataset.밀기 === '자막크기' || t.dataset.밀기 === '자막위치') {
     폼.설정[t.dataset.밀기] = +t.value; 폼.프리셋 = null;
     const 값 = $('#값_' + t.dataset.밀기, v.el); if (값) 값.textContent = t.dataset.밀기 === '자막위치' ? 높이글(+t.value) : 크기표시(+t.value, 스타일(폼.설정.자막).크기);
