@@ -555,7 +555,7 @@ body.시트열림 #토스트{bottom:auto;top:calc(env(safe-area-inset-top) + 58p
 <script>
 'use strict';
 /* ════════════════ 기본 ════════════════ */
-const 화면버전 = '2026-12-09-버그잡기2';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
+const 화면버전 = '2026-12-09-버그잡기3';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
 const 고정페이지 = location.hostname.endsWith('github.io');
 const 안전주소 = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/;
 let API = 고정페이지 ? '' : location.origin;
@@ -1749,7 +1749,7 @@ function 제목미리(v, 움직임 = false) {
   else 줄 = 제목칠하기(제목예시줄(v), st.테마);
   st.줄 = 줄;
   // '자리' = 아직 로고 없음 → 들어갈 자리만. 매장 이름이 없으면 엔진도 로고를 넣지 않으니, 직접 켰을 때만 자리 표시(2026-12-09)
-  const 로고주소 = !st.로고 ? null : v.로고.상태 === '있음' ? 주소(v.로고.주소) : (매장이름(v) || v.t.로고 === true) ? '자리' : null;   // '자리' = 아직 로고 없음 → 들어갈 자리만 표시
+  const 로고주소 = !st.로고 ? null : v.로고.상태 === '있음' ? 주소(v.로고.주소) : (매장이름(v) || v.t.로고 === true || (v.대상 === '폼' && ['쇼핑', '맛집'].includes(앱.폼.카테고리))) ? '자리' : null;   // '자리' = 아직 로고 없음 → 들어갈 자리만 표시
   const b = 제목그리기(무대, st, { 로고주소, 움직임 });
   b.style.opacity = 흐림 ? '.45' : '';
 }
