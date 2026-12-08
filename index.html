@@ -478,6 +478,8 @@ body.시트열림 #토스트{bottom:auto;top:calc(env(safe-area-inset-top) + 58p
 .제블록.끌림{cursor:grabbing}
 .제블록 .로고칸{background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .제블록 .로고칸 img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.제블록 .로고자리{background:rgba(255,255,255,.42);box-shadow:none;outline:6px dashed rgba(255,255,255,.9);outline-offset:-6px;border-radius:18px}   /* 엔진 로고 카드(600×최대 260)와 같은 자리 */
+.제블록 .로고자리 span{font:700 64px/1 -apple-system,'Apple SD Gothic Neo',sans-serif;color:rgba(25,31,40,.72)}
 .제블록 .윗상자{display:block}
 .제블록 .줄들{display:flex;flex-direction:column}
 .제줄{position:relative;white-space:nowrap;width:max-content}
@@ -553,7 +555,7 @@ body.시트열림 #토스트{bottom:auto;top:calc(env(safe-area-inset-top) + 58p
 <script>
 'use strict';
 /* ════════════════ 기본 ════════════════ */
-const 화면버전 = '2026-12-08-간단하게';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
+const 화면버전 = '2026-12-08-로고자리';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
 const 고정페이지 = location.hostname.endsWith('github.io');
 const 안전주소 = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/;
 let API = 고정페이지 ? '' : location.origin;
@@ -925,7 +927,8 @@ function 제목그리기(무대, st, { 로고주소 = null, 움직임 = false } 
   const 줄높이 = st.크기 * (st.줄간격 / 100 + .22);
   const 줄들 = st.줄.map((z, i) => `<div class="제줄" style="top:${+(st.줄위치 || [])[i] || 0}px;height:${줄높이}px;line-height:${줄높이}px;transform-origin:${정 === '왼쪽' ? 'left' : 정 === '오른쪽' ? 'right' : 'center'} center;transform:scaleX(${st.글자폭 / 100})">${테 > 0 ? `<span class="겹">${조각(z, false)}</span><span class="겹 위">${조각(z, true)}</span>` : `<span class="겹">${조각(z, true)}</span>`}</div>`).join('');
   b.style.alignItems = 정렬;
-  const 새글 = (로고주소 ? `<div class="로고칸" style="padding:54px;margin-bottom:54px"><img src="${esc(로고주소)}" alt="" style="width:492px;height:auto"></div>` : '') +
+  const 새글 = (로고주소 === '자리' ? `<div class="로고칸 로고자리" style="width:600px;height:260px;margin-bottom:54px"><span>매장 로고</span></div>`
+    : 로고주소 ? `<div class="로고칸" style="padding:54px;margin-bottom:54px"><img src="${esc(로고주소)}" alt="" style="width:492px;height:auto"></div>` : '') +
     (st.윗줄 ? `<canvas class="윗상자" data-글="${esc(st.윗줄)}" style="margin-bottom:30px"></canvas>` : '') +
     `<div class="줄들" style="font-family:'딸깍_${esc(st.글꼴)}',-apple-system,sans-serif;font-size:${fs}px;opacity:${st.투명 / 100};align-items:${정렬}">${줄들}</div>`;
   const 틀 = JSON.stringify([st.줄.map(z => z.map(c => c.글)), 테 > 0, 로고주소, st.윗줄]);
@@ -1642,9 +1645,9 @@ function 제목열기(대상) {
       <div class="묶음"><div class="머리">글씨</div><div class="판">
         <div class="칸 좁"><div class="칩띠" id="글꼴띠">${글꼴들목}</div></div>
         ${밀칸('크기', '크기', st.크기, 60, 220, 1, 아이콘.작은글, 아이콘.큰글)}
-        ${밀칸('테두리', '테두리 굵기', st.테두리, 0, 20, .5, 얇, 굵)}
-        ${밀칸('굵게', '글자 두께', st.굵게, 0, 12, .5, 얇, 굵)}
-        ${밀칸('그림자', '그림자', st.그림자, 0, 100, 1, 작점, 큰점)}
+        ${밀칸('글자폭', '글자 폭', st.글자폭, 70, 115, 1, 아이콘.작은글, 아이콘.큰글)}
+        ${밀칸('줄간격', '줄 간격', st.줄간격, 80, 140, 1, 얇, 굵)}
+        ${밀칸('길이', '보여 주는 시간', st.길이, 1, 6, .1, 작점, 큰점)}
         <div class="줄 한줄고름"><span>정렬</span>${나눔('제목정렬', [['왼쪽', '왼쪽'], ['가운데', '가운데'], ['오른쪽', '오른쪽']], st.정렬)}</div>
         ${밀칸('y', '높이', st.y, 160, 1760, 5, 아이콘.위, 아이콘.아래)}
       </div></div>
@@ -1657,12 +1660,12 @@ function 제목열기(대상) {
         </div></div>` : ''}
       </div></div>
       <div class="묶음"><div class="머리">내 제목 스타일</div><div class="칩들" id="내제목들">${내제목글(내것)}</div></div>
-      <div class="판"><button class="줄" data-act="제목더"><span>더 세밀하게</span><span class="값"><span id="더글">${v.더 ? '접기' : '진하기·글자 폭·줄 간격·시간'}</span>${아이콘.다음}</span></button>
+      <div class="판"><button class="줄" data-act="제목더"><span>더 세밀하게</span><span class="값"><span id="더글">${v.더 ? '접기' : '테두리·두께·그림자·진하기'}</span>${아이콘.다음}</span></button>
         <div class="접이${v.더 ? ' 열림' : ''}" id="더칸"><div>
           ${밀칸('투명', '글자 진하기', st.투명, 20, 100, 1, 작점, 큰점)}
-          ${밀칸('글자폭', '글자 폭', st.글자폭, 70, 115, 1, 아이콘.작은글, 아이콘.큰글)}
-          ${밀칸('줄간격', '줄 간격', st.줄간격, 80, 140, 1, 얇, 굵)}
-          ${밀칸('길이', '보여 주는 시간', st.길이, 1, 6, .1, 작점, 큰점)}
+          ${밀칸('테두리', '테두리 굵기', st.테두리, 0, 20, .5, 얇, 굵)}
+          ${밀칸('굵게', '글자 두께', st.굵게, 0, 12, .5, 얇, 굵)}
+          ${밀칸('그림자', '그림자', st.그림자, 0, 100, 1, 작점, 큰점)}
           <button class="줄" data-act="제목원래"><span style="color:var(--blue)">테마 값으로 되돌리기</span></button>
         </div></div></div>
     </div></div>
@@ -1715,7 +1718,7 @@ function 제목미리(v, 움직임 = false) {
   else if (st.방식 === '직접') { 줄 = 제목칠하기(제목예시줄(v), st.테마); 흐림 = true; }
   else 줄 = 제목칠하기(제목예시줄(v), st.테마);
   st.줄 = 줄;
-  const 로고주소 = st.로고 && v.로고.상태 === '있음' ? 주소(v.로고.주소) : null;
+  const 로고주소 = !st.로고 ? null : v.로고.상태 === '있음' ? 주소(v.로고.주소) : '자리';   // '자리' = 아직 로고 없음 → 들어갈 자리만 표시
   const b = 제목그리기(무대, st, { 로고주소, 움직임 });
   b.style.opacity = 흐림 ? '.45' : '';
 }
@@ -2482,7 +2485,7 @@ Object.assign(행동, {
   },
   로고찾기: () => 로고찾기(지금(), true),
   로고사진: () => 로고사진(지금()),
-  제목더: () => { const v = 지금(); v.더 = !v.더; $('#더칸', v.el).classList.toggle('열림', v.더); $('#더글', v.el).textContent = v.더 ? '접기' : '진하기·글자 폭·줄 간격·시간'; },
+  제목더: () => { const v = 지금(); v.더 = !v.더; $('#더칸', v.el).classList.toggle('열림', v.더); $('#더글', v.el).textContent = v.더 ? '접기' : '테두리·두께·그림자·진하기'; },
   제목원래: () => { const v = 지금(); ['글꼴', '크기', '테두리', '굵게', '그림자', '정렬', 'y', '투명', '글자폭', '줄간격', '움직임', '길이'].forEach(k => delete v.t[k]); 제목저장(v); 제목값칠(v); 제목미리(v, true); },
   제목스타일: t => {
     const v = 지금(), p = 앱.프리셋.find(x => x.이름 === t.dataset.n && x.카테고리 === '제목'); if (!p) return;
