@@ -5,11 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">   <!-- 2026-12-08 밤: 노치까지 앱 화면이 꽉 차게(다크·밝게 모두) -->
+<meta name="apple-mobile-web-app-status-bar-style" content="default">   <!-- 2026-12-08 밤4: 막대 색 = theme-color(화면 바탕색)·글씨는 아이폰이 대비 맞춰 검정/흰색. black-translucent 는 밝은 모드 시계가 흰색이라 안 보임 -->
 <meta name="apple-mobile-web-app-title" content="딸깍">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#F2F4F6">
 <meta name="color-scheme" content="light dark">
 <script>
 /* 화면 밝기(테마): 자동(아이폰 설정 따라) · 밝게 · 어둡게. 그리기 전에 정해서 번쩍이지 않게 */
@@ -19,8 +18,9 @@
     var t = localStorage.getItem('딸깍테마') || '자동';
     var 어둠 = t === '어둡게' || (t === '자동' && 어둠질의.matches);
     document.documentElement.classList.toggle('어둠', 어둠);
-    var m = document.querySelector('meta[name=theme-color]');
-    if (m) m.content = 어둠 ? '#101013' : '#F2F4F6';
+    // 노치 막대 색: 아이폰 홈 화면 앱은 theme-color 태그를 '바꾸면' 못 알아채는 일이 있어 태그를 통째로 새로 넣는다
+    var 색 = 어둠 ? '#101013' : '#F2F4F6', 옛 = document.querySelector('meta[name=theme-color]');
+    if (!옛 || 옛.content !== 색) { var m = document.createElement('meta'); m.name = 'theme-color'; m.content = 색; if (옛) 옛.remove(); document.head.appendChild(m); }
     return t;
   };
   테마적용();
@@ -519,6 +519,16 @@ body.시트열림 #토스트{bottom:auto;top:calc(env(safe-area-inset-top) + 58p
 .색들.작게{gap:9px}
 .색들.작게 .색{width:30px;height:30px}
 .로고줄{display:flex;align-items:center;gap:12px}
+.로고한줄{gap:10px;padding:8px 12px 8px 16px}
+.로고한줄 input[type=text]{text-align:left;padding:8px 0}
+.로고한줄 .로고미리{width:52px;height:34px;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 .5px var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+.로고한줄 .로고미리 img{max-width:86%;max-height:80%;object-fit:contain}
+.로고한줄 .못찾음{font-size:11px;color:#8B95A1;line-height:1}
+.칸.좁{padding:10px 16px}
+.칸.밀칸{gap:2px;padding:9px 16px 8px}
+.칸.밀칸 .밀기머리{font-size:16px}
+.줄.한줄고름{min-height:54px}
+.줄.한줄고름 .seg{width:216px;flex-shrink:0}
 .로고줄 .로고미리{width:64px;height:40px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 .5px var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
 .로고줄 .로고미리 img{max-width:86%;max-height:80%;object-fit:contain}
 .로고줄 .글{flex:1;font-size:14px;color:var(--sub);line-height:1.45}
@@ -543,7 +553,7 @@ body.시트열림 #토스트{bottom:auto;top:calc(env(safe-area-inset-top) + 58p
 <script>
 'use strict';
 /* ════════════════ 기본 ════════════════ */
-const 화면버전 = '2026-12-08-줄끌기';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
+const 화면버전 = '2026-12-08-간단하게';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
 const 고정페이지 = location.hostname.endsWith('github.io');
 const 안전주소 = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/;
 let API = 고정페이지 ? '' : location.origin;
@@ -1485,18 +1495,18 @@ function 듣기칠() {          // 재생 표시만 바꾼다(목록을 다시 �
     <div class="무대띠"><div class="화면틀" id="자막무대"><img class="바탕" id="자막바탕" alt=""><div class="안내선"></div><div class="자막" id="자막글"></div></div></div>
     <div class="흐림" style="font-size:13px;margin-top:-14px">자막을 위아래로 끌어도 높이가 바뀌어요</div>
     <div class="판">
-      <div class="칸"><span style="font-size:17px;display:flex;align-items:center">줄 수${정보단추('자막줄')}</span>${나눔('자막줄', [['한줄', '한 줄'], ['두줄', '두 줄'], ['문장', '한 문장']], ['두줄', '문장'].includes(s.자막줄) ? s.자막줄 : '한줄')}
+      <div class="칸 좁"><span style="font-size:17px;display:flex;align-items:center">줄 수${정보단추('자막줄')}</span>${나눔('자막줄', [['한줄', '한 줄'], ['두줄', '두 줄'], ['문장', '한 문장']], ['두줄', '문장'].includes(s.자막줄) ? s.자막줄 : '한줄')}
         ${정보창('자막줄', '한 줄: 말에 맞춰 짧게 한 줄씩 바뀌어요. 두 줄: 문장 하나를 위 작은 줄 + 아래 큰 줄로(핵심 단어 노란 상자). 한 문장: 문장 하나를 한 줄로 문장 내내 보여 줘요(먹방·브이로그 상자 자막).')}</div>
-      <div class="칸"><div class="밀기머리"><span>크기</span><b id="값_자막크기">${크기표시(s.자막크기, 스타일(s.자막).크기)}</b></div>
+      <div class="칸 밀칸"><div class="밀기머리"><span>크기</span><b id="값_자막크기">${크기표시(s.자막크기, 스타일(s.자막).크기)}</b></div>
         <div class="밀기줄">${아이콘.작은글}${밀기('자막크기', s.자막크기, 30, 130)}${아이콘.큰글}</div></div>
-      <div class="칸"><div class="밀기머리"><span>높이</span><b id="값_자막위치">${높이글(s.자막위치)}</b></div>
+      <div class="칸 밀칸"><div class="밀기머리"><span>높이</span><b id="값_자막위치">${높이글(s.자막위치)}</b></div>
         <div class="밀기줄">${아이콘.위}${밀기('자막위치', s.자막위치, 300, 1650, 5)}${아이콘.아래}</div></div>
     </div>
     <div class="묶음"><div class="머리">색</div><div class="판">
-      <div class="칸"><span style="font-size:17px">글자색</span><div class="색들 작게">${자막색글('자막색', s.자막색)}</div></div>
-      <div class="칸"><div class="밀기머리"><span>테두리 굵기</span><b id="값_자막테두리">${자막테두리글(s.자막테두리)}</b></div>
+      <div class="칸 좁"><span style="font-size:17px">글자색</span><div class="색들 작게">${자막색글('자막색', s.자막색)}</div></div>
+      <div class="칸 밀칸"><div class="밀기머리"><span>테두리 굵기</span><b id="값_자막테두리">${자막테두리글(s.자막테두리)}</b></div>
         <div class="밀기줄"><svg width="22" height="22" viewBox="0 0 22 22"><rect x="3" y="10" width="16" height="2" rx="1" fill="currentColor"/></svg>${밀기('자막테두리', s.자막테두리 === undefined || s.자막테두리 === '' ? 스타일테두리(s.자막) : s.자막테두리, 0, 16, 1)}<svg width="22" height="22" viewBox="0 0 22 22"><rect x="3" y="7.5" width="16" height="7" rx="3.5" fill="currentColor"/></svg></div></div>
-      <div class="칸"><span style="font-size:17px">테두리 색</span><div class="색들 작게">${자막색글('자막테두리색', s.자막테두리색)}</div></div>
+      <div class="칸 좁"><span style="font-size:17px">테두리 색</span><div class="색들 작게">${자막색글('자막테두리색', s.자막테두리색)}</div></div>
       <button class="줄" data-act="자막색원래"><span style="color:var(--blue)">스타일 색으로 되돌리기</span></button>
     </div></div>
     <div class="묶음"><div class="머리">자막 모양</div><div class="스타일판">${스}</div></div>`;
@@ -1607,7 +1617,7 @@ function 제목열기(대상) {
   const 테마들 = (표.테마 || []).map(t => `<button class="테마칸" data-act="제목테마" data-n="${esc(t.이름)}" aria-pressed="${t.이름 === st.테마}"><span class="미니">${테마샘플(t)}</span><span>${esc(테마이름(t.이름))}</span></button>`).join('');
   const 글꼴들목 = (표.글꼴 || []).map(f => { 글꼴불러오기(f.키); return `<button class="칩" data-act="제목글꼴" data-n="${esc(f.키)}" aria-pressed="${f.키 === st.글꼴}" style="font-family:'딸깍_${esc(f.키)}',-apple-system,sans-serif">${esc(f.이름)}</button>`; }).join('');
   const 움직임들 = (표.움직임 || []).map(m => `<button class="칩" data-act="제목움직임" data-n="${esc(m)}" aria-pressed="${m === st.움직임}">${esc(움직임이름[m] || m)}</button>`).join('');
-  const 밀칸 = (k, 이름, 값, 작, 큰, 단계, 왼, 오) => `<div class="칸"><div class="밀기머리"><span>${이름}</span><b id="제값_${k}">${제목값글(k, st, th)}</b></div>
+  const 밀칸 = (k, 이름, 값, 작, 큰, 단계, 왼, 오) => `<div class="칸 밀칸"><div class="밀기머리"><span>${이름}</span><b id="제값_${k}">${제목값글(k, st, th)}</b></div>
       <div class="밀기줄">${왼}${밀기('제목_' + k, 값, 작, 큰, 단계)}${오}</div></div>`;
   const 작점 = `<svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="3.5" fill="currentColor"/></svg>`, 큰점 = `<svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8" fill="currentColor"/></svg>`;
   const 얇 = `<svg width="22" height="22" viewBox="0 0 22 22"><rect x="3" y="10" width="16" height="2" rx="1" fill="currentColor"/></svg>`, 굵 = `<svg width="22" height="22" viewBox="0 0 22 22"><rect x="3" y="7.5" width="16" height="7" rx="3.5" fill="currentColor"/></svg>`;
@@ -1616,34 +1626,34 @@ function 제목열기(대상) {
   return 막대('제목', v.대상 === '폼' ? 앱.폼.c.이름 : '자막 고치기') + `
     <div class="무대띠"><div class="화면틀" id="제목무대"><img class="바탕" id="제목바탕" alt=""><div class="안내선"></div><button class="다시보기" data-act="제목다시보기" aria-label="나타나는 모습 다시 보기">${아이콘.다시}다시 보기</button></div></div>
     <div class="흐림" style="font-size:13px;margin-top:-14px">줄을 잡고 위아래로 끌면 그 줄만 움직여요</div>
-    <div class="판"><div class="칸">${나눔('제목방식', [['자동', '자동으로'], ['직접', '직접 쓰기'], ['끔', '끄기']], st.방식)}
-      <div class="설명글" id="제목방식글" style="margin-top:10px">${제목방식설명(st.방식)}</div></div></div>
+    <div class="묶음"><div class="머리">테마</div><div class="테마칸들">${테마들}</div></div>
+    <div class="묶음"><div class="머리">제목<span class="오른" id="제목방식글" style="font-size:13px;font-weight:500">${제목방식설명(st.방식)}</span></div>
+      <div class="판"><div class="칸 좁">${나눔('제목방식', [['자동', '자동으로'], ['직접', '직접 쓰기'], ['끔', '끄기']], st.방식)}</div></div></div>
     <div class="접이 묶음접이${st.방식 === '직접' ? ' 열림' : ''}" id="직접칸"><div>
       <div class="묶음"><div class="머리">제목 글</div><div class="판"><div class="칸"><div class="줄입력들" id="줄입력들">${줄칸}</div>
         <button class="칩 점선" data-act="제목줄더" id="줄더단추" style="margin-top:10px;${v.줄글.length >= 4 ? 'display:none' : ''}">+ 줄 더하기</button></div></div></div>
-      <div class="묶음"><div class="머리">단어 색<span class="오른" style="font-size:13px;font-weight:500">단어를 누르고 색을 골라요</span></div><div class="판">
+      <div class="묶음"><div class="머리">단어 색<span class="오른" style="font-size:13px;font-weight:500">단어 누르고 색</span></div><div class="판">
         <div class="칸" id="단어칸">${단어글(v)}</div>
         <div class="칸">${나눔('제목색쪽', [['글자', '글자색'], ['테두리', '테두리색']], v.색쪽)}<div class="색들 작게" id="제목색들" style="margin-top:12px">${제목색글(v)}</div></div>
       </div></div>
     </div></div>
     <div class="접이 묶음접이${st.방식 !== '끔' ? ' 열림' : ''}" id="설정칸"><div>
-      <div class="묶음"><div class="머리">테마</div><div class="테마칸들">${테마들}</div></div>
       <div class="묶음"><div class="머리">나타날 때<span class="오른" style="font-size:13px;font-weight:500">누르면 미리보기에서 움직여요</span></div><div class="칩띠" id="움직임띠">${움직임들}</div></div>
       <div class="묶음"><div class="머리">글씨</div><div class="판">
-        <div class="칸"><div class="칩띠" id="글꼴띠">${글꼴들목}</div></div>
+        <div class="칸 좁"><div class="칩띠" id="글꼴띠">${글꼴들목}</div></div>
         ${밀칸('크기', '크기', st.크기, 60, 220, 1, 아이콘.작은글, 아이콘.큰글)}
         ${밀칸('테두리', '테두리 굵기', st.테두리, 0, 20, .5, 얇, 굵)}
         ${밀칸('굵게', '글자 두께', st.굵게, 0, 12, .5, 얇, 굵)}
         ${밀칸('그림자', '그림자', st.그림자, 0, 100, 1, 작점, 큰점)}
-        <div class="칸"><span style="font-size:17px">정렬</span>${나눔('제목정렬', [['왼쪽', '왼쪽'], ['가운데', '가운데'], ['오른쪽', '오른쪽']], st.정렬)}</div>
+        <div class="줄 한줄고름"><span>정렬</span>${나눔('제목정렬', [['왼쪽', '왼쪽'], ['가운데', '가운데'], ['오른쪽', '오른쪽']], st.정렬)}</div>
         ${밀칸('y', '높이', st.y, 160, 1760, 5, 아이콘.위, 아이콘.아래)}
       </div></div>
       <div class="묶음"><div class="머리">더하기</div><div class="판">
         <label class="줄"><span>위 작은 글</span><input type="text" ${글속성} data-제목글="윗줄" value="${esc(v.t.윗줄 || '')}" maxlength="24" placeholder="없음" enterkeyhint="done"></label>
-        ${쇼핑 ? `<div class="줄"><span>매장 로고</span>${스위치('제목로고', st.로고, '매장 로고')}</div>
+        ${쇼핑 ? `<div class="줄"><span style="display:flex;align-items:center">매장 로고<button class="정보" data-act="펼침안내" data-id="로고안내" aria-label="안내">${아이콘.정보}</button></span>${스위치('제목로고', st.로고, '매장 로고')}</div>
+        <div class="정보창" id="로고안내" hidden style="padding:0 16px 10px">매장 이름을 적으면 웹에서 로고를 찾아 제목 위에 넣어요. 못 찾으면 '사진'으로 직접 넣어 주세요.</div>
         <div class="접이${st.로고 ? ' 열림' : ''}" id="로고칸"><div>
-          <label class="줄"><span>매장 이름</span><input type="text" ${글속성} data-제목글="매장" value="${esc(v.t.매장 || '')}" maxlength="20" placeholder="${esc(매장이름(v) || '예: 코스트코')}" enterkeyhint="search"></label>
-          <div class="칸"><div class="로고줄" id="로고줄">${로고줄글(v)}</div></div>
+          <div class="줄 로고한줄"><span class="로고미리" id="로고미리">${로고미리글(v)}</span><input type="text" ${글속성} data-제목글="매장" value="${esc(v.t.매장 || '')}" maxlength="20" placeholder="${esc(매장이름(v) || '매장 이름 (예: 코스트코)')}" enterkeyhint="search" aria-label="매장 이름"><span class="칩들" id="로고단추" style="flex-wrap:nowrap;gap:6px">${로고단추글(v)}</span></div>
         </div></div>` : ''}
       </div></div>
       <div class="묶음"><div class="머리">내 제목 스타일</div><div class="칩들" id="내제목들">${내제목글(내것)}</div></div>
@@ -1659,7 +1669,7 @@ function 제목열기(대상) {
     <div class="아래바"><button class="단추" data-act="뒤로">완료</button></div>`;
 };
 function 제목방식설명(방식) {
-  return 방식 === '자동' ? '대본에 맞춰 제목을 지어요. 색은 테마대로 칠해요.' : 방식 === '직접' ? '쓴 글 그대로 제목이 돼요. 단어마다 색을 바꿀 수 있어요.' : '영상 앞에 제목을 넣지 않아요.';
+  return 방식 === '자동' ? '대본에 맞춰 지어요' : 방식 === '직접' ? '쓴 글 그대로 · 단어마다 색' : '제목 없이 시작해요';
 }
 function 제목값글(k, st, th) {
   const n = +st[k] || 0;
@@ -1689,13 +1699,13 @@ function 제목색글(v) {
 function 내제목글(목) {
   return 목.map(p => `<button class="칩" data-act="제목스타일" data-n="${esc(p.이름)}">${esc(p.이름)}</button>`).join('') + `<button class="칩 점선" data-act="제목스타일저장">지금 스타일 저장</button>`;
 }
-function 로고줄글(v) {
-  const L = v.로고, 이름 = 매장이름(v);
-  const 미리 = L.상태 === '있음' ? `<img src="${esc(주소(L.주소))}" alt="">` : L.상태 === '찾는중' ? '<span class="돌이 작게"></span>' : '';
-  const 글 = !이름 ? '매장 이름을 적으면 웹에서 로고를 찾아요' : L.상태 === '찾는중' ? `'${esc(이름)}' 로고를 찾는 중` : L.상태 === '있음' ? `'${esc(이름)}' 로고를 넣어요` :
-    L.상태 === '없음' ? `'${esc(이름)}' 로고를 못 찾았어요. 사진으로 넣어 주세요` : '';
-  return `<span class="로고미리">${미리}</span><span class="글">${글}</span>
-    <span class="칩들" style="flex-wrap:nowrap">${이름 ? `<button class="칩" data-act="로고찾기" style="height:32px;padding:1px 12px 0;font-size:14px">${L.상태 === '있음' ? '다시' : '찾기'}</button>` : ''}<button class="칩" data-act="로고사진" style="height:32px;padding:1px 12px 0;font-size:14px">사진</button></span>`;
+function 로고미리글(v) {          // 매장 로고 한 줄의 왼쪽 작은 칸: 찾은 로고 · 찾는 중 · 못 찾음
+  const L = v.로고;
+  return L.상태 === '있음' ? `<img src="${esc(주소(L.주소))}" alt="">` : L.상태 === '찾는중' ? '<span class="돌이 작게"></span>' : L.상태 === '없음' ? '<span class="못찾음">못 찾음</span>' : '<span class="못찾음">로고</span>';
+}
+function 로고단추글(v) {
+  const L = v.로고, 이름 = 매장이름(v), 칩 = 'style="height:32px;padding:1px 11px 0;font-size:14px"';
+  return (이름 ? `<button class="칩" data-act="로고찾기" ${칩}>${L.상태 === '있음' ? '다시' : '찾기'}</button>` : '') + `<button class="칩" data-act="로고사진" ${칩}>사진</button>`;
 }
 function 제목미리(v, 움직임 = false) {
   const 무대 = $('#제목무대', v.el); if (!무대) return;
@@ -1727,7 +1737,7 @@ function 단어칠(v) {
   const 칸 = $('#단어칸', v.el); if (칸) 칸.innerHTML = 단어글(v);
   const 색 = $('#제목색들', v.el); if (색) 색.innerHTML = 제목색글(v);
 }
-function 로고칠(v) { const el = $('#로고줄', v.el); if (el) el.innerHTML = 로고줄글(v); }
+function 로고칠(v) { const 미 = $('#로고미리', v.el), 단 = $('#로고단추', v.el); if (미) 미.innerHTML = 로고미리글(v); if (단) 단.innerHTML = 로고단추글(v); }   // 입력칸은 그대로(쓰는 중 글자 안 날아가게)
 async function 로고찾기(v, 다시 = false) {
   const 이름 = 매장이름(v); if (!이름) { v.로고 = { 상태: '모름' }; 로고칠(v); 제목미리(v); return; }
   v.로고 = { 상태: '찾는중', 이름 }; 로고칠(v);
@@ -1773,7 +1783,7 @@ function 로고사진(v) {
     img.src = 주소(뒤 ? 뒤.프레임 : d.제목.프레임);
   }
   requestAnimationFrame(() => 제목미리(v, true));
-  if (v.로고.상태 === '모름' && 제목합치기(v.t).로고 && $('#로고줄', v.el)) 로고찾기(v);
+  if (v.로고.상태 === '모름' && 제목합치기(v.t).로고 && $('#로고미리', v.el)) 로고찾기(v);
   // 제목 끌기(위아래) — 손가락을 따라 바로
   const 무대 = $('#제목무대', v.el), 선 = $('.안내선', 무대);
   let 끌 = null;
@@ -1972,7 +1982,7 @@ const 색표 = [['', '기본'], ['#FFFFFF', '흰색'], ['#FFD43B', '노랑'], ['
     <div class="자막띠" id="자막띠">${칩}</div>
     <div class="판">
       <div class="칸"><input class="입력" ${글속성} id="자막입력" value="${esc(x.글.replace(/\n/g, ' '))}" maxlength="40" enterkeyhint="done" aria-label="자막 글"></div>
-      <div class="칸"><div class="밀기머리"><span>크기</span><b id="값_편집크기">${크기표시(x.크기, x.기본크기)}</b></div>
+      <div class="칸 밀칸"><div class="밀기머리"><span>크기</span><b id="값_편집크기">${크기표시(x.크기, x.기본크기)}</b></div>
         <div class="밀기줄">${아이콘.작은글}${밀기('편집크기', x.크기, 24, 200)}${아이콘.큰글}</div></div>
       <div class="칸"><span style="font-size:17px">색</span><div class="색들">${색}</div></div>
       <div class="줄"><span>이 자막 숨기기</span>${스위치('자막숨김', x.숨김, '이 자막 숨기기')}</div>
@@ -2162,6 +2172,7 @@ function 목록시트(제목, 안) {          // 읽기·복사용(닫기만)
 const 행동 = {
   뒤로: () => 뒤로(),
   정보: t => { 앱.정보 = 앱.정보 === t.dataset.k ? null : t.dataset.k; 다시그리기(); },
+  펼침안내: t => { const el = document.getElementById(t.dataset.id); if (el) el.hidden = !el.hidden; },
   설정: async () => { await 알림상태(); 가기('설정'); },
   새작업: t => {
     const 막힘 = 손님막힘글(앱.나 || {});
@@ -2351,7 +2362,7 @@ const 행동 = {
   썸네일저장: t => 저장하기(t, '썸네일', 'image/jpeg'),
   알림: async () => { try { if (앱.알림켬) await 알림끄기(); else await 알림켜기(); } catch (e) { 토스트('알림을 켜지 못했어요'); 오류보내기('알림: ' + e.message); } 다시그리기(); },
   시험알림: async () => { try { await api('push/test', { method: 'POST' }); 토스트('보냈어요. 곧 알림이 와요'); } catch (e) { 토스트(e.message); } },
-  테마: t => { localStorage.setItem('딸깍테마', t.dataset.v); 테마적용(); 나눔칠(t); },
+  테마: t => { localStorage.setItem('딸깍테마', t.dataset.v); 테마적용(); 나눔칠(t); if (navigator.standalone) setTimeout(() => location.reload(), 300); },   // 홈 화면 앱은 막대 색을 열 때만 읽음 → 한 번 다시 열어 노치까지 맞춤
   맥설정: async t => {
     const k = t.dataset.k, 새 = !(앱.나.설정 || {})[k];
     t.setAttribute('aria-checked', 새);
