@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">   <!-- 2026-12-08 밤: 노치까지 앱 화면이 꽉 차게(다크·밝게 모두) -->
 <meta name="apple-mobile-web-app-title" content="딸깍">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
@@ -433,7 +433,39 @@ body.시트열림 #토스트{bottom:auto;top:calc(env(safe-area-inset-top) + 58p
 .묶음카드 .화면틀 .자막,.묶음카드 .화면틀 .제블록{touch-action:auto;cursor:inherit;pointer-events:none}
 .묶음카드 b{display:flex;align-items:center;height:22px;font-size:15px;font-weight:700;padding:9px 11px 0}
 .묶음카드 small{display:block;font-size:12px;line-height:1.4;color:var(--sub);padding:3px 11px 10px;min-height:44px}
-.다듬기판{margin-top:4px}
+.컷층{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform-origin:50% 50%}
+.컷층.보임{opacity:1}
+.컷표{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);height:24px;padding:0 11px;border-radius:12px;background:rgba(0,0,0,.55);color:#fff;
+  font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;white-space:nowrap;line-height:1}
+.컷막대{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--blue)}
+@keyframes 컷진행{from{width:0}to{width:100%}}
+@keyframes 컷살짝{from{transform:scale(1)}to{transform:scale(1.05)}}
+@keyframes 컷당김{from{transform:scale(1)}to{transform:scale(1.16)}}
+@keyframes 컷밀기{from{transform:scale(1.14) translateX(4%)}to{transform:scale(1.14) translateX(-4%)}}
+@keyframes 컷올림{from{transform:scale(1.14) translateY(4%)}to{transform:scale(1.14) translateY(-4%)}}
+@keyframes 컷줌{0%{transform:scale(1.28)}18%{transform:scale(1.04)}100%{transform:scale(1)}}
+.컷줄{display:flex;align-items:center;gap:12px;text-align:left;min-height:64px}
+.컷줄 .글{flex:1;display:flex;flex-direction:column;gap:3px;padding:10px 0}
+.컷줄 .글 b{font-size:17px;font-weight:600}
+.컷줄 .글 small{font-size:13px;color:var(--sub);line-height:1.4}
+.컷줄 .표{opacity:0;display:flex;transition:opacity .2s}
+.컷줄[aria-pressed=true] .표{opacity:1}
+.컷줄[aria-pressed=true] .글 b{color:var(--blue)}
+/* 홈 화면 앱: 화면이 노치 밑까지 올라감(black-translucent). 아이폰 상태 글씨(시계·배터리)는 늘 흰색이라 밝은 화면에서는 노치 칸에만 옅은 그늘을 깔아 읽히게 */
+@media (display-mode: standalone){:root:not(.어둠) body::after{content:'';position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 8px);z-index:1000;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(28,30,36,.46) 0,rgba(28,30,36,.34) calc(env(safe-area-inset-top) - 6px),rgba(28,30,36,0) 100%)}}
+.다시보기{position:absolute;right:10px;bottom:10px;z-index:4;display:flex;align-items:center;justify-content:center;gap:4px;height:28px;padding:0 11px 0 9px;
+  border:none;border-radius:14px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:700;line-height:1;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.다시보기 svg{width:14px;height:14px}
+.제블록.서서히{animation:제서 .9s ease-out both}
+.제블록.날아오기{animation:제날 .5s cubic-bezier(.34,1.3,.64,1) both}
+.제블록.올라오기{animation:제올 .5s cubic-bezier(.22,1,.36,1) both}
+.제블록.떨어지기{animation:제떨 .6s linear both}
+@keyframes 제서{from{opacity:0}to{opacity:1}}
+@keyframes 제날{0%{opacity:0;transform:var(--자리) translateX(-1150px)}20%{opacity:1}100%{opacity:1;transform:var(--자리)}}
+@keyframes 제올{from{opacity:0;transform:var(--자리) translateY(160px)}to{opacity:1;transform:var(--자리)}}
+@keyframes 제떨{0%{opacity:0;transform:var(--자리) translateY(-260px);animation-timing-function:cubic-bezier(.55,0,1,.45)}12%{opacity:1}
+  64%{transform:var(--자리) translateY(0);animation-timing-function:cubic-bezier(0,.55,.45,1)}82%{transform:var(--자리) translateY(-30px);animation-timing-function:cubic-bezier(.55,0,1,.45)}100%{opacity:1;transform:var(--자리)}}
 .묶음카드 .번갈아 .제블록{animation:제목차례 4.4s infinite}
 .묶음카드 .번갈아 .자막{animation:자막차례 4.4s infinite}
 @keyframes 제목차례{0%,42%{opacity:1}50%,92%{opacity:0}100%{opacity:1}}
@@ -512,7 +544,7 @@ body.시트열림 #토스트{bottom:auto;top:calc(env(safe-area-inset-top) + 58p
 <script>
 'use strict';
 /* ════════════════ 기본 ════════════════ */
-const 화면버전 = '2026-12-08-스타일하나로';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
+const 화면버전 = '2026-12-08-컷편집';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
 const 고정페이지 = location.hostname.endsWith('github.io');
 const 안전주소 = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/;
 let API = 고정페이지 ? '' : location.origin;
@@ -531,6 +563,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&a
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
 const 아이콘 = {
+  다시: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
   뒤: '<svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L2 10l8 8"/></svg>',
   다음: '<svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="var(--sub2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5L6.5 7l-5 5.5"/></svg>',
   정보: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><path d="M12 7.5v.5"/></svg>',
@@ -893,12 +926,12 @@ function 제목그리기(무대, st, { 로고주소 = null, 움직임 = false } 
       새것.forEach((n, i) => { const o = 옛것[i]; if (o.tagName !== 'IMG' && o.getAttribute('style') !== n.getAttribute('style')) o.setAttribute('style', n.getAttribute('style') || ''); });
       b.style.filter = st.그림자 > 0 ? `drop-shadow(0 5px 8px rgba(0,0,0,${Math.min(1, st.그림자 / 100 * 1.15).toFixed(2)}))` : 'none';
       제목맞추기(무대, b, st);
-      if (움직임 && st.움직임 && st.움직임 !== '없음') { b.classList.remove('팝', '줌인', '나타남', '쓰기'); void b.offsetWidth; b.classList.add(st.움직임); }
+      if (움직임 && st.움직임 && st.움직임 !== '없음') { b.classList.remove(...움직임들목); void b.offsetWidth; b.classList.add(st.움직임); }
       return b;
     }
   }
   b.innerHTML = 새글; b.dataset.틀 = 틀;
-  b.onanimationend = () => b.classList.remove('팝', '줌인', '나타남', '쓰기');
+  b.onanimationend = () => b.classList.remove(...움직임들목);
   const 로고img = $('.로고칸 img', b);
   if (로고img) {                                   // 엔진 로고.카드: 안쪽 폭 492, 높이 152 를 넘으면 높이에 맞춤
     const 크기잡기 = () => { const w = 로고img.naturalWidth, h = 로고img.naturalHeight; if (!w || !h) return; const k = Math.min(492 / w, 152 / h); 로고img.style.width = w * k + 'px'; 로고img.style.height = h * k + 'px'; 제목맞추기(무대, b, st); };
@@ -906,7 +939,7 @@ function 제목그리기(무대, st, { 로고주소 = null, 움직임 = false } 
   }
   b.style.filter = st.그림자 > 0 ? `drop-shadow(0 5px 8px rgba(0,0,0,${Math.min(1, st.그림자 / 100 * 1.15).toFixed(2)}))` : 'none';
   제목맞추기(무대, b, st);
-  if (움직임 && st.움직임 && st.움직임 !== '없음') { b.classList.remove('팝', '줌인', '나타남', '쓰기'); void b.offsetWidth; b.classList.add(st.움직임); }
+  if (움직임 && st.움직임 && st.움직임 !== '없음') { b.classList.remove(...움직임들목); void b.offsetWidth; b.classList.add(st.움직임); }
   return b;
 }
 // 윗줄 상자: 엔진 자막스타일.상자글 과 같게 — 가로는 그 글의 잉크, 세로는 한글 '가' 잉크 기준으로 여백(22, 12)을 똑같이(글씨 정가운데)
@@ -1090,6 +1123,9 @@ function 새폼(카테고리, 편집 = null) {
     폼.링크 = (편집.설정.링크 || []).concat(['']).slice(0, 5);
     Object.assign(폼.설정, JSON.parse(JSON.stringify(편집.설정.자세히 || {})));
     폼.설정.말빠르기 = (편집.설정.자세히 || {}).말빠르기 || 100;     // 그 영상의 빠르기(사람 기본값이 아니라)
+    const 묶 = 폼.설정.스타일묶음 && 묶음찾기(폼.설정.스타일묶음);
+    if (묶) { const 직접 = (편집.설정.자세히 || {}); Object.entries(묶.설정).forEach(([k, x]) => { if (직접[k] === undefined) 폼.설정[k] = JSON.parse(JSON.stringify(x)); }); }
+    if (폼.설정.스타일묶음 !== undefined) 폼.설정.스타일묶음 = '';
     폼.자료 = (편집.자료 || []).map((u, i) => ({ lid: 'e' + i, 서버썸: u, 상태: '완료', 고정: true }));
   }
   return 폼;
@@ -1117,19 +1153,20 @@ function 새폼(카테고리, 편집 = null) {
   <div class="묶음"><div class="머리">내용</div><div class="판">${글칸}${링크}</div></div>
   <div class="묶음"><div class="머리">설명${정보단추('설명')}</div>${정보창('설명', '담고 싶은 내용·상황·말투를 마음껏 적어 주세요. 대본에 꼭 반영해요.')}
     <div class="설명판"><textarea class="글상자" ${글속성} data-설명 rows="3" placeholder="자유롭게 적어 주세요">${esc(폼.설명)}</textarea></div></div>
-  ${손글씨 ? '' : 묶음고르기글(폼)}
   <div class="묶음"><div class="머리">설정</div><div class="판">
     <button class="줄" data-act="목소리"><span>목소리</span><span class="값"><span>${esc(목.느낌 || s.목소리 || '')}</span>${아이콘.다음}</span></button>
     <div class="칸"><span style="font-size:17px;display:flex;align-items:center">말 빠르기${정보단추('말빠르기')}</span>${나눔('말빠르기', 말빠르기들, s.말빠르기 || 100)}</div>
     <div class="칸"><span style="font-size:17px">길이</span>${나눔('길이', 앱.설정표.길이.map(n => [n, n + '초']), s.길이)}</div>
     <div class="줄"><span>나레이션</span>${스위치('켜기', s.나레이션, '나레이션', 'data-k="나레이션"')}</div>
-    ${손글씨 ? '' : `<div class="줄"><span>말 자막</span>${스위치('켜기', s.자막표시, '말 자막', 'data-k="자막표시"')}</div>`}
+    ${손글씨 ? '' : `<div class="줄"><span>말 자막</span>${스위치('켜기', s.자막표시, '말 자막', 'data-k="자막표시"')}</div>
+    <button class="줄" data-act="자막"><span>자막</span><span class="값"><span id="자막요약">${esc(자막요약글(s))}</span>${아이콘.다음}</span></button>
+    <button class="줄" data-act="제목열기"><span>제목</span><span class="값"><span id="제목요약">${esc(제목요약글(s))}</span>${아이콘.다음}</span></button>
+    <button class="줄" data-act="컷열기"><span>컷 편집 스타일</span><span class="값"><span id="컷요약">${esc(지금컷(s).이름)}</span>${아이콘.다음}</span></button>`}
     <div class="칸 배경음칸${s.배경음 ? '' : ' 꺼짐'}"><div class="칸머리"><span>배경음</span>${스위치('켜기', s.배경음, '배경음', 'data-k="배경음"')}</div>
       <div class="흐리게">${나눔('배경음모드', [['자동', '배경음 자동'], ['직접', '직접 적기']], s.배경음모드 === '직접' ? '직접' : '자동')}</div>
       <div class="펼침 흐리게${s.배경음모드 === '직접' ? ' 열림' : ''}"><div><textarea class="글상자" ${글속성} data-설정="배경음요청" rows="1" placeholder="잔잔한 피아노, 카페 느낌">${esc(s.배경음요청 || '')}</textarea></div></div></div>
     <div class="줄"><span style="display:flex;align-items:center">효과음${정보단추('효과음')}</span>${스위치('켜기', s.효과음, '효과음', 'data-k="효과음"')}</div>
-    ${손글씨 ? '' : `<div class="줄"><span style="display:flex;align-items:center">화면 효과${정보단추('효과')}</span>${스위치('켜기', s.효과, '화면 효과', 'data-k="효과"')}</div>
-    <div class="줄"><span style="display:flex;align-items:center">원래 소리${정보단추('원래소리')}</span>${스위치('켜기', s.원래소리켬, '원래 소리', 'data-k="원래소리켬"')}</div>`}
+    ${손글씨 ? '' : `<div class="줄"><span style="display:flex;align-items:center">원래 소리${정보단추('원래소리')}</span>${스위치('켜기', s.원래소리켬, '원래 소리', 'data-k="원래소리켬"')}</div>`}
     ${광고 ? `<div class="칸 광고칸${s.제휴광고 ? '' : ' 꺼짐'}"><div class="칸머리"><span style="display:flex;align-items:center">광고 표시${정보단추('광고')}</span>${스위치('켜기', s.제휴광고, '광고 표시', 'data-k="제휴광고"')}</div>
       <div class="펼침${s.제휴광고 ? ' 열림' : ''}"><div><div style="margin-top:12px">${나눔('제휴종류', [['쿠팡', '쿠팡 파트너스'], ['기타', '다른 제휴']], s.제휴종류 === '기타' ? '기타' : '쿠팡')}</div></div></div></div>` : ''}
   </div>
@@ -1145,64 +1182,70 @@ function 새폼(카테고리, 편집 = null) {
 // 자막 크기는 px(영상 기준) 대신 스타일 기본 크기에 견준 말로(2026-11-28 검수: '흰글씨 · 64'의 64는 뜻을 알 수 없음)
 function 크기퍼(크기, 기본) { return Math.round(100 * 크기 / Math.max(1, 기본 || 크기)); }
 function 크기말(퍼) { return 퍼 < 88 ? '작게' : 퍼 <= 114 ? '보통' : 퍼 <= 140 ? '크게' : '아주 크게'; }
-function 자막요약글(s) { const 퍼 = 크기퍼(s.자막크기, 스타일(s.자막).크기); return `${s.스타일묶음 ? 묶음이름(s.스타일묶음) : 자막이름(s.자막)}${s.자막줄 === '두줄' ? ' · 두 줄' : s.자막줄 === '문장' ? ' · 한 문장' : ''} · ${크기말(퍼)}`; }
+function 자막요약글(s) { const 퍼 = 크기퍼(s.자막크기, 스타일(s.자막).크기); return `${자막이름(s.자막)}${s.자막줄 === '두줄' ? ' · 두 줄' : s.자막줄 === '문장' ? ' · 한 문장' : ''} · ${크기말(퍼)}`; }
 function 제목요약글(s) {
   const t = s.제목글씨; if (!t) return '기본';
   if (t.방식 === '끔') return '끔';
   const 테 = t.테마 ? 테마이름(t.테마) : '';
   if (t.방식 === '직접') return 제목줄글(t.줄).join(' ') || '직접 입력';
-  if (s.스타일묶음) return '자동 · ' + 묶음이름(s.스타일묶음);
   return '자동' + (테 ? ' · ' + 테 : '');
 }
 const 테마이름표 = { 마트하울: '마트', 큰제목: '큰 제목', 감성손글씨: '감성 손글씨', 맛집손글씨: '맛집 손글씨', 깔끔: '깔끔' };
 function 테마이름(n) { return 테마이름표[n] || n; }
-// 영상 스타일 = 자막·제목·컷 빠르기·썸네일을 한 번에 정하는 단 하나의 자리(2026-12-08 저녁 사용자: 영상 스타일과 자막 고르기가 겹쳐 헷갈림 → 하나로).
-// 스타일을 고르면 그 스타일의 자막·제목이 그대로 쓰이고, '자막 다듬기'·'제목 다듬기'에서는 크기·높이·색만 바꾼다.
-// 자막 모양·제목 테마를 하나하나 고르고 싶으면 '직접 고르기'(= 예전 기본, 스타일묶음 '').
+// 컷 편집 스타일(2026-12-08 밤 사용자: '영상 스타일'은 컷이 넘어가는 영상 자체 스타일만. 자막·제목은 각 화면에서 따로).
+// 컷 빠르기(엔진 스타일묶음.컷속도표: 빠르게 1.4초 · 보통 2.6초 · 길게 5초) × 화면 움직임(효과: 켜면 당기기·밀기·확 당기는 줌, 끄면 살짝 확대만)
+const 컷스타일들 = [
+  { 이름: '빠른 컷', 설명: '1~2초마다 딱딱 끊어 넘겨요 · 움직임은 살짝', 속: '빠르게', 효과: false },
+  { 이름: '다이내믹 컷', 설명: '1~2초마다 · 확 당기는 줌으로 톡톡 넘겨요', 속: '빠르게', 효과: true },
+  { 이름: '깔끔한 컷', 설명: '2~3초마다 · 살짝 확대만, 깔끔하게', 속: '보통', 효과: false },
+  { 이름: '리듬 컷', 설명: '2~3초마다 · 당기고 밀며 리듬감 있게', 속: '보통', 효과: true },
+  { 이름: '롱테이크', 설명: '4~6초 길게 · 움직임 없이 차분하게', 속: '길게', 효과: false },
+  { 이름: '잔잔한 컷', 설명: '4~6초 길게 · 천천히 움직이며 여유 있게', 속: '길게', 효과: true },
+];
+const 컷초 = { 빠르게: 1.4, 보통: 2.6, 길게: 5.0 };
+function 지금컷(s) { const 속 = 컷초[s.컷속도] ? s.컷속도 : '보통', 효 = s.효과 !== false; return 컷스타일들.find(x => x.속 === 속 && x.효과 === 효) || 컷스타일들[3]; }
+// 예전 '영상 스타일 묶음'(2026-12-08 낮)으로 만든 작업을 고칠 때: 묶음 값을 직접 값으로 풀어 둔다
 function 묶음찾기(k) { return ((앱.설정표 || {}).묶음 || []).find(x => x.열쇠 === k); }
-function 묶음이름(k) { const 묶 = 묶음찾기(k); return 묶 ? 묶.이름 : '직접 고르기'; }
 const 자막이름표 = { 마트하울: '마트', 맛집흰글씨: '맛집 흰 글씨', 먹방박스: '먹방 박스', 감성박스: '감성 박스', 감성명조: '감성 명조' };
 function 자막이름(n) { return 자막이름표[n] || n; }
-function 묶음고르기글(폼) {
-  const 목 = ((앱.설정표 || {}).묶음 || []).filter(x => x.카테고리 === 폼.카테고리);
-  if (!목.length) return '';
-  const 지금 = 폼.설정.스타일묶음 || '';
-  const 칸 = (k, 이름, 설명) => `<button class="묶음카드" data-act="묶음고름" data-k="${esc(k)}" aria-pressed="${지금 === k}"><span class="화면틀 미리틀" data-k="${esc(k)}"><img class="바탕" alt=""></span><b>${esc(이름)}</b><small>${esc(설명)}</small></button>`;
-  const 카드 = 목.map(x => 칸(x.열쇠, x.이름, x.설명)).join('') + 칸('', '직접 고르기', '자막·제목 모양을 하나하나 직접 골라요');
-  return `<div class="묶음"><div class="머리">영상 스타일${정보단추('묶음')}</div>${정보창('묶음', '자막·제목·컷 빠르기·썸네일을 한 번에 정해요. 고른 스타일의 자막과 제목이 그대로 영상에 들어가고, 아래 \'자막 다듬기\'·\'제목 다듬기\'에서 크기·높이·색만 바꿀 수 있어요. 자막 모양을 하나하나 고르려면 \'직접 고르기\'를 누르세요.')}<div class="묶음카드들" id="묶음카드들">${카드}</div>
-    <div class="판 다듬기판">
-      <button class="줄" data-act="자막"><span>${지금 ? '자막 다듬기' : '자막 고르기'}</span><span class="값"><span id="자막요약">${esc(자막요약글(폼.설정))}</span>${아이콘.다음}</span></button>
-      <button class="줄" data-act="제목열기"><span>${지금 ? '제목 다듬기' : '제목 고르기'}</span><span class="값"><span id="제목요약">${esc(제목요약글(폼.설정))}</span>${아이콘.다음}</span></button>
-    </div></div>`;
+function 컷사진들() {
+  const 폼 = 앱.폼, 내것 = 폼.자료.filter(x => x.상태 !== '취소' && x.상태 !== '오류').map(x => x.썸url || (!x.영상 && x.url) || (x.서버썸 && 주소(x.서버썸))).filter(Boolean);
+  if (내것.length >= 2) return 내것.slice(0, 8);
+  const 수 = { 쇼핑: 4, 맛집: 3, 브이로그: 3 }[폼.c.이름];
+  return 수 ? Array.from({ length: 수 }, (_, i) => `샘플_${폼.c.이름}_${i + 1}.jpg`) : ['샘플_쇼핑_1.jpg', '샘플_맛집_2.jpg', '샘플_브이로그_2.jpg', '샘플_쇼핑_3.jpg'];
 }
-// 카드마다 그 스타일로 만든 영상의 첫 화면(제목 + 자막)을 실제 비율 그대로 그린다. 고른 카드는 다듬은 값까지 반영
-function 묶음미리값(k) {
-  const 폼 = 앱.폼, s = 폼.설정;
-  if ((s.스타일묶음 || '') === k) return s;
-  const 묶 = 묶음찾기(k);
-  return Object.assign({ 자막줄: '한줄' }, JSON.parse(JSON.stringify(폼.c.기본원래 || {})), 묶 ? JSON.parse(JSON.stringify(묶.설정)) : {});
-}
-function 묶음미리그리기(el) {
-  const 폼 = 앱.폼; if (!폼) return;
-  const 첫 = 폼.자료.find(x => !x.영상 && x.url && x.상태 !== '오류') || 폼.자료.find(x => x.썸url);
-  const 바탕 = 첫 ? (첫.썸url || 첫.url) : (폼.자료[0] && 폼.자료[0].서버썸 ? 주소(폼.자료[0].서버썸) : '바탕_기본.jpg');
-  $$('.미리틀', el).forEach(틀 => {
-    const k = 틀.dataset.k, s = 묶음미리값(k), img = $('img.바탕', 틀);
-    if (img.dataset.src !== 바탕) { img.dataset.src = 바탕; img.onerror = () => { img.onerror = null; img.src = '바탕_기본.jpg'; }; img.src = 바탕; }
-    const 비 = 틀.clientWidth / 1080; if (!비) return;
-    let 자 = $('.자막', 틀); if (!자) { 자 = document.createElement('div'); 자.className = '자막'; 틀.appendChild(자); }
-    const 두 = s.자막줄 === '두줄', 문 = s.자막줄 === '문장', 예 = 미리두줄[폼.c.이름] || 미리두줄.쇼핑;
-    자막그리기(자, 스타일(s.자막), 두 || 문 ? 예[0] : (미리글[폼.c.이름] || '이 가격 실화예요?'), { px: s.자막크기, 비, 강조: [두 ? 예[1] : (미리강조[폼.c.이름] || '실화')], 두줄: 두, 꾸밈: 자막꾸밈(s) });
-    자.style.top = (s.자막위치 * 비) + 'px';
-    const t = s.제목글씨;                      // 없으면 예전 딸깍 제목(제목 카드 없음) → 그리지 않음
-    const st = 제목합치기(t || { 방식: '끔' });
-    st.줄 = !t ? [] : st.방식 === '직접' && (t.줄 || []).length ? t.줄 : 제목칠하기(제목예시[폼.c.이름] || 제목예시.쇼핑, st.테마);
-    const 제 = 제목그리기(틀, st);
-    // 영상에서는 제목이 먼저, 자막이 그다음. 둘이 겹치면 카드에서도 번갈아 보여 준다(자막이 가려 안 보이던 것)
-    const 겹침 = () => { const a = 제.getBoundingClientRect(), b = 자.getBoundingClientRect();
-      틀.classList.toggle('번갈아', 제.style.display !== 'none' && a.bottom > b.top && b.bottom > a.top); };
-    겹침(); setTimeout(겹침, 400);
-  });
+화면.컷 = () => {
+  const s = 앱.폼.설정, 지금 = 지금컷(s);
+  const 줄 = 컷스타일들.map(x => `<button class="줄 컷줄" data-act="컷고름" data-속="${x.속}" data-효과="${x.효과 ? 1 : 0}" aria-pressed="${x === 지금}">
+      <span class="글"><b>${esc(x.이름)}</b><small>${esc(x.설명)}</small></span><span class="표">${아이콘.체크}</span></button>`).join('');
+  return 막대('컷 편집 스타일', 앱.폼.c.이름) + `
+    <div class="무대띠"><div class="화면틀" id="컷무대"><img class="컷층" alt=""><img class="컷층" alt=""><span class="컷표" id="컷표"></span><i class="컷막대" id="컷막대"></i></div></div>
+    <div class="흐림" style="font-size:13px;margin-top:-14px">사진이 이 빠르기·움직임으로 넘어가요${앱.폼.자료.length >= 2 ? '' : ' (사진을 넣으면 내 사진으로 보여요)'}</div>
+    <div class="판">${줄}</div>
+    <div class="설명글" style="padding:0 6px">자막 모양·제목은 만들기 화면의 '자막'·'제목'에서 따로 골라요.</div>
+    <div class="아래바"><button class="단추" data-act="뒤로">완료</button></div>`;
+};
+후처리.컷 = v => { 컷재생(v); };
+function 컷재생(v) {
+  clearTimeout(v.컷타이머);
+  const 무대 = $('#컷무대', v.el); if (!무대) return;
+  const 층 = $$('.컷층', 무대), 표 = $('#컷표', 무대), 막 = $('#컷막대', 무대), 사진 = 컷사진들();
+  사진.forEach(u => { const i = new Image(); i.src = u; });            // 미리 받아 두기(넘어갈 때 깜박이지 않게)
+  let n = 0;
+  const 다음 = () => {
+    if (!무대.isConnected || 지금() !== v) return;
+    const st = 지금컷(앱.폼.설정), 초 = 컷초[st.속], 위 = 층[n % 2], 아래 = 층[(n + 1) % 2];
+    const 움 = st.효과 ? ['컷당김', '컷밀기', '컷올림', '컷줌'][n % 4] : '컷살짝';
+    위.src = 사진[n % 사진.length];
+    위.style.animation = 'none'; void 위.offsetWidth;
+    위.style.animation = `${움} ${초}s ${움 === '컷줌' ? 'cubic-bezier(.2,.9,.3,1)' : 'linear'} both`;
+    위.classList.add('보임'); 아래.classList.remove('보임');
+    표.textContent = `컷 ${n % 사진.length + 1} · ${초}초`;
+    막.style.animation = 'none'; void 막.offsetWidth; 막.style.animation = `컷진행 ${초}s linear both`;
+    n++;
+    v.컷타이머 = setTimeout(다음, 초 * 1000);
+  };
+  다음();
 }
 function 폼내용있음(폼) {
   return !!폼 && (폼.자료.some(x => x.상태 !== '취소') || Object.values(폼.글).some(x => String(x || '').trim()) || (폼.설명 || '').trim() || 폼.링크.some(x => (x || '').trim()));
@@ -1223,9 +1266,6 @@ function 변환상태() {
 }
 후처리.만들기 = v => {
   $$('textarea.글상자', v.el).forEach(t => 늘이기(t, true));
-  묶음미리그리기(v.el);
-  const 고른 = $('.묶음카드[aria-pressed=true]', v.el), 줄 = $('#묶음카드들', v.el);   // 처음 열 때 고른 카드가 보이게
-  if (고른 && 줄 && !v.카드맞춤) { v.카드맞춤 = true; 줄.scrollLeft = Math.max(0, 고른.offsetLeft - 줄.offsetLeft - 16); }
   올림판새로();
   if (앱.폼 && 앱.폼.편집) return;
   api('me').then(나 => {
@@ -1439,14 +1479,11 @@ function 듣기칠() {          // 재생 표시만 바꾼다(목록을 다시 �
 /* ── 자막(스타일·크기·높이 — 손가락을 따라 바로 바뀜) ── */
 화면.자막 = () => {
   const s = 앱.폼.설정;
-  const 묶 = s.스타일묶음 || '';
   const 스 = (앱.설정표.스타일 || []).map(x => `<button class="스타일칸" data-act="스타일" data-n="${esc(x.이름)}" aria-pressed="${s.자막 === x.이름}">
       <img src="${esc(주소(x.미리보기))}" alt="${esc(자막이름(x.이름))}"><span>${esc(자막이름(x.이름))}</span></button>`).join('');
-  const 안내 = 묶 ? `<div class="판"><div class="스타일안내"><div class="글"><b>${esc(묶음이름(묶))}</b> 스타일 자막이에요.<br>크기·높이·색만 바꿔요.</div><button class="칩" data-act="뒤로">스타일 바꾸기</button></div></div>` : '';
-  return 막대(묶 ? '자막 다듬기' : '자막 고르기', 앱.폼.c.이름) + `
+  return 막대('자막', 앱.폼.c.이름) + `
     <div class="무대띠"><div class="화면틀" id="자막무대"><img class="바탕" id="자막바탕" alt=""><div class="안내선"></div><div class="자막" id="자막글"></div></div></div>
     <div class="흐림" style="font-size:13px;margin-top:-14px">자막을 위아래로 끌어도 높이가 바뀌어요</div>
-    ${안내}
     <div class="판">
       <div class="칸"><span style="font-size:17px;display:flex;align-items:center">줄 수${정보단추('자막줄')}</span>${나눔('자막줄', [['한줄', '한 줄'], ['두줄', '두 줄'], ['문장', '한 문장']], ['두줄', '문장'].includes(s.자막줄) ? s.자막줄 : '한줄')}
         ${정보창('자막줄', '한 줄: 말에 맞춰 짧게 한 줄씩 바뀌어요. 두 줄: 문장 하나를 위 작은 줄 + 아래 큰 줄로(핵심 단어 노란 상자). 한 문장: 문장 하나를 한 줄로 문장 내내 보여 줘요(먹방·브이로그 상자 자막).')}</div>
@@ -1462,7 +1499,7 @@ function 듣기칠() {          // 재생 표시만 바꾼다(목록을 다시 �
       <div class="칸"><span style="font-size:17px">테두리 색</span><div class="색들 작게">${자막색글('자막테두리색', s.자막테두리색)}</div></div>
       <button class="줄" data-act="자막색원래"><span style="color:var(--blue)">스타일 색으로 되돌리기</span></button>
     </div></div>
-    ${묶 ? '' : `<div class="묶음"><div class="머리">자막 모양</div><div class="스타일판">${스}</div></div>`}`;
+    <div class="묶음"><div class="머리">자막 모양</div><div class="스타일판">${스}</div></div>`;
 };
 function 자막색글(k, 지금값) { return 색표.map(([c, 이름]) => `<button class="색${c ? '' : ' 기본'}" style="${c ? 'background:' + c : ''}" data-act="자막꾸밈색" data-k="${k}" data-c="${c}" aria-pressed="${(지금값 || '') === c}" aria-label="${이름}"></button>`).join(''); }
 function 스타일테두리(이름) { const 테 = 스타일(이름).테두리; return 테 ? Math.round(테[1]) : 0; }
@@ -1509,7 +1546,8 @@ function 끌기붙이기(무대, 글, 바꿈) {           // 무대 위 자막�
 
 /* ── 제목(2026-12-08: 자동·직접 쓰기, 단어마다 글자색·테두리색, 테마, 굵기·크기, 로고, 내 스타일) ── */
 // v.대상 = '폼'(만들기) | '편집'(자막 고치기). v.t = 저장되는 제목글씨(사용자가 바꾼 값만, 나머지는 테마 값)
-const 움직임이름 = { 팝: '톡 튀어나오기', 줌인: '확 다가오기', 나타남: '스르륵', 쓰기: '써지듯', 없음: '움직임 없음' };
+const 움직임이름 = { 팝: '톡 튀어나오기', 줌인: '확 다가오기', 나타남: '스르륵', 서서히: '천천히 나타나기', 날아오기: '옆에서 날아오기', 올라오기: '아래서 올라오기', 떨어지기: '위에서 떨어지기', 쓰기: '써지듯', 없음: '움직임 없음' };
+const 움직임들목 = ['팝', '줌인', '나타남', '서서히', '날아오기', '올라오기', '떨어지기', '쓰기'];
 function 단어나누기(글) { const w = String(글 || '').trim().split(/\s+/).filter(Boolean); return w.map((x, j) => j < w.length - 1 ? x + ' ' : x); }
 function 조각펼치기(z) {              // [{글:'앞 단어들 ',..},{글:'끝'}] → 단어마다 한 칸(색은 그 조각 색)
   const out = []; (z || []).forEach(c => String(c.글 || '').trim().split(/\s+/).filter(Boolean).forEach(w => out.push({ 글: w, 색: c.색 || '#FFFFFF', 테: c.테 || '#111111' }))); return out;
@@ -1575,10 +1613,8 @@ function 제목열기(대상) {
   const 얇 = `<svg width="22" height="22" viewBox="0 0 22 22"><rect x="3" y="10" width="16" height="2" rx="1" fill="currentColor"/></svg>`, 굵 = `<svg width="22" height="22" viewBox="0 0 22 22"><rect x="3" y="7.5" width="16" height="7" rx="3.5" fill="currentColor"/></svg>`;
   const 줄칸 = v.줄글.map((글, i) => 줄입력글(v, i)).join('');
   const 내것 = 앱.프리셋.filter(p => p.카테고리 === '제목');
-  const 묶 = v.대상 === '폼' ? (앱.폼.설정.스타일묶음 || '') : '';
-  const 묶안내 = 묶 ? `<div class="판"><div class="스타일안내"><div class="글"><b>${esc(묶음이름(묶))}</b> 스타일 제목이에요.<br>글·크기·높이·색만 바꿔요.</div><button class="칩" data-act="뒤로">스타일 바꾸기</button></div></div>` : '';
-  return 막대(v.대상 === '폼' ? (묶 ? '제목 다듬기' : '제목 고르기') : '제목', v.대상 === '폼' ? 앱.폼.c.이름 : '자막 고치기') + `
-    <div class="무대띠"><div class="화면틀" id="제목무대"><img class="바탕" id="제목바탕" alt=""><div class="안내선"></div></div></div>
+  return 막대('제목', v.대상 === '폼' ? 앱.폼.c.이름 : '자막 고치기') + `
+    <div class="무대띠"><div class="화면틀" id="제목무대"><img class="바탕" id="제목바탕" alt=""><div class="안내선"></div><button class="다시보기" data-act="제목다시보기" aria-label="나타나는 모습 다시 보기">${아이콘.다시}다시 보기</button></div></div>
     <div class="흐림" style="font-size:13px;margin-top:-14px">제목을 위아래로 끌어도 높이가 바뀌어요</div>
     <div class="판"><div class="칸">${나눔('제목방식', [['자동', '자동으로'], ['직접', '직접 쓰기'], ['끔', '끄기']], st.방식)}
       <div class="설명글" id="제목방식글" style="margin-top:10px">${제목방식설명(st.방식)}</div></div></div>
@@ -1591,10 +1627,10 @@ function 제목열기(대상) {
       </div></div>
     </div></div>
     <div class="접이 묶음접이${st.방식 !== '끔' ? ' 열림' : ''}" id="설정칸"><div>
-      ${묶 ? 묶안내 : `<div class="묶음"><div class="머리">내 제목 스타일</div><div class="칩들" id="내제목들">${내제목글(내것)}</div></div>
-      <div class="묶음"><div class="머리">테마</div><div class="테마칸들">${테마들}</div></div>`}
+      <div class="묶음"><div class="머리">테마</div><div class="테마칸들">${테마들}</div></div>
+      <div class="묶음"><div class="머리">나타날 때<span class="오른" style="font-size:13px;font-weight:500">누르면 미리보기에서 움직여요</span></div><div class="칩띠" id="움직임띠">${움직임들}</div></div>
       <div class="묶음"><div class="머리">글씨</div><div class="판">
-        ${묶 ? '' : `<div class="칸"><div class="칩띠" id="글꼴띠">${글꼴들목}</div></div>`}
+        <div class="칸"><div class="칩띠" id="글꼴띠">${글꼴들목}</div></div>
         ${밀칸('크기', '크기', st.크기, 60, 220, 1, 아이콘.작은글, 아이콘.큰글)}
         ${밀칸('테두리', '테두리 굵기', st.테두리, 0, 20, .5, 얇, 굵)}
         ${밀칸('굵게', '글자 두께', st.굵게, 0, 12, .5, 얇, 굵)}
@@ -1610,7 +1646,7 @@ function 제목열기(대상) {
           <div class="칸"><div class="로고줄" id="로고줄">${로고줄글(v)}</div></div>
         </div></div>` : ''}
       </div></div>
-      <div class="묶음"><div class="머리">나타날 때</div><div class="칩띠" id="움직임띠">${움직임들}</div></div>
+      <div class="묶음"><div class="머리">내 제목 스타일</div><div class="칩들" id="내제목들">${내제목글(내것)}</div></div>
       <div class="판"><button class="줄" data-act="제목더"><span>더 세밀하게</span><span class="값"><span id="더글">${v.더 ? '접기' : '진하기·글자 폭·줄 간격·시간'}</span>${아이콘.다음}</span></button>
         <div class="접이${v.더 ? ' 열림' : ''}" id="더칸"><div>
           ${밀칸('투명', '글자 진하기', st.투명, 20, 100, 1, 작점, 큰점)}
@@ -1744,7 +1780,7 @@ function 로고사진(v) {
   무대.addEventListener('pointerdown', e => {
     const b = e.target.closest('.제블록'); if (!b) return;
     e.preventDefault(); try { 무대.setPointerCapture(e.pointerId); } catch (_) {}
-    끌 = { y0: e.clientY, 값0: 제목합치기(v.t).y }; b.classList.add('끌림'); b.classList.remove('팝', '줌인', '나타남', '쓰기'); 선.classList.add('켬');
+    끌 = { y0: e.clientY, 값0: 제목합치기(v.t).y }; b.classList.add('끌림'); b.classList.remove(...움직임들목); 선.classList.add('켬');
   });
   무대.addEventListener('pointermove', e => {
     if (!끌) return;
@@ -2356,17 +2392,11 @@ async function 저장하기(t, 종류, 형식) {
 
 Object.assign(행동, {
   제목열기: () => 제목열기('폼'),
-  묶음고름: t => {
-    const 폼 = 앱.폼, s = 폼.설정, k = t.dataset.k, 묶 = ((앱.설정표.묶음 || []).find(x => x.열쇠 === k) || {}).설정;
-    새스타일키.forEach(x => delete s[x]);
-    if (묶) Object.assign(s, JSON.parse(JSON.stringify(묶)), { 스타일묶음: k });
-    else Object.assign(s, JSON.parse(JSON.stringify(폼.c.기본원래 || {})), { 스타일묶음: '' });
-    폼.프리셋 = null;
-    const el = 지금().el;
-    $$('.묶음카드', el).forEach(b => b.setAttribute('aria-pressed', b === t));
-    const 자 = $('#자막요약', el); if (자) { 자.textContent = 자막요약글(s); 자.closest('.줄').firstElementChild.textContent = k ? '자막 다듬기' : '자막 고르기'; }
-    const 제 = $('#제목요약', el); if (제) { 제.textContent = 제목요약글(s); 제.closest('.줄').firstElementChild.textContent = k ? '제목 다듬기' : '제목 고르기'; }
-    묶음미리그리기(el);
+  컷열기: () => 가기('컷'),
+  컷고름: t => {
+    const s = 앱.폼.설정, v = 지금(); s.컷속도 = t.dataset.속; s.효과 = t.dataset.효과 === '1'; 앱.폼.프리셋 = null;
+    $$('.컷줄', v.el).forEach(b => b.setAttribute('aria-pressed', b === t));
+    컷재생(v);
   },
   제목방식: t => {
     const v = 지금(), 전 = v.t.방식 || '자동', 새 = t.dataset.v; v.t.방식 = 새; 나눔칠(t);
@@ -2419,6 +2449,7 @@ Object.assign(행동, {
     글꼴불러오기(t.dataset.n).then(() => 제목미리(v));
   },
   제목정렬: t => { const v = 지금(); v.t.정렬 = t.dataset.v; 나눔칠(t); 제목저장(v); const b = $('#제목무대 .제블록', v.el); if (b) b.classList.add('부드럽게'); 제목미리(v); setTimeout(() => b && b.classList.remove('부드럽게'), 460); },
+  제목다시보기: () => 제목미리(지금(), true),
   제목움직임: t => { const v = 지금(); v.t.움직임 = t.dataset.n; 제목저장(v); $$('[data-act="제목움직임"]', v.el).forEach(b => b.setAttribute('aria-pressed', b === t)); 제목미리(v, true); },
   제목로고: t => {
     const v = 지금(), 켬 = !제목합치기(v.t).로고; v.t.로고 = 켬; 제목저장(v);
