@@ -555,7 +555,7 @@ body.시트열림 #토스트{bottom:auto;top:calc(env(safe-area-inset-top) + 58p
 <script>
 'use strict';
 /* ════════════════ 기본 ════════════════ */
-const 화면버전 = '2026-12-11-설교3';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
+const 화면버전 = '2026-12-11-남의완성본';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
 const 고정페이지 = location.hostname.endsWith('github.io');
 const 안전주소 = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/;
 let API = 고정페이지 ? '' : location.origin;
@@ -1075,18 +1075,23 @@ function 손님막힘글(나) {
 }
 function 작업목록글() {
   // 2026-11-28 검수: '만드는 중'에 실패·멈춤이 섞여 있던 것 → '확인이 필요해요' 묶음으로
-  const 도는 = 앱.작업들.filter(j => ['running', 'queued', 'waiting', 'uploading'].includes(j.상태));
-  const 확인 = 앱.작업들.filter(j => ['stopped', 'failed'].includes(j.상태));
-  const 끝 = 앱.작업들.filter(j => ['review', 'done'].includes(j.상태));
-  if (!앱.작업들.length) return `<div class="묶음"><div class="머리">내 작업</div><div class="판"><div class="빈">아직 만든 영상이 없어요<br>위에서 카테고리를 골라 시작해 보세요</div></div></div>`;
+  // 2026-12-11 주인(관리자)만: 다른 사람의 완성본(만든이 있음)은 따로 묶어서 보기만
+  const 내것 = 앱.작업들.filter(j => !j.만든이), 남 = 앱.작업들.filter(j => j.만든이);
+  const 도는 = 내것.filter(j => ['running', 'queued', 'waiting', 'uploading'].includes(j.상태));
+  const 확인 = 내것.filter(j => ['stopped', 'failed'].includes(j.상태));
+  const 끝 = 내것.filter(j => ['review', 'done'].includes(j.상태));
+  const 남글 = 남.length ? `<div class="묶음"><div class="머리">다른 사람이 만든 완성본</div><div class="판">${남.map(작업줄).join('')}</div></div>` : '';
+  if (!내것.length) return `<div class="묶음"><div class="머리">내 작업</div><div class="판"><div class="빈">아직 만든 영상이 없어요<br>위에서 카테고리를 골라 시작해 보세요</div></div></div>` + 남글;
   let h = '';
   if (도는.length) h += `<div class="묶음"><div class="머리">만드는 중<span class="오른">왼쪽으로 밀면 멈추기·삭제</span></div><div class="판">${도는.map(작업줄).join('')}</div></div>`;
   if (확인.length) h += `<div class="묶음"><div class="머리">확인이 필요해요<span class="오른">눌러서 다시 시작·삭제</span></div><div class="판">${확인.map(작업줄).join('')}</div></div>`;
   if (끝.length) h += `<div class="묶음"><div class="머리">완성·검수</div><div class="판">${끝.map(작업줄).join('')}</div></div>`;
-  return h;
+  return h + 남글;
 }
 function 차례글(n) { return n === 1 ? '다음 차례' : n ? n + '번째' : '차례'; }
 function 작업줄(j) {
+  if (j.만든이) return `<div class="행" data-id="${j.id}"><button class="행앞" data-act="작업열기" data-id="${j.id}">${썸틀(j)}
+    <span class="글"><b>${esc(j.제목)}</b><small>${esc(줄아래글(j))}</small></span><span class="알약 검">${esc(j.만든이)}</span></button></div>`;
   let 오른;
   if (j.상태 === 'review') 오른 = '<span class="알약 검">검수</span>';
   else if (j.상태 === 'done') 오른 = '<span class="알약 초">완성</span>';
@@ -1103,6 +1108,7 @@ function 작업줄(j) {
     <span class="글"><b>${esc(j.제목)}</b><small>${esc(아래)}</small></span>${오른}</button></div>`;
 }
 function 줄아래글(j) {
+  if (j.만든이) return j.만든이 + ' · ' + j.카테고리 + ' · ' + 날짜글(j.바뀐 || j.만든);
   return j.상태 === 'running' ? `${j.표시} · ${j.진행}%` : j.상태 === 'uploading' ? `사진·영상 올리는 중 · ${j.진행}%` : ['waiting', 'failed'].includes(j.상태) ? j.표시 : (j.카테고리 + ' · ' + 날짜글(j.만든));
 }
 function 썸틀(j) {                 // 썸네일이 없거나 못 불러오면 카테고리 색 상징이 보임
@@ -1120,6 +1126,7 @@ function 날짜글(iso) {
   const 닫기 = 앞 => { if (앞) { 앞.style.transform = ''; 앞.dataset.열림 = ''; } };
   document.addEventListener('touchstart', e => {
     const 앞 = e.target.closest('.행앞');
+    if (앞 && !앞.parentElement.querySelector('.행뒤')) return;     // 다른 사람 완성본은 밀어서 삭제 없음
     if (!앞) { if (열린 && !e.target.closest('.행뒤')) { 닫기(열린); 열린 = null; } return; }
     if (열린 && 열린 !== 앞) { 닫기(열린); 열린 = null; }
     const t = e.touches[0];
@@ -1916,6 +1923,7 @@ function 로고사진(v) {
   if (!j) return 막대('', '홈') + '<div class="전체말"><div class="돌이"></div></div>';
   if (j.설교 && ['review', 'done'].includes(j.상태)) return 설교후보화면(v, j);
   if (j.상태 === 'review') return 검수화면(j);
+  if (j.만든이) return 남완성화면(j);
   if (j.상태 === 'done') return 완성화면(j);
   return 진행화면(j);
 };
@@ -1974,6 +1982,15 @@ function 완성화면(j) {
     <div class="판">${줄('제목', u.제목 || '', '제목')}${줄('설명', u.설명 || '', '설명')}${줄('태그', (u.태그 || []).join(', '), '태그')}${u.고정댓글 ? 줄('고정 댓글', u.고정댓글, '고정댓글') : ''}</div>
     ${말빠르기줄(j)}
     <div class="${자막고치기단추(j) ? '둘' : ''}">${자막고치기단추(j) ? '<button class="보조 작게" data-act="자막편집">자막 고치기</button>' : ''}<button class="보조 작게" data-act="설정고치기">설정 바꾸기</button></div>`;
+}
+// 2026-12-11 주인이 보는 다른 사람의 완성본: 보기·저장·복사만(삭제·고치기 없음)
+function 남완성화면(j) {
+  const u = j.업로드 || {};
+  const 줄 = (이름, 글, k) => `<div class="복사줄"><div class="글"><small>${이름}</small><span>${esc(글)}</span></div><button class="복사단추" data-act="복사" data-k="${k}" aria-label="${이름} 복사">${아이콘.복사}</button></div>`;
+  return 막대(j.만든이 + '님의 완성본', '홈') + `<div class="영상틀 맞춤" style="height:min(44dvh,500px)"><video src="${esc(주소(j.결과.고화질 || j.결과.저화질))}" controls playsinline preload="metadata" poster="${esc(주소(j.결과.썸네일 || j.썸))}"></video></div>
+    <div class="둘"><button class="단추" style="height:52px;font-size:16px;border-radius:16px" data-act="영상저장">영상 저장</button><button class="보조" data-act="썸네일저장">썸네일 저장</button></div>
+    <div class="판"><div class="복사줄"><div class="글"><small>만든 사람</small><span>${esc(j.만든이)} · ${esc(j.카테고리)} · ${esc(날짜글(j.바뀐 || j.만든))}</span></div></div>
+    ${줄('제목', u.제목 || '', '제목')}${줄('설명', u.설명 || '', '설명')}${줄('태그', (u.태그 || []).join(', '), '태그')}${u.고정댓글 ? 줄('고정 댓글', u.고정댓글, '고정댓글') : ''}</div>`;
 }
 function 올림줄글(j) {
   const o = j.올림; if (!o) return '';
