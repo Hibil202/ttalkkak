@@ -555,7 +555,7 @@ body.시트열림 #토스트{bottom:auto;top:calc(env(safe-area-inset-top) + 58p
 <script>
 'use strict';
 /* ════════════════ 기본 ════════════════ */
-const 화면버전 = '2026-12-11-설교1';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
+const 화면버전 = '2026-12-11-설교2';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
 const 고정페이지 = location.hostname.endsWith('github.io');
 const 안전주소 = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/;
 let API = 고정페이지 ? '' : location.origin;
@@ -1251,12 +1251,13 @@ function 설교후보화면(v, j) {
   const 카드 = 설.후보.map(c => {
     const 고름 = v.설교고름.has(c.id), 만든 = !!c.자식;
     const 머리 = `${esc(c.대상)} ${c.순위}위` + (c.점수 != null ? ` · ${c.점수}점` : '') + (c.시작초 != null ? ` · ${초글(c.시작초)}~${초글(c.끝초)}` : '') + ` · 약 ${Math.round(c.길이초 || 0)}초`;
-    const 글 = 원고 ? (c.문장글 || []).map(x => `<p style="margin:4px 0">${esc(x)}</p>`).join('') : `<p style="margin:4px 0;color:var(--sub)">“${esc(c.첫문장 || '')}…”</p>`;
+    const 미리 = (c.문장글 || []).join(' ').replace(/[“”"]/g, ''), 짧게 = 미리.length > 90 ? 미리.slice(0, 90) + '…' : 미리;
+    const 글 = 원고 ? (c.문장글 || []).map(x => `<p style="margin:4px 0">${esc(x)}</p>`).join('') : `<p style="margin:4px 0;color:var(--sub)">${esc(짧게 || c.첫문장 || '')}</p>`;
     return `<div class="판" style="padding:14px 16px;margin-bottom:12px;${고름 ? 'outline:2px solid var(--blue)' : ''}">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
         <small style="color:var(--sub)">${머리}</small>
-        ${만든 ? `<button class="보조 작게" data-act="작업열기" data-id="${esc(c.자식)}">영상 보기</button>`
-               : `<button class="보조 작게" data-act="설교고름" data-id="${esc(c.id)}" aria-pressed="${고름}">${고름 ? '✓ 고름' : '고르기'}</button>`}
+        ${만든 ? `<button class="보조 작게" style="flex:none;width:auto;padding:0 16px" data-act="작업열기" data-id="${esc(c.자식)}">영상 보기</button>`
+               : `<button class="${고름 ? '단추' : '보조'} 작게" style="flex:none;width:auto;height:40px;padding:0 16px;font-size:15px;border-radius:12px" data-act="설교고름" data-id="${esc(c.id)}" aria-pressed="${고름}">${고름 ? '✓ 고름' : '고르기'}</button>`}
       </div>
       <b style="display:block;font-size:17px;margin:8px 0 4px">${esc((c.제목후보 || [])[0] || '')}</b>
       ${c.대목 ? `<small style="color:var(--sub)">${esc(c.대목)}</small>` : ''}
