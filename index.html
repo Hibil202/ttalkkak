@@ -555,7 +555,7 @@ body.시트열림 #토스트{bottom:auto;top:calc(env(safe-area-inset-top) + 58p
 <script>
 'use strict';
 /* ════════════════ 기본 ════════════════ */
-const 화면버전 = '2026-12-11-설교2';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
+const 화면버전 = '2026-12-11-설교3';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
 const 고정페이지 = location.hostname.endsWith('github.io');
 const 안전주소 = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/;
 let API = 고정페이지 ? '' : location.origin;
@@ -2318,7 +2318,7 @@ const 행동 = {
   설교만들기: async t => {
     const v = 지금(), 고른 = [...(v.설교고름 || [])]; if (!고른.length) return;
     t.disabled = true;
-    await 작업명령('sermon-pick', { 고른, 설정: { 목소리원천: v.설교목소리 || '녹음', 그림방식: '글자' } });
+    await 작업명령('sermon-pick', { 고른, 설정: { 목소리원천: v.설교목소리 || '녹음', 그림방식: '자동' } });
     v.설교고름 = new Set(); 토스트(`${고른.length}개 영상을 만들기 시작했어요(홈에서 볼 수 있어요)`);
   },
   말빠르기: t => { 앱.폼.설정.말빠르기 = +t.dataset.v; 앱.폼.프리셋 = null; 나눔칠(t); },
