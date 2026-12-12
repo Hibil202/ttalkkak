@@ -677,7 +677,7 @@ body.시트열림 #토스트{bottom:auto;top:calc(env(safe-area-inset-top) + 58p
 <script>
 'use strict';
 /* ════════════════ 기본 ════════════════ */
-const 화면버전 = '2026-12-12-클립편집';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
+const 화면버전 = '2026-12-12-클립편집2';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
 const 고정페이지 = location.hostname.endsWith('github.io');
 const 안전주소 = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/;
 let API = 고정페이지 ? '' : location.origin;
@@ -2440,7 +2440,12 @@ function 무대고르기(v, 무엇) {       // 무엇: 0·1(영상 칸) | '사�
 }
 function 고른보이기(v, 몇초) {        // 재생 없이 고른 클립의 한 장면(몇초 = 원본 영상의 시각)
   const c = v.컷 && v.컷[v.고른]; if (!c || !v.el) return;
-  if (c.종류 === '영상') { const el = 영상걸기(v, $('#클립영상0', v.el), c.자료); el.pause(); 영상위치(el, 몇초 == null ? c.구간[0] : 몇초); 무대고르기(v, 0); }
+  if (c.종류 === '영상') {
+    const el = 영상걸기(v, $('#클립영상0', v.el), c.자료), t = 몇초 == null ? c.구간[0] : 몇초, 표 = v.깨움 = (v.깨움 || 0) + 1;
+    el.pause(); 영상위치(el, t); 무대고르기(v, 0);
+    // 아이폰 사파리는 한 번 재생하기 전엔 장면을 안 그릴 때가 있어 소리 없이 잠깐 틀었다 멈춘다
+    if (el.readyState < 2) el.play().then(() => { if (v.깨움 === 표 && !v.재생 && !v.구간재생) { el.pause(); 영상위치(el, t); } }).catch(() => {});
+  }
   else { $('#클립사진', v.el).src = 주소(클립자료(v, c.자료).그림); 무대고르기(v, '사진'); }
   const 말 = $('#클립말', v.el); if (말) 말.textContent = '';
   const 시 = $('#클립시간', v.el); if (시) 시.textContent = `${v.고른 + 1}번 클립`;
@@ -2574,8 +2579,9 @@ function 줄끌기(v, e, 줄) {
     줄들.forEach((r, k) => { if (r === 줄) return; const s = k > i0 && k <= 지금i ? -h : k < i0 && k >= 지금i ? h : 0; r.style.transform = s ? `translateY(${s}px)` : ''; });
   };
   const 자동굴림 = () => {        // 손가락이 화면 위(미리보기 아래)·아래 끝에 가면 저절로 굴린다
-    const 띠 = $('.무대띠', 쪽), 위끝 = (띠 ? 띠.getBoundingClientRect().bottom : 80) + 30, 아래끝 = window.innerHeight - 120;
-    const 속 = Y < 위끝 ? -Math.min(12, (위끝 - Y) / 4) : Y > 아래끝 ? Math.min(12, (Y - 아래끝) / 4) : 0;
+    // 잡자마자 굴러가지 않게: 그쪽으로 손가락을 움직였을 때만(아래는 아래 단추 바로 위부터)
+    const 띠 = $('.무대띠', 쪽), 바 = $('.아래바', 쪽), 위끝 = (띠 ? 띠.getBoundingClientRect().bottom : 80) + 24, 아래끝 = (바 ? 바.getBoundingClientRect().top : window.innerHeight) - 16;
+    const 속 = Y < 위끝 && Y < 시작Y - 12 ? -Math.min(12, (위끝 - Y) / 4 + 2) : Y > 아래끝 && Y > 시작Y + 12 ? Math.min(12, (Y - 아래끝) / 4 + 2) : 0;
     if (속) { 쪽.scrollTop += 속; 칠(); }
     굴림 = requestAnimationFrame(자동굴림);
   };
