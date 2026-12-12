@@ -409,7 +409,13 @@ input[type=range].밀기::-moz-range-thumb{width:28px;height:28px;border:none;bo
 .자막칩 span{font-size:15px;font-weight:500;max-width:174px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .자막칩.켬{background:var(--accent);color:#fff}
 .자막칩.켬 small{color:inherit;opacity:.6}
+.자막칩.켬 .점{background:#fff}
 .자막칩 .점{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--blue);margin-left:4px;vertical-align:1px}
+/* 2026-12-12 말 자막 글을 바꾸면 목소리도 새로 — 입력칸 아래 한 줄이 부드럽게 열림 */
+.말안내{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--blue);max-height:0;opacity:0;overflow:hidden;
+  transition:max-height .28s var(--ease),opacity .22s var(--ease),margin .28s var(--ease)}
+.말안내.보임{max-height:24px;opacity:1;margin-top:10px}
+.말안내 svg{width:15px;height:15px;flex-shrink:0}
 .색들{display:flex;gap:10px;flex-wrap:wrap}
 .색{width:34px;height:34px;border-radius:50%;border:none;padding:0;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.18);position:relative;transition:transform .15s var(--ease)}
 .색:active{transform:scale(.9)}
@@ -677,7 +683,7 @@ body.시트열림 #토스트{bottom:auto;top:calc(env(safe-area-inset-top) + 58p
 <script>
 'use strict';
 /* ════════════════ 기본 ════════════════ */
-const 화면버전 = '2026-12-12-클립편집2';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
+const 화면버전 = '2026-12-12-말고침';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
 const 고정페이지 = location.hostname.endsWith('github.io');
 const 안전주소 = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/;
 let API = 고정페이지 ? '' : location.origin;
@@ -723,6 +729,7 @@ const 아이콘 = {
   줄들: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14"/></svg>',
   빼기: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M10 11v6M14 11v6M6.5 7l.8 11.2A2 2 0 0 0 9.3 20h5.4a2 2 0 0 0 2-1.8L17.5 7M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2"/></svg>',
   큰재생: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>',
+  마이크: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
 };
 function 토스트(글) {
   const t = $('#토스트'); t.textContent = 글; t.classList.add('켬');
@@ -2249,7 +2256,8 @@ const 색표 = [['', '기본'], ['#FFFFFF', '흰색'], ['#FFD43B', '노랑'], ['
     <div class="무대띠"><div class="화면틀" id="편집무대"><img class="바탕" id="편집바탕" alt="" style="opacity:0"><span class="돌이 흰" id="편집돌이"></span><div class="안내선"></div><div class="자막 선택" id="편집글"></div></div></div>
     <div class="자막띠" id="자막띠">${칩}</div>
     <div class="판">
-      <div class="칸"><input class="입력" ${글속성} id="자막입력" value="${esc(x.글.replace(/\n/g, ' '))}" maxlength="40" enterkeyhint="done" aria-label="자막 글"></div>
+      <div class="칸"><input class="입력" ${글속성} id="자막입력" value="${esc(x.글.replace(/\n/g, ' '))}" maxlength="40" enterkeyhint="done" aria-label="자막 글">
+        <div class="말안내${말다시(d, x) ? ' 보임' : ''}" id="말안내">${아이콘.마이크}<span>목소리도 이 글로 새로 녹음해요</span></div></div>
       <div class="칸 밀칸"><div class="밀기머리"><span>크기</span><b id="값_편집크기">${크기표시(x.크기, x.기본크기)}</b></div>
         <div class="밀기줄">${아이콘.작은글}${밀기('편집크기', x.크기, 24, 200)}${아이콘.큰글}</div></div>
       <div class="칸"><span class="칸이름">색</span><div class="색들">${색}</div></div>
@@ -2259,6 +2267,8 @@ const 색표 = [['', '기본'], ['#FFFFFF', '흰색'], ['#FFD43B', '노랑'], ['
     <div class="흐림" style="font-size:13px">화면의 자막을 위아래로 끌면 이 자막만 높이가 바뀌어요</div>
     <div class="아래바"><button class="단추" data-act="자막적용" ${d.자막.some(바뀜) || v.바뀐적 || v.제목새 ? '' : 'disabled'}>적용해서 다시 만들기</button></div>`;
 };
+// 말 자막 글을 바꾸면 그 글로 목소리 전체를 새로 녹음(2026-12-12 사용자, 맥미니 전까지 제미나이는 부분 녹음 안 함)
+function 말다시(d, y) { return !!(d && d.목소리 && y && y.종류 === '자막' && y.줄 != null && y.글.trim() && y.글 !== y.원래); }
 function 칩머리(y) { return `${y.시작.toFixed(1)}초${y.종류 === '큰글씨' ? ' · 큰 글씨' : ''}${바뀜(y) ? '<span class="점"></span>' : ''}`; }
 function 바뀜(y) { return y.글 !== y.원래 || y.크기 !== y.기본크기 || !!y.색 || y.y !== y.기본y || !!y.숨김; }
 function 편집그리기(v) {
@@ -2286,8 +2296,10 @@ function 편집바탕(v) {
 };
 function 편집표시(v) {
   const 칩 = $$('.자막칩:not(.제목칩)', v.el)[v.고른], x = v.자료.자막[v.고른];
-  if (칩) { $('small', 칩).innerHTML = 칩머리(x); $('span', 칩).textContent = x.숨김 ? '(숨김) ' + x.글 : x.글; }
+  // ':scope > span' — 칩머리의 파란 점(small 안 span)이 아니라 칩 글 칸(2026-12-12 글을 바꿔도 칩 글이 안 바뀌던 것)
+  if (칩) { $('small', 칩).innerHTML = 칩머리(x); $(':scope > span', 칩).textContent = x.숨김 ? '(숨김) ' + x.글 : x.글; }
   const b = $('[data-act="자막적용"]', v.el); if (b) b.disabled = !(v.자료.자막.some(바뀜) || v.바뀐적 || v.제목새);
+  const 안 = $('#말안내', v.el); if (안) 안.classList.toggle('보임', 말다시(v.자료, x));
 }
 async function 자막편집열기() {
   const j = 지금().자료; if (!j) return;
@@ -2373,10 +2385,15 @@ function 고른판글(v) {
       <button class="빨" data-act="클립빼기" ${v.컷.length < 2 ? 'disabled' : ''}>${아이콘.빼기}빼기</button></div>`;
 }
 function 클립줄글(v, c, i) { return { 위: `${c.종류 === '영상' ? '영상' : '사진'} · ${클립초(컷길이(c))}`, 아래: 클립그때말(v, i) || '말 없음' }; }
+// 2026-12-12 순서가 바뀌면 줄이 제자리로 미끄러지게(FLIP) — 컷마다 바뀌지 않는 번호
+const 컷표 = new WeakMap(); let 컷번 = 0;
+function 컷키(c) { if (!컷표.has(c)) 컷표.set(c, ++컷번); return 컷표.get(c); }
+const 덜움직임 = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const 부드럽게 = 'cubic-bezier(.2,.8,.2,1)';
 function 클립목록글(v) {
   return v.컷.map((c, i) => {
     const 글 = 클립줄글(v, c, i);
-    return `<div class="클립줄${i === v.고른 ? ' 켬' : ''}" data-act="클립고름" data-i="${i}"><span class="번">${i + 1}</span>
+    return `<div class="클립줄${i === v.고른 ? ' 켬' : ''}" data-act="클립고름" data-i="${i}" data-k="${컷키(c)}"><span class="번">${i + 1}</span>
       <img class="그림" src="${esc(주소(클립자료(v, c.자료).그림))}" alt=""><span class="글"><b>${글.위}</b><small>${esc(글.아래)}</small></span>
       <span class="손잡이" aria-label="끌어서 순서 바꾸기">${아이콘.줄들}</span></div>`;
   }).join('');
@@ -2409,11 +2426,25 @@ function 클립숫자(v) {
 function 클립새로(v) {           // 순서·고른 클립이 바뀌면(무대 영상은 그대로 두고) 아래만 다시
   if (!v.el || !v.자료) return;
   $('#클립위', v.el).innerHTML = 클립위글(v);
-  $('#고른판', v.el).innerHTML = 고른판글(v);
-  $('#클립목록', v.el).innerHTML = 클립목록글(v);
+  판바꾸기(v);
+  const 목 = $('#클립목록', v.el), 전 = {};
+  $$('.클립줄', 목).forEach(r => { 전[r.dataset.k] = r.getBoundingClientRect().top; });
+  목.innerHTML = 클립목록글(v);
+  if (!덜움직임()) $$('.클립줄', 목).forEach(r => {
+    const t = 전[r.dataset.k];
+    if (t == null) { r.animate([{ opacity: 0, transform: 'scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 부드럽게 }); return; }
+    const d = t - r.getBoundingClientRect().top;
+    if (Math.abs(d) > 1) r.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 280, easing: 부드럽게 });
+  });
   $('#클립단추', v.el).innerHTML = 클립단추글(v);
   $('#클립오른', v.el).innerHTML = 클립오른글(v);
   트림칠(v);
+}
+function 판바꾸기(v) {          // 고른 클립이 바뀌면 아래 판이 살짝 스며들듯 바뀜
+  const 판 = $('#고른판', v.el); if (!판) return;
+  const 새것 = v.판고른 !== v.컷[v.고른];
+  판.innerHTML = 고른판글(v); v.판고른 = v.컷[v.고른];
+  if (새것 && !덜움직임()) 판.animate([{ opacity: .35, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 부드럽게 });
 }
 function 트림칠(v) {
   const 트 = $('#트림', v.el), c = v.컷[v.고른]; if (!트 || !c || c.종류 !== '영상') return;
@@ -2978,7 +3009,7 @@ const 행동 = {
     클립멈춤(v); v.고른 = i;
     $$('.클립줄', v.el).forEach((r, k) => r.classList.toggle('켬', k === i));
     $$('.타임칸:not(.늘림)', v.el).forEach((r, k) => r.classList.toggle('켬', k === i));
-    $('#고른판', v.el).innerHTML = 고른판글(v); 트림칠(v); 고른보이기(v);
+    판바꾸기(v); 트림칠(v); 고른보이기(v);
   },
   클립보기: () => { const v = 지금(); if (v.자료) 구간보기(v); },
   클립앞: () => { const v = 지금(), i = v.고른; if (i < 1) return; [v.컷[i - 1], v.컷[i]] = [v.컷[i], v.컷[i - 1]]; v.고른 = i - 1; 클립멈춤(v); 클립새로(v); 고른보이기(v); },
@@ -3057,7 +3088,7 @@ const 행동 = {
     try {
       const j = await api(`jobs/${v.id}/captions`, { method: 'POST', body: v.제목새 ? { 고침, 제목: v.제목새 } : { 고침 } });
       뒤로(); const 위 = 지금(); if (위.이름 === '작업') { 위.자료 = j; 다시그리기(위, false); 돌기(); }
-      토스트('자막만 바꿔서 다시 만들어요');
+      토스트(v.자료.자막.some(y => 말다시(v.자료, y)) ? '바꾼 글로 목소리도 새로 녹음해서 다시 만들어요' : '자막만 바꿔서 다시 만들어요');
     } catch (e) { 토스트(e.message); t.disabled = false; t.textContent = '적용해서 다시 만들기'; }
   },
   지우기: async () => {
