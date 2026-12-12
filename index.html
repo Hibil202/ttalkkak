@@ -326,6 +326,79 @@ input[type=range].밀기::-moz-range-thumb{width:28px;height:28px;border:none;bo
 .스타일칸 img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:var(--fill)}
 .스타일칸 span{display:flex;align-items:center;justify-content:center;height:34px;padding:1px 6px 0;font-size:13px;font-weight:600}
 
+/* ── 클립 편집(2026-12-12 사용자: 저화질을 본 뒤 찍은 클립 순서·클립별 길이를 바꿔 고화질로) */
+.화면틀 .클립영상,.화면틀 .클립사진{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;opacity:0;pointer-events:none}
+.화면틀 .클립영상.가로{object-fit:contain}
+.화면틀 .클립영상.켬,.화면틀 .클립사진.켬{opacity:1}
+.무대재생{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;border:none;padding:0;background:rgba(0,0,0,.42);color:#fff;
+  display:flex;align-items:center;justify-content:center;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:opacity .2s,transform .15s var(--ease);z-index:3}
+.무대재생:active{transform:scale(.92)}
+.무대재생 svg{width:24px;height:24px;margin-left:3px}
+.재생중 .무대재생,.구간중 .무대재생{opacity:0}
+.무대말{position:absolute;left:10px;right:10px;bottom:13%;text-align:center;color:#fff;font-size:13px;font-weight:700;line-height:1.35;pointer-events:none;z-index:2;
+  text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 2px #000;white-space:normal}
+.무대시간{position:absolute;left:8px;top:8px;display:flex;align-items:center;justify-content:center;height:22px;padding:0 9px 1px;border-radius:999px;background:rgba(0,0,0,.45);
+  color:#fff;font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;z-index:2;pointer-events:none}
+.타임{position:relative;display:flex;gap:2px;height:46px;border-radius:12px;overflow:hidden;background:var(--fill)}
+.타임칸{position:relative;min-width:5px;border:none;padding:0;background:var(--fill) center/cover no-repeat}
+.타임칸.켬::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 3px var(--blue);border-radius:3px}
+.타임칸.늘림{background:repeating-linear-gradient(135deg,var(--fill) 0 6px,var(--fill2) 6px 12px)}
+.타임 .말선{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--orange);pointer-events:none}
+.타임 .재생점{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);pointer-events:none;display:none}
+.재생중 .타임 .재생점{display:block}
+#클립위{display:flex;flex-direction:column;gap:10px}
+.타임글{display:flex;justify-content:space-between;align-items:center;padding:0 2px;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.타임글 .말표{display:inline-flex;align-items:center;gap:5px}
+.타임글 .말표::before{content:'';width:10px;height:3px;border-radius:2px;background:var(--orange)}
+.길이안내{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;line-height:1.5;padding:10px 12px 10px 14px;border-radius:14px;background:var(--fill2);color:var(--sub)}
+.길이안내 .작은단추{flex-shrink:0}
+.길이안내.주의{background:var(--warn);color:var(--warnFg)}
+.트림{position:relative;height:60px;margin:6px 16px 0;touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer}
+.트림 .필름{position:absolute;inset:0;border-radius:8px;background:#111 center/100% 100% no-repeat}
+.트림 .가림{position:absolute;top:0;bottom:0;background:rgba(0,0,0,.58);pointer-events:none}
+.트림 .가림.왼{left:0;border-radius:8px 0 0 8px}
+.트림 .가림.오른{right:0;border-radius:0 8px 8px 0}
+.트림 .상자{position:absolute;top:-3px;bottom:-3px;border-top:3px solid #FFD43B;border-bottom:3px solid #FFD43B;cursor:grab}
+.트림 .손{position:absolute;top:-3px;bottom:-3px;width:16px;background:#FFD43B;display:flex;align-items:center;justify-content:center}
+.트림 .손::before{content:'';position:absolute;top:-8px;bottom:-8px;left:-12px;right:-12px}
+.트림 .손::after{content:'';width:3px;height:20px;border-radius:2px;background:rgba(0,0,0,.5)}
+.트림 .손.왼{left:-16px;border-radius:8px 0 0 8px}
+.트림 .손.오른{right:-16px;border-radius:0 8px 8px 0}
+.트림 .재생선{position:absolute;top:-7px;bottom:-7px;width:3px;margin-left:-1.5px;border-radius:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none;display:none}
+.트림글{display:flex;justify-content:space-between;align-items:center;padding:0 2px;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.트림글 b{font-size:16px;font-weight:700;color:var(--fg)}
+.클립줄{display:flex;align-items:center;gap:12px;min-height:70px;padding:9px 4px 9px 14px;position:relative;background:var(--card);touch-action:pan-y;cursor:pointer;
+  transition:transform .22s var(--ease),background .15s}
+.클립줄+.클립줄::before{content:"";position:absolute;left:96px;right:14px;top:0;border-top:1px solid var(--line)}
+.클립줄.켬{background:var(--accentSoft)}
+.클립줄 .번{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--fill);font-size:12.5px;font-weight:700;color:var(--sub);flex-shrink:0;
+  font-variant-numeric:tabular-nums;line-height:1;padding-top:1px}
+.클립줄.켬 .번{background:var(--blue);color:#fff}
+.클립줄 .그림{width:36px;height:54px;border-radius:8px;object-fit:cover;flex-shrink:0;background:var(--fill)}
+.클립줄 .글{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.클립줄 .글 b{font-size:15.5px;font-weight:600}
+.클립줄 .글 small{font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.클립줄 .손잡이{display:flex;align-items:center;justify-content:center;width:46px;height:54px;color:var(--sub2);touch-action:none;cursor:grab;flex-shrink:0}
+.클립줄.들림{z-index:5;transition:none;box-shadow:0 12px 32px rgba(0,0,0,.2);border-radius:14px}
+.클립줄.들림+.클립줄::before,.클립줄.들림::before{display:none}
+.클립동작들{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 18px 18px}
+.클립동작들 button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;height:60px;border:none;border-radius:14px;background:var(--fill2);
+  color:var(--fg);font-size:12.5px;font-weight:600;letter-spacing:-.03em;padding:2px 2px 0;transition:transform .15s var(--ease)}
+.클립동작들 button:active{transform:scale(.95)}
+.클립동작들 button svg{width:18px;height:18px;color:var(--accent)}
+.클립동작들 button.빨,.클립동작들 button.빨 svg{color:var(--red)}
+.클립동작들 button:disabled{opacity:.35}
+.보조[disabled]{opacity:.45}
+.바 .파란글{border:none;background:none;color:var(--blue);font-size:16px;height:44px;padding:0 6px}
+.동작들.다섯{gap:6px}
+.동작들.다섯 .동작{font-size:12px;letter-spacing:-.05em;height:auto;min-height:70px;justify-content:flex-start;padding:13px 2px 10px;line-height:1.25}
+@media (max-height:700px){#클립무대{width:min(36vw,150px)}}
+.넣기판{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:52dvh;overflow-y:auto;margin-top:6px}
+.넣기칸{position:relative;display:block;width:100%;height:0;padding:0 0 155.6%;border:none;border-radius:14px;overflow:hidden;background:var(--fill)}
+.넣기칸 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.넣기칸 .배지{position:absolute;right:6px;bottom:6px;display:flex;align-items:center;justify-content:center;height:22px;padding:1px 8px 0;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:600}
+.넣기칸 .쓰는중{position:absolute;left:6px;top:6px;display:flex;align-items:center;justify-content:center;height:22px;padding:1px 8px 0;border-radius:999px;background:var(--blue);color:#fff;font-size:12px;font-weight:600}
+
 /* ── 자막 고치기 */
 .자막띠{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px;scrollbar-width:none;scroll-snap-type:x proximity}
 .자막띠::-webkit-scrollbar{display:none}
@@ -453,7 +526,7 @@ body.시트열림 #토스트{bottom:auto;top:calc(env(safe-area-inset-top) + 58p
 .막힘판 b{display:block;color:var(--fg);font-size:17px;margin-bottom:4px}
 .카드판.잠김 .카드{opacity:.45}
 .손님줄{display:flex;align-items:center;gap:6px}
-.작은단추{display:inline-flex;align-items:center;justify-content:center;height:32px;padding:1px 12px 0;border:none;border-radius:10px;font-size:14px;font-weight:600;background:var(--accentSoft);color:var(--accentText)}
+.작은단추{display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 12px 1px;border:none;border-radius:10px;font-size:14px;font-weight:600;background:var(--accentSoft);color:var(--accentText)}
 .작은단추.빨{background:var(--redSoft);color:var(--red)}
 .설명글{font-size:13px;line-height:1.55;color:var(--sub);padding:2px 6px 0;letter-spacing:-.02em}
 :root.어둠 .화면틀,:root.어둠 .영상틀{box-shadow:0 0 0 .5px rgba(255,255,255,.14)}
@@ -604,7 +677,7 @@ body.시트열림 #토스트{bottom:auto;top:calc(env(safe-area-inset-top) + 58p
 <script>
 'use strict';
 /* ════════════════ 기본 ════════════════ */
-const 화면버전 = '2026-12-12-새디자인';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
+const 화면버전 = '2026-12-12-클립편집';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
 const 고정페이지 = location.hostname.endsWith('github.io');
 const 안전주소 = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/;
 let API = 고정페이지 ? '' : location.origin;
@@ -645,6 +718,11 @@ const 아이콘 = {
   글: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6.5h14M5 11.5h14M5 16.5h8.5"/></svg>',
   받기: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg>',
   펼침: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+  // 2026-12-12 클립 편집
+  클립: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="6" height="12" rx="1.8"/><rect x="9.5" y="6" width="5" height="12" rx="1.8"/><rect x="15.5" y="6" width="6" height="12" rx="1.8"/></svg>',
+  줄들: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14"/></svg>',
+  빼기: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M10 11v6M14 11v6M6.5 7l.8 11.2A2 2 0 0 0 9.3 20h5.4a2 2 0 0 0 2-1.8L17.5 7M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2"/></svg>',
+  큰재생: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>',
 };
 function 토스트(글) {
   const t = $('#토스트'); t.textContent = 글; t.classList.add('켬');
@@ -785,6 +863,10 @@ function 뒤로(애니 = true) {
   뒤로.때 = Date.now();
   const 위 = 쌓임.pop(), 아래 = 쌓임[쌓임.length - 1];
   if (위.이름 === '만들기') 초안지키기();
+  if (위.이름 === '클립편집' && 위.자료) {                // 저장 안 하고 나가면 고치던 순서·길이를 이 폰에 남겨 둔다
+    앱.클립초안 = 앱.클립초안 || {};
+    if (클립바뀜(위)) 앱.클립초안[위.id] = { 컷: 위.컷, 원래: 위.원래 }; else delete 앱.클립초안[위.id];
+  }
   if (아래.이름 !== '홈') 다시그리기(아래, true);          // 바뀐 내용은 반영하되 보던 스크롤 자리는 그대로
   아래.el.style.visibility = '';
   const 덮 = 덮개(아래.el);
@@ -1654,7 +1736,7 @@ window.addEventListener('focus', () => {
     <div class="묶음"><div class="머리">여자</div><div class="판">${줄('여')}</div></div>
     <div class="묶음"><div class="머리">남자</div><div class="판">${줄('남')}</div></div>`;
 };
-function 멈추기소리() { const a = $('#소리'); if (a && !a.paused) a.pause(); 앱.듣는중 = null; }
+function 멈추기소리() { const a = $('#소리'); if (a && !a.paused) a.pause(); 앱.듣는중 = null; 클립멈춤(); }
 function 듣기칠() {          // 재생 표시만 바꾼다(목록을 다시 그리지 않음)
   const v = 지금(); if (!v || v.이름 !== '목소리') return;
   $$('.듣기', v.el).forEach(b => { const 켬 = b.dataset.n === 앱.듣는중; b.classList.toggle('켬', 켬); b.innerHTML = 켬 ? '<span class="막대들"><i></i><i></i><i></i></span>' : 아이콘.재생; });
@@ -2043,7 +2125,7 @@ function 검수화면(j) {
   const 덜 = 348 + (숫자 ? 44 : 0) + (j.나레이션 ? 66 : 0);     // 숫자 줄·말 빠르기 줄만큼 영상을 줄여 한 화면에(348 = 막대·동작 단추·고칠 점·아래 단추)
   const 영상키 = 덜 > 348 ? `height:clamp(220px,calc(100dvh - ${덜}px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),560px)` : '';
   return 막대(j.제목, '홈', '<button class="빨글" data-act="지우기">삭제</button>') + `<div class="영상틀 맞춤" style="${영상키}"><video src="${esc(주소(j.결과.저화질))}" controls playsinline preload="metadata" poster="${esc(주소(j.결과.썸네일 || j.썸))}"></video></div>
-    <div class="동작들">${자막단추 ? 동작('자막편집', '자막 고치기', 아이콘.자막) : ''}${동작('설정고치기', '설정 바꾸기', 아이콘.조절)}${동작('제목설명', '제목·설명', 아이콘.글)}${동작('저화질저장', '저화질 저장', 아이콘.받기)}</div>
+    <div class="동작들${자막단추 && j.클립편집 ? ' 다섯' : ''}">${자막단추 ? 동작('자막편집', '자막 고치기', 아이콘.자막) : ''}${j.클립편집 ? 동작('클립편집', '클립 편집', 아이콘.클립) : ''}${동작('설정고치기', '설정 바꾸기', 아이콘.조절)}${동작('제목설명', '제목·설명', 아이콘.글)}${동작('저화질저장', '저화질 저장', 아이콘.받기)}</div>
     ${말빠르기줄(j)}
     ${숫자 ? `<button class="숫자줄" data-act="숫자보기">확인 안 된 숫자가 ${숫자}개 있어요 · 보기</button>` : ''}
     <div class="고칠줄"><textarea class="글상자" ${글속성} id="고칠점" rows="1" placeholder="고칠 점 적기 (예: 첫 문장 더 짧게)"></textarea><button class="보조" data-act="고쳐다시">다시 만들기</button></div>
@@ -2056,7 +2138,7 @@ function 완성화면(j) {
     <div class="둘"><button class="단추" data-act="영상저장">영상 저장</button><button class="보조" data-act="썸네일저장">썸네일 저장</button></div>
     <div class="묶음"><div class="머리">업로드 정보<span class="오른">눌러서 복사</span></div>
       <div class="판">${줄('제목', u.제목 || '', '제목')}${줄('설명', u.설명 || '', '설명')}${줄('태그', (u.태그 || []).join(', '), '태그')}${u.고정댓글 ? 줄('고정 댓글', u.고정댓글, '고정댓글') : ''}</div></div>
-    <div class="묶음"><div class="머리">고치기</div><div class="판">${말빠르기행(j)}${자막고치기단추(j) ? `<button class="줄" data-act="자막편집"><span>자막 고치기</span>${아이콘.다음}</button>` : ''}<button class="줄" data-act="설정고치기"><span>설정 바꾸고 다시 만들기</span>${아이콘.다음}</button></div></div>`;
+    <div class="묶음"><div class="머리">고치기</div><div class="판">${말빠르기행(j)}${자막고치기단추(j) ? `<button class="줄" data-act="자막편집"><span>자막 고치기</span>${아이콘.다음}</button>` : ''}${j.클립편집 ? `<button class="줄" data-act="클립편집"><span>클립 순서·길이 바꾸기</span>${아이콘.다음}</button>` : ''}<button class="줄" data-act="설정고치기"><span>설정 바꾸고 다시 만들기</span>${아이콘.다음}</button></div></div>`;
 }
 // 2026-12-11 주인이 보는 다른 사람의 완성본: 보기·저장·복사만(삭제·고치기 없음)
 function 남완성화면(j) {
@@ -2212,6 +2294,370 @@ async function 자막편집열기() {
   const v = 가기('자막편집', { id: j.id, 자료: null, 고른: 0 });
   try { v.자료 = await api(`jobs/${j.id}/captions`); v.바뀐적 = v.자료.자막.some(바뀜); 다시그리기(v, false); }
   catch (e) { 토스트(e.message); 뒤로(); }
+}
+
+/* ── 클립 편집(2026-12-12 사용자: 저화질을 보고 찍은 클립 순서를 바꾸고, 클립마다 쓰는 부분·길이를 정한 뒤 고화질로)
+   컷 = {자료, 종류:'영상', 구간:[a,b]} | {자료, 종류:'사진', 길이}. 말(나레이션)·자막 시간은 그대로이고 화면만 바뀐다 */
+const 클립초 = s => (Math.round(s * 10) / 10).toFixed(1) + '초';
+const 둘째 = x => Math.round(x * 100) / 100;
+function 컷길이(c) { return c.종류 === '영상' ? c.구간[1] - c.구간[0] : c.길이; }
+function 클립합(v) { return v.컷.reduce((a, c) => a + 컷길이(c), 0); }
+function 클립자료(v, 번) { return v.자료.자료.find(x => x.번호 === 번) || {}; }
+function 클립바뀜(v) { return !!v.컷 && JSON.stringify(v.컷) !== v.원래; }
+function 클립그때말(v, i) {          // 이 클립이 나오는 동안 들리는 말(자막)
+  let t = 0; for (let k = 0; k < i; k++) t += 컷길이(v.컷[k]);
+  const 끝 = i === v.컷.length - 1 ? Math.max(t + 컷길이(v.컷[i]), v.자료.말길이) : t + 컷길이(v.컷[i]);
+  return v.자료.자막.filter(([s, e]) => e > t + 0.05 && s < 끝 - 0.05).map(x => x[2].replace(/\n/g, ' ')).join(' ');
+}
+화면.클립편집 = v => {
+  const 뒤글 = v.상태 === 'done' ? '완성' : '검수';
+  if (!v.자료) return 막대('클립 편집', 뒤글) + '<div class="전체말"><div class="돌이"></div></div>';
+  return 막대('클립 편집', 뒤글, `<span id="클립오른">${클립오른글(v)}</span>`) + `
+    <div class="무대띠"><div class="화면틀" id="클립무대" data-act="클립재생">
+      <video class="클립영상" id="클립영상0" muted playsinline preload="auto"></video><video class="클립영상" id="클립영상1" muted playsinline preload="auto"></video>
+      <img class="클립사진" id="클립사진" alt=""><span class="돌이 흰" id="클립돌이"></span>
+      <div class="무대시간" id="클립시간">처음부터 보기</div><div class="무대말" id="클립말"></div>
+      <span class="무대재생" aria-label="처음부터 보기">${아이콘.큰재생}</span></div></div>
+    <div id="클립위">${클립위글(v)}</div>
+    <div class="판" id="고른판">${고른판글(v)}</div>
+    <div class="묶음"><div class="머리">순서<span class="오른">오른쪽 ≡를 끌어서 바꿔요</span></div>
+      <div class="판" id="클립목록">${클립목록글(v)}</div>
+      <button class="보조" data-act="클립넣기">${아이콘.더하기.replace('width="26" height="26"', 'width="20" height="20"')}클립 넣기</button></div>
+    <div class="아래바"><div class="둘" id="클립단추">${클립단추글(v)}</div></div>`;
+};
+function 클립오른글(v) {
+  return 클립바뀜(v) ? '<button class="파란글" data-act="클립되돌림">되돌리기</button>'
+    : v.자료.편집됨 ? '<button class="파란글" data-act="클립자동">자동 편집으로</button>' : '';
+}
+function 클립타임글(v) {
+  const 합 = 클립합(v), 말 = v.자료.말길이, 전체 = Math.max(합, 말);
+  const 칸 = v.컷.map((c, i) => `<button class="타임칸${i === v.고른 ? ' 켬' : ''}" data-act="클립고름" data-i="${i}" aria-label="${i + 1}번 클립"
+      style="flex:${컷길이(c).toFixed(3)};background-image:url('${esc(주소(클립자료(v, c.자료).그림))}')"></button>`).join('');
+  return 칸 + (합 < 말 - 0.05 ? `<div class="타임칸 늘림" style="flex:${(말 - 합).toFixed(3)}"></div>` : '')
+    + (합 > 말 + 0.05 ? `<i class="말선" style="left:${(100 * 말 / 전체).toFixed(2)}%"></i>` : '') + '<i class="재생점" id="재생점"></i>';
+}
+function 클립위글(v) {
+  const 합 = 클립합(v), 말 = v.자료.말길이;
+  return `<div class="타임" id="클립타임">${클립타임글(v)}</div>
+    <div class="타임글"><span>영상 ${클립초(Math.max(합, 말))} · 클립 ${v.컷.length}개</span><span class="말표">말 ${클립초(말)}</span></div>${클립안내(v)}`;
+}
+function 클립안내(v) {
+  const 합 = 클립합(v), 말 = v.자료.말길이, 차 = 말 - 합;
+  const 맞춤 = Math.abs(차) >= 0.5 ? '<button class="작은단추" data-act="말에맞추기">말에 맞추기</button>' : '';
+  if (합 > 180) return '<div class="길이안내 주의"><span>영상이 3분을 넘어요. 클립을 줄여 주세요</span></div>';
+  if (Math.abs(차) <= 0.3) return '<div class="길이안내"><span>영상 길이가 말 길이와 딱 맞아요</span></div>';
+  if (차 > 0) {
+    const 끝 = v.컷[v.컷.length - 1], x = 클립자료(v, 끝.자료);
+    let 글 = `말이 ${클립초(차)} 더 길어서 마지막 사진이 그만큼 더 나와요`;
+    if (끝.종류 === '영상') {
+      const 더 = Math.max(0, Math.min(차, x.길이 - 끝.구간[1]));
+      글 = 더 >= 차 - 0.05 ? `말이 ${클립초(차)} 더 길어서 마지막 클립이 그만큼 더 이어져요`
+        : `말이 ${클립초(차)} 더 길어서 마지막 장면이 ${클립초(차 - 더)} 멈춰 있어요`;
+    }
+    return `<div class="길이안내${차 > 2 ? ' 주의' : ''}"><span>${글}</span>${맞춤}</div>`;
+  }
+  return `<div class="길이안내${-차 > 3 ? ' 주의' : ''}"><span>말이 끝난 뒤 ${클립초(-차)}는 화면과 배경음만 나와요</span>${맞춤}</div>`;
+}
+function 고른판글(v) {
+  const c = v.컷[v.고른]; if (!c) return '';
+  const x = 클립자료(v, c.자료), 영상 = c.종류 === '영상';
+  const 몸 = 영상
+    ? `<div class="트림" id="트림"><div class="필름" style="background-image:url('${esc(주소(x.필름))}')"></div><i class="가림 왼"></i><i class="가림 오른"></i>
+        <div class="상자"><b class="손 왼" data-손="a"></b><b class="손 오른" data-손="b"></b></div><i class="재생선" id="트림선"></i></div>
+       <div class="트림글"><span id="트림앞">${클립초(c.구간[0])}부터</span><span>노란 틀 양 끝을 끌어요 · 원본 ${클립초(x.길이)}</span><span id="트림뒤">${클립초(c.구간[1])}까지</span></div>`
+    : `<div class="밀기줄" style="grid-template-columns:1fr">${밀기('클립길이', c.길이, 0.5, 8, 0.1)}</div>`;
+  return `<div class="칸"><div class="밀기머리"><span>${v.고른 + 1}번 클립 · ${영상 ? '영상' : '사진'}</span><b id="고른길이">${클립초(컷길이(c))}</b></div>${몸}</div>
+    <div class="클립동작들"><button data-act="클립보기">${아이콘.재생}이 클립 보기</button>
+      <button data-act="클립앞" ${v.고른 === 0 ? 'disabled' : ''}>${아이콘.위}앞으로</button>
+      <button data-act="클립뒤" ${v.고른 === v.컷.length - 1 ? 'disabled' : ''}>${아이콘.아래}뒤로</button>
+      <button class="빨" data-act="클립빼기" ${v.컷.length < 2 ? 'disabled' : ''}>${아이콘.빼기}빼기</button></div>`;
+}
+function 클립줄글(v, c, i) { return { 위: `${c.종류 === '영상' ? '영상' : '사진'} · ${클립초(컷길이(c))}`, 아래: 클립그때말(v, i) || '말 없음' }; }
+function 클립목록글(v) {
+  return v.컷.map((c, i) => {
+    const 글 = 클립줄글(v, c, i);
+    return `<div class="클립줄${i === v.고른 ? ' 켬' : ''}" data-act="클립고름" data-i="${i}"><span class="번">${i + 1}</span>
+      <img class="그림" src="${esc(주소(클립자료(v, c.자료).그림))}" alt=""><span class="글"><b>${글.위}</b><small>${esc(글.아래)}</small></span>
+      <span class="손잡이" aria-label="끌어서 순서 바꾸기">${아이콘.줄들}</span></div>`;
+  }).join('');
+}
+function 클립단추글(v) {
+  const 바뀜 = 클립바뀜(v), 넘침 = 클립합(v) > 180;
+  return `<button class="보조" data-act="클립저장" data-다음="저화질" ${!바뀜 || 넘침 ? 'disabled' : ''}>저화질로 보기</button>
+    <button class="단추" data-act="클립저장" data-다음="고화질" ${넘침 || (!바뀜 && v.상태 === 'done') ? 'disabled' : ''}>고화질 만들기</button>`;
+}
+// 끄는 동안: 그림을 새로 만들지 않고 숫자·폭만 바꾼다(깜빡이지 않게)
+function 클립숫자(v) {
+  const 위 = $('#클립위', v.el); if (!위) return;
+  const 칸들 = $$('.타임칸:not(.늘림)', 위);
+  if (칸들.length !== v.컷.length) 위.innerHTML = 클립위글(v);
+  else {
+    const 합 = 클립합(v), 말 = v.자료.말길이, 전체 = Math.max(합, 말), 타임 = $('#클립타임', 위);
+    칸들.forEach((b, i) => { b.style.flex = 컷길이(v.컷[i]).toFixed(3); });
+    let 늘 = $('.늘림', 타임);
+    if (합 < 말 - 0.05) { if (!늘) { 늘 = document.createElement('div'); 늘.className = '타임칸 늘림'; 칸들[칸들.length - 1].after(늘); } 늘.style.flex = (말 - 합).toFixed(3); } else if (늘) 늘.remove();
+    let 선 = $('.말선', 타임);
+    if (합 > 말 + 0.05) { if (!선) { 선 = document.createElement('i'); 선.className = '말선'; 타임.append(선); } 선.style.left = (100 * 말 / 전체).toFixed(2) + '%'; } else if (선) 선.remove();
+    $('.타임글 span', 위).textContent = `영상 ${클립초(전체)} · 클립 ${v.컷.length}개`;
+    const 안 = $('.길이안내', 위), 새 = 클립안내(v); if (안 && 안.outerHTML !== 새) 안.outerHTML = 새;
+  }
+  const c = v.컷[v.고른], 길 = $('#고른길이', v.el); if (c && 길) 길.textContent = 클립초(컷길이(c));
+  $$('.클립줄', v.el).forEach((r, i) => { const d = v.컷[i]; if (!d) return; const 글 = 클립줄글(v, d, i); $('.글 b', r).textContent = 글.위; $('.글 small', r).textContent = 글.아래; });
+  $('#클립단추', v.el).innerHTML = 클립단추글(v);
+  $('#클립오른', v.el).innerHTML = 클립오른글(v);
+}
+function 클립새로(v) {           // 순서·고른 클립이 바뀌면(무대 영상은 그대로 두고) 아래만 다시
+  if (!v.el || !v.자료) return;
+  $('#클립위', v.el).innerHTML = 클립위글(v);
+  $('#고른판', v.el).innerHTML = 고른판글(v);
+  $('#클립목록', v.el).innerHTML = 클립목록글(v);
+  $('#클립단추', v.el).innerHTML = 클립단추글(v);
+  $('#클립오른', v.el).innerHTML = 클립오른글(v);
+  트림칠(v);
+}
+function 트림칠(v) {
+  const 트 = $('#트림', v.el), c = v.컷[v.고른]; if (!트 || !c || c.종류 !== '영상') return;
+  const L = 클립자료(v, c.자료).길이 || c.구간[1], p = s => (100 * s / L).toFixed(3) + '%';
+  $('.가림.왼', 트).style.width = p(c.구간[0]); $('.가림.오른', 트).style.width = p(Math.max(0, L - c.구간[1]));
+  const 상 = $('.상자', 트); 상.style.left = p(c.구간[0]); 상.style.width = p(c.구간[1] - c.구간[0]);
+  $('#트림앞', v.el).textContent = 클립초(c.구간[0]) + '부터'; $('#트림뒤', v.el).textContent = 클립초(c.구간[1]) + '까지';
+}
+// 무대(미리보기)
+function 영상위치(el, t) {
+  if (el.readyState >= 1) { try { el.currentTime = t; } catch (e) { /* 아직 */ } }
+  else el.addEventListener('loadedmetadata', () => { try { el.currentTime = t; } catch (e) { /* 아직 */ } }, { once: true });
+}
+function 영상걸기(v, el, 번) {
+  const x = 클립자료(v, 번), u = 주소(x.영상);
+  if (el.dataset.src !== u) { el.dataset.src = u; el.src = u; }
+  el.classList.toggle('가로', !!x.가로);
+  return el;
+}
+function 무대고르기(v, 무엇) {       // 무엇: 0·1(영상 칸) | '사진'
+  const e0 = $('#클립영상0', v.el), e1 = $('#클립영상1', v.el), 사 = $('#클립사진', v.el); if (!e0) return;
+  [e0, e1].forEach((e, k) => { const 켬 = 무엇 === k; e.classList.toggle('켬', 켬); if (!켬) e.pause(); });
+  사.classList.toggle('켬', 무엇 === '사진');
+}
+function 고른보이기(v, 몇초) {        // 재생 없이 고른 클립의 한 장면(몇초 = 원본 영상의 시각)
+  const c = v.컷 && v.컷[v.고른]; if (!c || !v.el) return;
+  if (c.종류 === '영상') { const el = 영상걸기(v, $('#클립영상0', v.el), c.자료); el.pause(); 영상위치(el, 몇초 == null ? c.구간[0] : 몇초); 무대고르기(v, 0); }
+  else { $('#클립사진', v.el).src = 주소(클립자료(v, c.자료).그림); 무대고르기(v, '사진'); }
+  const 말 = $('#클립말', v.el); if (말) 말.textContent = '';
+  const 시 = $('#클립시간', v.el); if (시) 시.textContent = `${v.고른 + 1}번 클립`;
+}
+function 클립멈춤(v = 지금()) {
+  if (!v || v.이름 !== '클립편집') return;
+  const 재 = v.재생; v.재생 = null;
+  if (재 && 재.raf) cancelAnimationFrame(재.raf);
+  if (v.구간재생) { cancelAnimationFrame(v.구간재생); v.구간재생 = 0; }
+  if (v.el) { v.el.classList.remove('재생중', '구간중'); $$('video', v.el).forEach(e => e.pause()); const 선 = $('#트림선', v.el); if (선) 선.style.display = ''; }
+  const a = $('#소리'); if (재 && a && !a.paused) a.pause();
+}
+function 구간보기(v) {               // 고른 클립의 쓰는 부분만 한 번
+  클립멈춤(v);
+  const c = v.컷[v.고른]; if (!c) return;
+  if (c.종류 !== '영상') { 고른보이기(v); 토스트(`이 사진은 ${클립초(c.길이)} 나와요`); return; }
+  const el = 영상걸기(v, $('#클립영상0', v.el), c.자료), 선 = $('#트림선', v.el), L = 클립자료(v, c.자료).길이 || c.구간[1];
+  무대고르기(v, 0); 영상위치(el, c.구간[0]); el.play().catch(() => {});
+  if (선) 선.style.display = 'block';
+  v.el.classList.add('구간중');
+  const 돌 = () => {
+    if (!v.el.isConnected || !v.구간재생) return;
+    const t = el.currentTime;
+    if (선) 선.style.left = (100 * Math.min(t, L) / L).toFixed(2) + '%';
+    $('#클립시간', v.el).textContent = `${클립초(Math.max(0, t - c.구간[0]))} / ${클립초(컷길이(c))}`;
+    if ((t >= c.구간[1] - 0.04 && !el.seeking) || el.ended) { 클립멈춤(v); 고른보이기(v, c.구간[1]); $('#클립시간', v.el).textContent = `${v.고른 + 1}번 클립`; return; }
+    v.구간재생 = requestAnimationFrame(돌);
+  };
+  v.구간재생 = requestAnimationFrame(돌);
+}
+function 클립재생(v) {               // 처음부터 끝까지: 나레이션을 틀고 시간에 맞춰 클립을 바꾼다(자막 글도 함께)
+  if (v.재생) { 클립멈춤(v); 고른보이기(v); return; }
+  클립멈춤(v);
+  let t0 = 0;
+  const 표 = v.컷.map(c => { const s = t0; t0 += 컷길이(c); return { c, s, e: t0 }; });
+  const 전체 = Math.max(t0, v.자료.말길이); 표[표.length - 1].e = 전체;
+  const 엘 = [$('#클립영상0', v.el), $('#클립영상1', v.el)], 사 = $('#클립사진', v.el), a = $('#소리');
+  const 재 = v.재생 = { 기준: performance.now(), i: -1, 준비: [-1, -1], 켠: 0 };
+  표.forEach(it => { if (it.c.종류 !== '영상') { const p = new Image(); p.src = 주소(클립자료(v, it.c.자료).그림); } });
+  const 준비하기 = (k, i) => {
+    const it = 표[i]; if (!it || it.c.종류 !== '영상') return;
+    영상걸기(v, 엘[k], it.c.자료); 엘[k].pause(); 영상위치(엘[k], it.c.구간[0]); 재.준비[k] = i;
+  };
+  const 바꾸기 = (i, 지난) => {
+    const it = 표[i]; 재.i = i;
+    if (it.c.종류 === '영상') {
+      let k = 재.준비.indexOf(i); if (k < 0) { k = 1 - 재.켠; 준비하기(k, i); }
+      const el = 엘[k], 볼 = it.c.구간[0] + 지난;
+      if (Math.abs(el.currentTime - 볼) > 0.25) 영상위치(el, 볼);
+      무대고르기(v, k); el.play().catch(() => {}); 재.켠 = k; 재.준비[k] = -1;
+      준비하기(1 - k, i + 1);
+    } else {
+      사.src = 주소(클립자료(v, it.c.자료).그림); 무대고르기(v, '사진');
+      준비하기(재.준비[0] === -1 ? 0 : 1, i + 1);
+    }
+  };
+  if (v.자료.나레이션) {
+    재.기준 = null;
+    a.src = 주소(v.자료.나레이션); 빠르게틀기(a, 1); a.onended = null;
+    a.onplaying = () => { if (v.재생 === 재 && 재.기준 == null) 재.기준 = performance.now() - a.currentTime * 1000; };
+    a.play().catch(() => { if (v.재생 === 재) 재.기준 = performance.now(); });
+    setTimeout(() => { if (v.재생 === 재 && 재.기준 == null) 재.기준 = performance.now(); }, 2500);
+  }
+  바꾸기(0, 0);
+  v.el.classList.add('재생중');
+  const 말칸 = $('#클립말', v.el), 시칸 = $('#클립시간', v.el), 점 = $('#재생점', v.el);
+  const 돌 = () => {
+    if (v.재생 !== 재 || !v.el.isConnected) return;
+    if (재.기준 == null) { 재.raf = requestAnimationFrame(돌); return; }
+    let t = (performance.now() - 재.기준) / 1000;
+    if (v.자료.나레이션 && !a.paused && !a.ended && Math.abs(a.currentTime - t) > 0.12) { 재.기준 = performance.now() - a.currentTime * 1000; t = a.currentTime; }
+    if (t >= 전체) { 클립멈춤(v); 고른보이기(v); return; }
+    let i = 표.findIndex(it => t < it.e); if (i < 0) i = 표.length - 1;
+    if (i !== 재.i) 바꾸기(i, t - 표[i].s);
+    else if (표[i].c.종류 === '영상') {           // 영상이 늦거나 앞서면 맞춘다(원본이 끝나면 마지막 장면에서 멈춤)
+      const it = 표[i], el = 엘[재.켠], 볼 = it.c.구간[0] + (t - it.s), L = 클립자료(v, it.c.자료).길이 || 99;
+      if (볼 < L - 0.1 && !el.seeking && Math.abs(el.currentTime - 볼) > 0.4) 영상위치(el, 볼);
+      if (el.paused && 볼 < L - 0.1 && !el.ended) el.play().catch(() => {});
+    }
+    const 말 = v.자료.자막.find(([s, e]) => t >= s && t < e), 글 = 말 ? 말[2] : '';
+    if (말칸.textContent !== 글) 말칸.textContent = 글;
+    시칸.textContent = `${클립초(t)} / ${클립초(전체)}`;
+    if (점) 점.style.left = (100 * t / 전체).toFixed(2) + '%';
+    재.raf = requestAnimationFrame(돌);
+  };
+  재.raf = requestAnimationFrame(돌);
+}
+// 손가락으로 끌기: 트림 막대 · 순서 손잡이
+function 트림끌기(v, e, 트) {
+  const c = v.컷[v.고른]; if (!c || c.종류 !== '영상') return;
+  클립멈춤(v);
+  const L = 클립자료(v, c.자료).길이 || c.구간[1], r = 트.getBoundingClientRect();
+  const 손 = e.target.closest('[data-손]'), 종 = 손 ? 손.dataset.손 : e.target.closest('.상자') ? '둘' : '보기';
+  const 처음 = { x: e.clientX, a: c.구간[0], b: c.구간[1] }, 최소 = Math.min(0.5, L);
+  const 위치초 = x => Math.max(0, Math.min(L, (x - r.left) / r.width * L));
+  e.preventDefault();
+  try { 트.setPointerCapture(e.pointerId); } catch (_) { /* 괜찮음 */ }
+  let 요청 = 0, 볼 = 종 === 'b' ? c.구간[1] : 종 === '보기' ? 위치초(e.clientX) : c.구간[0];
+  const 선 = $('#트림선', v.el);
+  const 칠 = () => { 요청 = 0; 트림칠(v); 클립숫자(v); 고른보이기(v, Math.min(볼, L - 0.05)); if (선) { 선.style.display = 'block'; 선.style.left = (100 * 볼 / L).toFixed(2) + '%'; } };
+  칠();
+  const 움 = ev => {
+    const d = (ev.clientX - 처음.x) / r.width * L;
+    if (종 === 'a') { c.구간[0] = 둘째(Math.max(0, Math.min(처음.a + d, 처음.b - 최소))); 볼 = c.구간[0]; }
+    else if (종 === 'b') { c.구간[1] = 둘째(Math.min(L, Math.max(처음.b + d, 처음.a + 최소))); 볼 = c.구간[1]; }
+    else if (종 === '둘') { const 길 = 처음.b - 처음.a, a = Math.max(0, Math.min(L - 길, 처음.a + d)); c.구간 = [둘째(a), 둘째(a + 길)]; 볼 = c.구간[0]; }
+    else 볼 = 위치초(ev.clientX);
+    if (!요청) 요청 = requestAnimationFrame(칠);
+  };
+  const 끝 = () => {
+    트.removeEventListener('pointermove', 움); 트.removeEventListener('pointerup', 끝); 트.removeEventListener('pointercancel', 끝);
+    if (요청) { cancelAnimationFrame(요청); 칠(); }
+    if (선) 선.style.display = '';
+    if (종 !== '보기') 구간보기(v);
+  };
+  트.addEventListener('pointermove', 움); 트.addEventListener('pointerup', 끝); 트.addEventListener('pointercancel', 끝);
+}
+function 줄끌기(v, e, 줄) {
+  클립멈춤(v);
+  const 목록 = $('#클립목록', v.el), 줄들 = $$('.클립줄', 목록), i0 = 줄들.indexOf(줄), h = 줄.offsetHeight, 쪽 = v.el;
+  if (i0 < 0 || 줄들.length < 2) return;
+  e.preventDefault();
+  const 시작Y = e.clientY, 시작스크롤 = 쪽.scrollTop;
+  let 지금i = i0, Y = e.clientY, 굴림 = 0, 끝남 = false;
+  try { 줄.setPointerCapture(e.pointerId); } catch (_) { /* 괜찮음 */ }
+  줄.classList.add('들림');
+  const 칠 = () => {
+    const dy = Y - 시작Y + (쪽.scrollTop - 시작스크롤);
+    줄.style.transform = `translateY(${dy}px) scale(1.02)`;
+    지금i = Math.max(0, Math.min(줄들.length - 1, i0 + Math.round(dy / h)));
+    줄들.forEach((r, k) => { if (r === 줄) return; const s = k > i0 && k <= 지금i ? -h : k < i0 && k >= 지금i ? h : 0; r.style.transform = s ? `translateY(${s}px)` : ''; });
+  };
+  const 자동굴림 = () => {        // 손가락이 화면 위(미리보기 아래)·아래 끝에 가면 저절로 굴린다
+    const 띠 = $('.무대띠', 쪽), 위끝 = (띠 ? 띠.getBoundingClientRect().bottom : 80) + 30, 아래끝 = window.innerHeight - 120;
+    const 속 = Y < 위끝 ? -Math.min(12, (위끝 - Y) / 4) : Y > 아래끝 ? Math.min(12, (Y - 아래끝) / 4) : 0;
+    if (속) { 쪽.scrollTop += 속; 칠(); }
+    굴림 = requestAnimationFrame(자동굴림);
+  };
+  굴림 = requestAnimationFrame(자동굴림);
+  const 움 = ev => { Y = ev.clientY; 칠(); };
+  const 끝 = () => {
+    if (끝남) return; 끝남 = true;
+    cancelAnimationFrame(굴림);
+    줄.removeEventListener('pointermove', 움); 줄.removeEventListener('pointerup', 끝); 줄.removeEventListener('pointercancel', 끝);
+    v.끌었다 = Date.now();
+    if (지금i !== i0) { const [c] = v.컷.splice(i0, 1); v.컷.splice(지금i, 0, c); }
+    v.고른 = 지금i;
+    줄들.forEach(r => { r.style.transition = 'none'; r.style.transform = ''; });
+    클립새로(v); 고른보이기(v);
+  };
+  줄.addEventListener('pointermove', 움); 줄.addEventListener('pointerup', 끝); 줄.addEventListener('pointercancel', 끝);
+}
+후처리.클립편집 = v => {
+  if (!v.자료) return;
+  if (!v.붙임) {
+    v.붙임 = true;
+    v.el.addEventListener('pointerdown', e => {
+      if (e.button > 0) return;
+      const 트 = e.target.closest('#트림'); if (트) { 트림끌기(v, e, 트); return; }
+      const 손 = e.target.closest('.클립줄 .손잡이'); if (손) 줄끌기(v, e, 손.closest('.클립줄'));
+    });
+  }
+  const 돌이 = $('#클립돌이', v.el), 숨김 = () => { 돌이.style.display = 'none'; };
+  $$('video', v.el).forEach(el => {
+    el.addEventListener('waiting', () => { if (el.classList.contains('켬')) 돌이.style.display = ''; });
+    ['loadeddata', 'seeked', 'playing'].forEach(n => el.addEventListener(n, () => { if (el.classList.contains('켬')) 숨김(); }));
+  });
+  $('#클립사진', v.el).addEventListener('load', 숨김);
+  트림칠(v);
+  requestAnimationFrame(() => 고른보이기(v));
+};
+async function 클립편집열기() {
+  const j = 지금().자료; if (!j) return;
+  const v = 가기('클립편집', { id: j.id, 자료: null, 고른: 0, 상태: j.상태 });
+  try {
+    const d = await api(`jobs/${j.id}/clips`);
+    if (!v.el.isConnected) return;
+    v.자료 = d; v.컷 = d.컷.map(c => c.구간 ? { ...c, 구간: [...c.구간] } : { ...c });
+    v.원래 = JSON.stringify(v.컷);
+    const 초 = (앱.클립초안 || {})[j.id];
+    if (초 && 초.원래 === v.원래) { v.컷 = 초.컷; setTimeout(() => 토스트('고치던 그대로 보여 드려요'), 350); }
+    다시그리기(v, false);
+  } catch (e) { 토스트(e.message); 뒤로(); }
+}
+function 클립더하기(v, 번) {
+  const x = 클립자료(v, 번); if (!x.종류) return;
+  let c;
+  if (x.종류 === '영상') {                     // 같은 영상을 또 넣으면 아직 안 쓴 뒷부분부터
+    const 쓴끝 = Math.max(0, ...v.컷.filter(k => k.자료 === 번).map(k => k.구간[1])), 길 = Math.min(x.길이, 4);
+    const a = 쓴끝 + 1 <= x.길이 ? 쓴끝 : 0;
+    c = { 자료: 번, 종류: '영상', 구간: [둘째(a), 둘째(Math.min(x.길이, a + 길))] };
+  } else c = { 자료: 번, 종류: '사진', 길이: 2.5 };
+  v.고른 = Math.min(v.컷.length, v.고른 + 1); v.컷.splice(v.고른, 0, c);
+  클립새로(v); 고른보이기(v);
+  토스트(`${v.고른 + 1}번째에 넣었어요`);
+}
+function 말에맞추기(v) {             // 모자라거나 남는 시간을 클립마다 나눠 늘이고 줄인다
+  const 말 = v.자료.말길이, 차 = 말 - 클립합(v);
+  const 여유 = v.컷.map(c => {
+    const 길 = 컷길이(c);
+    if (차 > 0) return c.종류 === '영상' ? Math.max(0, (클립자료(v, c.자료).길이 || 길) - 길) : Math.max(0, 8 - 길);
+    return Math.max(0, 길 - 0.8);
+  });
+  const 모두 = 여유.reduce((a, b) => a + b, 0);
+  if (모두 < 0.05) { 토스트(차 > 0 ? '더 늘릴 수 있는 클립이 없어요. 클립을 넣어 주세요' : '더 줄일 수 있는 클립이 없어요. 클립을 빼 주세요'); return; }
+  const k = Math.min(1, Math.abs(차) / 모두);
+  v.컷.forEach((c, i) => {
+    const d = 여유[i] * k * Math.sign(차);
+    if (c.종류 === '영상') {
+      const L = 클립자료(v, c.자료).길이 || c.구간[1];
+      let a = c.구간[0], b = c.구간[1] + d;
+      if (b > L) { a = Math.max(0, a - (b - L)); b = L; }
+      c.구간 = [둘째(a), 둘째(b)];
+    } else c.길이 = 둘째(c.길이 + d);
+  });
+  클립새로(v); 고른보이기(v);
+  토스트(Math.abs(말 - 클립합(v)) < 0.1 ? '말 길이에 맞췄어요' : '최대한 맞췄어요');
 }
 
 /* ── 설정 ── */
@@ -2517,6 +2963,69 @@ const 행동 = {
   },
   설정고치기: () => { const v = 지금(), j = v && v.자료; if (!j || v.이름 !== '작업') return; 앱.폼 = 새폼(j.카테고리, j); 앱.정보 = null; 가기('만들기'); },
   자막편집: () => 자막편집열기(),
+  클립편집: () => 클립편집열기(),
+  클립재생: () => { const v = 지금(); if (v.자료) 클립재생(v); },
+  클립고름: t => {
+    const v = 지금(); if (!v.자료 || (v.끌었다 && Date.now() - v.끌었다 < 450)) return;
+    const i = +t.dataset.i; if (!v.컷[i]) return;
+    if (i === v.고른) { 구간보기(v); return; }
+    클립멈춤(v); v.고른 = i;
+    $$('.클립줄', v.el).forEach((r, k) => r.classList.toggle('켬', k === i));
+    $$('.타임칸:not(.늘림)', v.el).forEach((r, k) => r.classList.toggle('켬', k === i));
+    $('#고른판', v.el).innerHTML = 고른판글(v); 트림칠(v); 고른보이기(v);
+  },
+  클립보기: () => { const v = 지금(); if (v.자료) 구간보기(v); },
+  클립앞: () => { const v = 지금(), i = v.고른; if (i < 1) return; [v.컷[i - 1], v.컷[i]] = [v.컷[i], v.컷[i - 1]]; v.고른 = i - 1; 클립멈춤(v); 클립새로(v); 고른보이기(v); },
+  클립뒤: () => { const v = 지금(), i = v.고른; if (i >= v.컷.length - 1) return; [v.컷[i + 1], v.컷[i]] = [v.컷[i], v.컷[i + 1]]; v.고른 = i + 1; 클립멈춤(v); 클립새로(v); 고른보이기(v); },
+  클립빼기: () => {
+    const v = 지금(); if (v.컷.length < 2) { 토스트('클립이 하나는 있어야 해요'); return; }
+    클립멈춤(v); v.컷.splice(v.고른, 1); v.고른 = Math.min(v.고른, v.컷.length - 1);
+    클립새로(v); 고른보이기(v); 토스트('뺐어요. 위의 \'되돌리기\'로 처음 상태로 돌릴 수 있어요');
+  },
+  클립넣기: () => {
+    const v = 지금(); if (!v.자료) return; 클립멈춤(v);
+    const 쓴 = new Set(v.컷.map(c => c.자료));
+    const 칸 = v.자료.자료.map(x => `<button class="넣기칸" data-번="${x.번호}"><img src="${esc(주소(x.그림))}" alt="">${쓴.has(x.번호) ? '<span class="쓰는중">쓰는 중</span>' : ''}
+      <span class="배지">${x.종류 === '영상' ? '영상 ' + 클립초(x.길이) : '사진'}</span></button>`).join('');
+    const { 배, 창, 닫기 } = 시트띄우기(`<div class="손잡이"></div><h3>클립 넣기</h3>
+      <div class="안글">고른 클립(${v.고른 + 1}번) 바로 뒤에 넣어요. 쓰는 중인 영상을 한 번 더 넣으면 아직 안 쓴 뒷부분부터 들어가요.</div>
+      <div class="넣기판">${칸}</div><div class="세로단추"><button class="보조 투명" data-닫기>닫기</button></div>`);
+    배.onclick = 닫기; $('[data-닫기]', 창).onclick = 닫기;
+    $$('[data-번]', 창).forEach(b => { b.onclick = () => { 닫기(); 클립더하기(v, +b.dataset.번); }; });
+  },
+  말에맞추기: () => { const v = 지금(); if (v.자료) { 클립멈춤(v); 말에맞추기(v); } },
+  클립되돌림: async () => {
+    const v = 지금(); if (!v.자료) return;
+    if (!(await 확인시트('처음 상태로 되돌릴까요?', '이 화면에서 바꾼 순서·길이를 모두 지우고 지금 영상의 편집으로 돌아가요.', '되돌리기', false))) return;
+    클립멈춤(v); v.컷 = JSON.parse(v.원래); v.고른 = Math.min(v.고른, v.컷.length - 1); 클립새로(v); 고른보이기(v);
+  },
+  클립자동: async () => {
+    const v = 지금(); if (!v.자료) return;
+    if (!(await 확인시트('자동 편집으로 돌아갈까요?', '직접 바꾼 순서·길이를 지우고, 처음처럼 딸깍이 알아서 클립을 나눠 저화질로 다시 만들어요.', '되돌려서 다시 만들기', false))) return;
+    클립멈춤(v);
+    try {
+      const j = await api(`jobs/${v.id}/clips`, { method: 'POST', body: { 되돌리기: true, 다음: '저화질' } });
+      v.원래 = JSON.stringify(v.컷);
+      뒤로(); const 위 = 지금(); if (위.이름 === '작업') { 위.자료 = j; 다시그리기(위, false); 돌기(); }
+      토스트('자동 편집으로 저화질을 다시 만들어요');
+    } catch (e) { 토스트(e.message); }
+  },
+  클립저장: async t => {
+    const v = 지금(), 다음 = t.dataset.다음; if (!v.자료) return;
+    클립멈춤(v);
+    if (!클립바뀜(v)) {                          // 바꾼 것 없이 '고화질 만들기' = 검수 화면의 '좋아요'와 같다
+      if (다음 !== '고화질' || v.상태 !== 'review') return;
+      뒤로(); await 작업명령('approve'); 토스트('고화질로 만들게요'); return;
+    }
+    t.disabled = true; const 원래 = t.textContent; t.innerHTML = '<span class="돌이 작게"></span>';
+    try {
+      const 컷 = v.컷.map(c => c.종류 === '영상' ? { 자료: c.자료, 구간: c.구간 } : { 자료: c.자료, 길이: c.길이 });
+      const j = await api(`jobs/${v.id}/clips`, { method: 'POST', body: { 컷, 다음 } });
+      v.원래 = JSON.stringify(v.컷);
+      뒤로(); const 위 = 지금(); if (위.이름 === '작업') { 위.자료 = j; 다시그리기(위, false); 돌기(); }
+      토스트(다음 === '고화질' ? '바꾼 순서·길이로 고화질을 만들어요' : '바꾼 순서·길이로 저화질을 다시 만들어요');
+    } catch (e) { 토스트(e.message); t.disabled = false; t.textContent = 원래; }
+  },
   자막고름: t => {
     const v = 지금(); v.고른 = +t.dataset.i;
     $$('.자막칩:not(.제목칩)', v.el).forEach((b, i) => b.classList.toggle('켬', i === v.고른));
@@ -2754,6 +3263,11 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => {
   const t = e.target, 폼 = 앱.폼, v = 지금();
   if (t.dataset.밀기) 밀기칠(t);
+  if (v && v.이름 === '클립편집' && v.자료) {
+    const c = v.컷[v.고른];
+    if (t.dataset.밀기 === '클립길이' && c && c.종류 === '사진') { c.길이 = Math.round(+t.value * 10) / 10; 클립숫자(v); }
+    return;
+  }
   if (v && v.이름 === '자막편집' && v.자료) {
     const x = v.자료.자막[v.고른];
     if (t.id === '자막입력') { x.글 = t.value; 편집그리기(v); 편집표시(v); }
