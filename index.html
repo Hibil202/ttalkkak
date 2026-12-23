@@ -718,7 +718,7 @@ body.시트열림 #토스트{bottom:auto;top:calc(env(safe-area-inset-top) + 58p
 <script>
 'use strict';
 /* ════════════════ 기본 ════════════════ */
-const 화면버전 = '2026-12-23-앱';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
+const 화면버전 = '2026-12-23-앱2';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
 const 고정페이지 = location.hostname.endsWith('github.io');
 const 안전주소 = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/;
 let API = 고정페이지 ? '' : location.origin;
@@ -2914,7 +2914,9 @@ function 말에맞추기(v) {             // 모자라거나 남는 시간을 �
         ${가족}</div>${막힘}
       <div class="설명글">초대 링크를 연 사람마다 자기 영상만 보여요. 한 사람이 하루 ${초.하루 || 3}개까지 만들 수 있고, 내 영상이 먼저 만들어져요. 허락을 켜 두면 링크가 퍼져도 내가 허락한 사람만 만들 수 있어요.</div></div>`;
   }
-  return 막대('설정', '홈') + `
+  const 앱줄 = !앱다리 && 아이폰 && 나.주인 ? `<div class="묶음"><div class="판"><button class="줄" data-act="앱연결"><span>아이폰 앱에 연결</span><span class="값" style="color:var(--blue)"><span>연결</span></span></button></div>
+      <div class="설명글">새로 깐 딸깍 앱을 쓰려면 처음에 한 번만 누르세요</div></div>` : '';
+  return 막대('설정', '홈') + `${앱줄}
     <div class="묶음"><div class="머리">화면</div><div class="판"><div class="칸">${나눔('테마', [['자동', '자동'], ['밝게', '밝게'], ['어둡게', '어둡게']], localStorage.getItem('딸깍테마') || '자동')}</div></div>
       <div class="설명글">자동은 아이폰 설정(밝게·어둡게)을 따라가요</div></div>
     <div class="묶음"><div class="판">${알림줄}</div>${정보창('알림', 앱다리 ? '완성 알림은 전에 홈 화면에 추가해 둔 웹 딸깍이 보내요(무료 개발 계정 앱은 알림을 직접 받을 수 없어요). 웹 딸깍을 지우지 말고 폴더에 넣어 두세요.' : '사파리 아래 공유 단추 → \'홈 화면에 추가\'로 딸깍을 추가한 뒤, 홈 화면의 딸깍에서 알림을 켤 수 있어요.')}</div>
@@ -3331,6 +3333,7 @@ const 행동 = {
     const u = (지금().자료 || {}).업로드 || {}, 글 = t.dataset.k === '태그' ? (u.태그 || []).join(', ') : (u[t.dataset.k] || '');
     try { await navigator.clipboard.writeText(글); 토스트('복사했어요'); } catch (e) { 토스트('복사하지 못했어요'); }
   },
+  앱연결: () => { location.href = 'ttalkkak://key?k=' + encodeURIComponent(키); },
   링크복사: async t => { try { await navigator.clipboard.writeText(t.dataset.u); 토스트('링크를 복사했어요'); } catch (e) { 토스트('복사하지 못했어요'); } },
   초대새로: async () => { if (!(await 확인시트('초대 링크를 바꿀까요?', '이미 들어온 사람은 그대로 쓰고, 예전 링크로는 새로 들어올 수 없어요.', '바꾸기', false))) return; await 손님명령({ 동작: '초대새로' }, '새 초대 링크를 만들었어요'); },
   초대켬끔: t => { const 켬 = t.getAttribute('aria-checked') !== 'true'; t.setAttribute('aria-checked', 켬); 손님명령({ 동작: 켬 ? '초대켜기' : '초대끄기' }, 켬 ? '초대 링크를 켰어요' : '초대 링크를 껐어요. 이제 링크로 새로 들어올 수 없어요'); },
@@ -3585,7 +3588,7 @@ async function 프리셋받기() { try { 앱.프리셋 = (await api('presets')).
 function 한쪽(안) { $('#무대').innerHTML = `<section class="쪽"><div class="안">${안}</div></section>`; }
 function 앱테마() { const t = localStorage.getItem('딸깍테마'); 부탁('theme', { mode: t === '밝게' ? 'light' : t === '어둡게' ? 'dark' : 'auto' }); }
 function 키없음() {
-  한쪽(`<div class="전체말"><b>키가 없는 주소예요</b><span>처음 받은 전체 링크로 다시 열어 주세요.<br>링크를 붙여 넣어도 돼요.</span>
+  한쪽(`<div class="전체말">${앱다리 ? '<b>한 번만 연결해 주세요</b><span>전에 쓰던 홈 화면 딸깍을 열고<br>설정 → 아이폰 앱에 연결을 누르세요.<br>받은 링크를 붙여 넣어도 돼요.</span>' : '<b>키가 없는 주소예요</b><span>처음 받은 전체 링크로 다시 열어 주세요.<br>링크를 붙여 넣어도 돼요.</span>'}
     <input id="링크칸" class="입력" type="url" placeholder="받은 링크" style="margin-top:12px;max-width:340px">
     <button class="단추" style="max-width:340px" onclick="(function(){const v=document.getElementById('링크칸').value;const m=v.match(/[#&]([ki])=([A-Za-z0-9_-]+)/);if(!m)return;if(m[1]==='k')localStorage.setItem('딸깍키',m[2]);history.replaceState(null,'',location.pathname+'#'+m[1]+'='+m[2]);location.reload();})()">열기</button></div>`);
 }
