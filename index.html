@@ -659,6 +659,7 @@ body.시트열림 #토스트{bottom:auto;top:calc(env(safe-area-inset-top) + 58p
 .제줄{position:relative;white-space:nowrap;width:max-content}
 .제줄.잡힘{filter:drop-shadow(0 0 6px rgba(49,130,246,.9))}   /* 끄는 줄 표시 */
 .제줄 .겹{display:block;position:relative}
+.제줄 .줄판{position:absolute;display:block}   /* 줄 뒤 색 상자·형광펜 */
 .제줄 .겹.위{position:absolute;left:0;top:0}
 .제블록.팝{animation:제팝 .42s cubic-bezier(.34,1.56,.64,1) both}
 .제블록.줌인{animation:제줌 .6s cubic-bezier(.22,1,.36,1) both}
@@ -729,7 +730,7 @@ body.시트열림 #토스트{bottom:auto;top:calc(env(safe-area-inset-top) + 58p
 <script>
 'use strict';
 /* ════════════════ 기본 ════════════════ */
-const 화면버전 = '2026-12-23-앱5';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
+const 화면버전 = '2026-12-23-앱6';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
 const 고정페이지 = location.hostname.endsWith('github.io');
 const 안전주소 = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/;
 let API = 고정페이지 ? '' : location.origin;
@@ -1095,6 +1096,7 @@ function 제목합치기(설정) {             // 엔진 제목.합치기 와 �
   const th = 제목테마(설정.테마), o = { 테마: th.이름, 방식: ['자동', '직접', '끔'].includes(설정.방식) ? 설정.방식 : '자동' };
   제목키들.forEach(k => { o[k] = 설정[k] !== undefined && 설정[k] !== null && 설정[k] !== '' ? 설정[k] : (th[k] !== undefined ? th[k] : 0); });
   if (o.움직임 === '나타남') o.움직임 = '서서히';          // 스르륵은 2026-12-08 밤 지움
+  ['줄꾸밈', '한줄', '최대높이', '최대폭'].forEach(k => { if (th[k]) o[k] = th[k]; });   // 테마 고유 모양(2026-12-23 설교 영상 테마)
   o.윗줄 = 설정.윗줄 || ''; o.매장 = 설정.매장 || ''; o.줄 = 설정.줄 || []; o.줄위치 = 설정.줄위치 || [];
   return o;
 }
@@ -1110,6 +1112,25 @@ function 제목칠하기(글줄들, 테마) {     // 엔진 제목.자동칠하�
     return [{ 글: 말.slice(0, -1).join(' ') + ' ', 색: th.단어색[0][0], 테: th.단어색[0][1] }, { 글: 말[말.length - 1], 색: th.단어색[1][0], 테: th.단어색[1][1] }];
   });
   return 글줄들.map((글, i) => { const c = 색들[Math.min(i, 색들.length - 1)]; return [{ 글, 색: c[0], 테: c[1] }]; });
+}
+function 제목줄꾸밈(st, i, n) {          // 엔진 제목._줄꾸밈 과 같게
+  const 목 = st.줄꾸밈 || [{}];
+  return n === 1 ? 목[st.한줄 === '첫' ? 0 : 목.length - 1] : 목[Math.min(i, 목.length - 1)];
+}
+function 제목줄맞추기(글줄들, 테마) {     // 엔진 제목.줄맞추기 와 같게: 테마가 정한 줄 수(강조상자 = 3줄)로 다시 나눔
+  const n = 제목테마(테마).줄수, 줄 = (글줄들 || []).map(x => String(x).trim()).filter(Boolean), 말 = 줄.join(' ').split(/\s+/);
+  if (!n || 말.length < n || 줄.length >= n) return 줄;
+  let 고 = null, 낮 = 1e9;
+  const 자르기 = 점 => {
+    if (점.length === n) {
+      const 끝 = [...점, 말.length], 길 = 점.map((a, i) => 말.slice(a, 끝[i + 1]).join(' ').length);
+      const 값 = Math.max(...길) * 10 - Math.min(...길) + 점.slice(1).reduce((s, i) => s + (붙는말.test(말[i]) || 꾸밈말.includes(말[i - 1]) ? 90 : 0), 0);
+      if (값 < 낮) { 낮 = 값; 고 = 끝; } return;
+    }
+    for (let i = 점[점.length - 1] + 1; i < 말.length; i++) 자르기([...점, i]);
+  };
+  자르기([0]);
+  return 고.slice(0, -1).map((a, i) => 말.slice(a, 고[i + 1]).join(' '));
 }
 const 제목예시 = { 쇼핑: ['코스트코', '방금 나왔어요', '따끈따끈한', '핫신상템'], 맛집: ['성심당', '홍시케이크'], 브이로그: ['보증금 100 월 11', '신축 복층 사는 법'], 노트: ['꼭 알아야 할', '3가지'], 설교: ['교회에도', '불편한 사람이 있다면'] };
 function 제목줄글(줄) { return (줄 || []).map(z => z.map(c => c.글).join('').replace(/\s+/g, ' ').trim()); }
@@ -1130,13 +1151,15 @@ function 제목그리기(무대, st, { 로고주소 = null, 움직임 = false } 
     return `<span style="${css}paint-order:stroke fill">${esc(c.글).replace(/ /g, '&nbsp;')}</span>`;
   }).join('');
   const 줄높이 = 제목줄높이(st, st.크기 / 0.72);
-  const 줄들 = st.줄.map((z, i) => `<div class="제줄" style="top:${+(st.줄위치 || [])[i] || 0}px;height:${줄높이}px;line-height:${줄높이}px;transform-origin:${정 === '왼쪽' ? 'left' : 정 === '오른쪽' ? 'right' : 'center'} center;transform:scaleX(${st.글자폭 / 100})">${테 > 0 ? `<span class="겹">${조각(z, false)}</span><span class="겹 위">${조각(z, true)}</span>` : `<span class="겹">${조각(z, true)}</span>`}</div>`).join('');
+  const 꾸 = st.줄.map((_, i) => 제목줄꾸밈(st, i, st.줄.length));
+  꾸.forEach(g => { if (g.꼴) 글꼴불러오기(g.꼴).then(ok => { if (ok && b.isConnected) 제목맞추기(무대, b, st); }); });
+  const 줄들 = st.줄.map((z, i) => `<div class="제줄" style="${꾸[i].꼴 ? `font-family:'딸깍_${esc(꾸[i].꼴)}',sans-serif;` : ''}top:${+(st.줄위치 || [])[i] || 0}px;height:${줄높이}px;line-height:${줄높이}px;transform-origin:${정 === '왼쪽' ? 'left' : 정 === '오른쪽' ? 'right' : 'center'} center;transform:scaleX(${st.글자폭 / 100})">${꾸[i].상자 || 꾸[i].형광 ? `<i class="줄판" style="background:${꾸[i].상자 || 꾸[i].형광}"></i>` : ''}${테 > 0 ? `<span class="겹">${조각(z, false)}</span><span class="겹 위">${조각(z, true)}</span>` : `<span class="겹">${조각(z, true)}</span>`}</div>`).join('');
   b.style.alignItems = 정렬;
   const 새글 = (로고주소 === '자리' ? `<div class="로고칸 로고자리" style="width:600px;height:260px;margin-bottom:54px"><span>매장 로고</span></div>`
     : 로고주소 ? `<div class="로고칸" style="padding:54px;margin-bottom:54px"><img src="${esc(로고주소)}" alt="" style="width:492px;height:auto"></div>` : '') +
     (st.윗줄 ? `<canvas class="윗상자" data-글="${esc(st.윗줄)}" style="margin-bottom:30px"></canvas>` : '') +
     `<div class="줄들" style="font-family:'딸깍_${esc(st.글꼴)}',-apple-system,sans-serif;font-size:${fs}px;opacity:${st.투명 / 100};align-items:${정렬}">${줄들}</div>`;
-  const 틀 = JSON.stringify([st.줄.map(z => z.map(c => c.글)), 테 > 0, 로고주소, st.윗줄]);
+  const 틀 = JSON.stringify([st.줄.map(z => z.map(c => c.글)), 테 > 0, 로고주소, st.윗줄, st.줄꾸밈 || 0]);
   if (b.dataset.틀 === 틀) {                          // 글·모양 틀이 같으면 style 만 바꾼다(색·굵기가 뚝 끊기지 않고 부드럽게)
     const 임 = document.createElement('div'); 임.innerHTML = 새글;
     const 새것 = 임.querySelectorAll('*'), 옛것 = b.querySelectorAll('*');
@@ -1197,19 +1220,29 @@ function 제목맞추기(무대, b, st) {          // 1080 폭 좌표로 만든 
   $$('canvas.윗상자', b).forEach(윗상자그리기);
   const 선 = 제목선(st), 폭배 = st.글자폭 / 100, 줄목 = $$('.제줄', b);
   const 글들 = 줄목.map(x => { const g = $('.겹', x); return g ? g.textContent.replace(/\u00a0/g, ' ') : ''; });
+  const 꾸 = 줄목.map((_, i) => 제목줄꾸밈(st, i, 줄목.length)), 꼴 = 꾸.map(g => g.꼴 || st.글꼴), 배 = 꾸.map(g => g.배 || 1), 선들 = 꾸.map(g => g.꼴 ? +st.테두리 || 0 : 선);
   let px = st.크기 / 0.72;
   for (let i = 0; i < 14; i++) {
-    const 넓 = Math.max(0, ...글들.map(g => { if (!g) return 0; const m = 글자재기(st.글꼴, px, g); return ((Math.max(0, m.actualBoundingBoxLeft) + m.actualBoundingBoxRight) * 1.012 + 선 * 2) * 폭배; }));
-    if (넓 <= 960) break;
+    const 높들 = 줄목.map((_, k) => 가잉크(꼴[k], px * 배[k]).h + 선들[k] * 2);
+    const 넓 = Math.max(0, ...글들.map((g, k) => { if (!g) return 0; const m = 글자재기(꼴[k], px * 배[k], g); return ((Math.max(0, m.actualBoundingBoxLeft) + m.actualBoundingBoxRight) * 1.012 + 선들[k] * 2) * 폭배 + (꾸[k].상자 ? .4 * 높들[k] : 0); }));
+    const 높 = 높들.reduce((s, h, k) => s + h * (k === 높들.length - 1 ? 1 : st.줄간격 / 100 + .22), 0);
+    if (넓 <= (st.최대폭 || 960) && 높 <= (st.최대높이 || 9999)) break;
     px *= 0.93;
   }
   줄들.style.fontSize = px + 'px';
-  const 가 = 가잉크(st.글꼴, px), 칸 = 가.h + 선 * 2, 사이 = 칸 * (st.줄간격 / 100 - 1) + 칸 * 0.22;
-  const 내림 = 선 - (칸 / 2 + (가.fa - 가.fd) / 2 - 가.위);        // 줄 칸(line-height=칸)의 기준선 = 칸/2 + (fa−fd)/2
+  let 큰칸 = 0;
   줄목.forEach((x, i) => {
+    const 가 = 가잉크(꼴[i], px * 배[i]), 칸 = 가.h + 선들[i] * 2, 상 = 꾸[i].상자 ? 칸 * .16 : 0;
+    큰칸 = st.줄꾸밈 ? Math.max(큰칸, 칸) : 큰칸 || 칸;
+    const 내림 = 선들[i] - (칸 / 2 + (가.fa - 가.fd) / 2 - 가.위);        // 줄 칸(line-height=칸)의 기준선 = 칸/2 + (fa−fd)/2
+    x.style.fontSize = 배[i] !== 1 ? px * 배[i] + 'px' : '';
     x.style.height = x.style.lineHeight = 칸 + 'px';
-    x.style.marginBottom = i < 줄목.length - 1 ? 사이 + 'px' : '0px';
+    x.style.marginTop = 상 + 'px';
+    x.style.marginBottom = (i < 줄목.length - 1 ? 큰칸 * (st.줄간격 / 100 - 1) + 큰칸 * 0.22 : 0) + 상 + 'px';
+    x.style.marginLeft = x.style.marginRight = 꾸[i].상자 ? 칸 * .2 + 'px' : '';
     x.style.transform = `scaleX(${폭배})`;
+    const 판 = $('.줄판', x);
+    if (판) Object.assign(판.style, 꾸[i].상자 ? { left: -칸 * .2 / 폭배 + 'px', right: -칸 * .2 / 폭배 + 'px', top: -상 + 'px', bottom: -상 + 'px' } : { left: -칸 * .12 + 'px', right: -칸 * .12 + 'px', top: 칸 * .52 + 'px', bottom: -칸 * .1 + 'px' });
     $$('.겹', x).forEach(g => { g.style.top = 내림 + 'px'; });
   });
   const w = b.offsetWidth, h = b.offsetHeight;
@@ -1220,7 +1253,7 @@ function 제목맞추기(무대, b, st) {          // 1080 폭 좌표로 만든 
 // 테마 미리보기(카드 속 작은 글씨) — 그 테마 글꼴로 '가나다'
 function 테마샘플(t) {
   const 샘글 = { 마트하울: ['코스트코', '신상템'], 맛집손글씨: ['대전 빵지순례'], 감성손글씨: ['하루 기록'], 꿀템: ['다이소', '꿀템 5개'],
-    미니멀: ['오늘의 언박싱'], 예능팝: ['국물 미쳤다', '진짜로'], 감성명조: ['조용한 하루'] };
+    미니멀: ['오늘의 언박싱'], 예능팝: ['국물 미쳤다', '진짜로'], 감성명조: ['조용한 하루'], 강조상자: ['기도', '응답', '비결'] };
   const 줄 = 제목칠하기(샘글[t.이름] || ['딸깍 제목', '이렇게'], t.이름);
   글꼴불러오기(t.글꼴);
   const 테 = Math.min(2.4, (t.테두리 || 0) * .28), 굵 = (t.굵게 || 0) * .2;
@@ -1526,12 +1559,12 @@ function 설교폼만들기(v) {
   폼.글 = Object.assign({}, (j.설정 || {}).글);
   폼.설교 = { 부모: v.id, 종류: j.설교.종류, 후보: j.설교.후보, 고른: [], 고침: {} };
   Object.assign(폼.설정, { 목소리원천: 원고 ? 'TTS' : '녹음', 그림방식: '자동', 배경장면: '', 효과: false, 효과음: false });
-  설교스타일입히기(폼, 폼.c.설교기본);
+  설교스타일입히기(폼, j.설교.종류 === '영상' ? 폼.c.설교영상기본 || 폼.c.설교기본 : 폼.c.설교기본);
   return 폼;
 }
 function 설교스타일입히기(폼, k) {
   const 묶 = 묶음찾기(k); if (!묶) return;
-  ['자막색', '자막테두리', '자막테두리색'].forEach(x => delete 폼.설정[x]);
+  ['자막색', '자막테두리', '자막테두리색', '제목계속'].forEach(x => delete 폼.설정[x]);
   const 끔 = (폼.설정.제목글씨 || {}).방식 === '끔';
   Object.assign(폼.설정, JSON.parse(JSON.stringify(묶.설정)));
   if (끔) 폼.설정.제목글씨.방식 = '끔';
@@ -1558,7 +1591,8 @@ function 틀이름(s) { return ((앱.폼.c.틀 || []).find(x => x[0] === (s.틀 
 const 배경이름표 = { 바다밤: '밤바다', 불타는성: '불타는 성', 구름빛: '구름 빛', 문빛: '문 빛' };
 function 배경이름(n) { return 배경이름표[n] || n; }
 function 배경요약(s) { return s.그림방식 === '직접' ? '내 사진' + (앱.폼.자료.length ? ` ${앱.폼.자료.length}장` : '') : s.배경장면 ? 배경이름(s.배경장면) : '말에 맞춰 자동'; }
-function 설교바탕(s) { const t = s.틀 || '꽉차게'; return `설교틀_${t}${t === '창' || t === '글씨만' ? '_' + (s.틀색 || '밤') : ''}.jpg?v=2`; }
+function 틀색있나(t) { return !!((앱.폼.c.틀 || []).find(x => x[0] === t) || [])[3]; }
+function 설교바탕(s) { const t = s.틀 || '꽉차게'; return `${설교영상인가() ? '설교영상틀_' : '설교틀_'}${t}${틀색있나(t) ? '_' + (s.틀색 || '밤') : ''}.jpg?v=3`; }
 function 설교영상인가() { const 폼 = 앱.폼; return (폼.설교 ? 폼.설교.종류 : 폼.설교종류) === '영상'; }
 function 설교화면줄(s) {                  // 화면 틀·배경·말씀 표시(꾸미기 화면과 '설정 바꾸기' 둘 다)
   const 글 = 앱.폼.글;
@@ -1566,9 +1600,10 @@ function 설교화면줄(s) {                  // 화면 틀·배경·말씀 표
     ${설교영상인가() || s.틀 === '글씨만' ? '' : `<button class="줄" data-act="설교배경"><span>배경</span><span class="값"><span>${esc(배경요약(s))}</span>${아이콘.다음}</span></button>`}
     <div class="줄"><span>말씀 표시</span>${스위치('말씀표시', s.말씀표시, '말씀 표시')}</div>
     <div class="펼침 나레칸${s.말씀표시 ? ' 열림' : ''}" id="말씀칸" ${s.말씀표시 ? '' : 'inert'}><div>
-      ${[['본문', '누가복음 6:12-16'], ['교회 이름', '새봄교회']].map(([k, 예]) => `<label class="필드"><span>${k}</span><input type="text" ${글속성} data-글="${k}" value="${esc(글[k] || '')}" placeholder="${예}" enterkeyhint="done"></label>`).join('')}
+      ${[['본문', '누가복음 6:12-16'], ['교회 이름', '새봄교회'], ['설교자', '홍길동 목사']].map(([k, 예]) => `<label class="필드"><span>${k}</span><input type="text" ${글속성} data-글="${k}" value="${esc(글[k] || '')}" placeholder="${예}" enterkeyhint="done"></label>`).join('')}
     </div></div>`;
 }
+function 제목계속줄(s) { return 설교영상인가() ? `<div class="줄"><span>제목 끝까지 보이기</span>${스위치('켜기', s.제목계속, '제목 끝까지 보이기', 'data-k="제목계속"')}</div>` : ''; }
 function 설교목소리줄(s) {
   const 목 = (앱.설정표.목소리 || []).find(x => x.이름 === s.목소리) || {};
   return `<button class="줄" data-act="목소리"><span>목소리</span><span class="값"><span>${esc(목.느낌 || s.목소리 || '')}</span>${아이콘.다음}</span></button>
@@ -1581,7 +1616,7 @@ function 설교고치기화면(폼, 단추글, 막힘) {
   <div class="묶음"><div class="머리">글자</div><div class="판">
     <button class="줄" data-act="제목열기"><span>제목</span><span class="값"><span id="제목요약">${esc(제목요약글(s))}</span>${아이콘.다음}</span></button>
     <button class="줄" data-act="자막"><span>자막 모양</span><span class="값"><span id="자막요약">${esc(자막요약글(s))}</span>${아이콘.다음}</span></button>
-    <div class="줄"><span>자막 보이기</span>${스위치('켜기', s.자막표시, '자막 보이기', 'data-k="자막표시"')}</div></div></div>
+    ${제목계속줄(s)}<div class="줄"><span>자막 보이기</span>${스위치('켜기', s.자막표시, '자막 보이기', 'data-k="자막표시"')}</div></div></div>
   <div class="묶음"><div class="머리">화면</div><div class="판">${설교화면줄(s)}</div></div>
   ${s.목소리원천 === 'TTS' ? `<div class="묶음"><div class="머리">나레이션</div><div class="판">${설교목소리줄(s)}</div></div>` : ''}
   <div class="묶음"><div class="머리">소리</div><div class="판">${설교배경음칸(s)}</div></div>
@@ -1594,14 +1629,15 @@ function 설교배경음칸(s) {
 }
 화면.설교꾸미기 = () => {
   const 폼 = 앱.폼, s = 폼.설정, 설 = 폼.설교, TTS = s.목소리원천 === 'TTS';
-  const 칸 = (앱.설정표.묶음 || []).filter(x => x.카테고리 === '설교').map(x => `<button class="스타일칸 설교칸" data-act="설교스타일" data-n="${esc(x.열쇠)}" aria-pressed="${폼.묶음 === x.열쇠}">
-      <img src="설교_${esc(x.열쇠.replace(/ /g, ''))}.jpg?v=3" alt="${esc(x.설명)}"><span>${esc(x.이름)}</span></button>`).join('');
+  const 영상 = 설.종류 === '영상', 모두 = (앱.설정표.묶음 || []).filter(x => x.카테고리 === '설교'), 칸들 = 목 => 목.map(x => `<button class="스타일칸 설교칸" data-act="설교스타일" data-n="${esc(x.열쇠)}" aria-pressed="${폼.묶음 === x.열쇠}">
+      <img src="${영상 ? '설교영상_' : '설교_'}${esc(x.열쇠.replace(/ /g, ''))}.jpg?v=4" loading="lazy" alt="${esc(x.설명)}"><span>${esc(x.이름)}</span></button>`).join('');
   const 줄 = 설.고른.map(id => `<button class="줄 세부줄" data-act="설교내용" data-id="${esc(id)}"><span class="글"><b>${esc(설교제목(id))}</b><small>${esc(설교요약(id))}</small></span>${아이콘.다음}</button>`).join('');
   const 목소리판 = 설.종류 === '영상' ? '' : `<div class="묶음"><div class="머리">나레이션</div><div class="판">${설.종류 === '원고' ? 설교목소리줄(s)
     : `<div class="칸">${나눔('목소리원천', [['녹음', '설교 목소리'], ['TTS', 'AI 나레이션']], s.목소리원천)}</div>
       <div class="펼침 나레칸${TTS ? ' 열림' : ''}" id="나레칸" ${TTS ? '' : 'inert'}><div>${설교목소리줄(s)}</div></div>`}</div></div>`;
   return 막대('설교 꾸미기', '후보') + `
-  <div class="묶음"><div class="머리">스타일<span class="오른">${esc((묶음찾기(폼.묶음) || {}).설명 || '')}</span></div><div class="스타일판">${칸}</div></div>
+  <div class="묶음"><div class="머리">스타일<span class="오른">${esc((묶음찾기(폼.묶음) || {}).설명 || '')}</span></div><div class="스타일판">${칸들(모두.filter(x => !!x.영상 === 영상))}</div></div>
+  ${영상 ? `<div class="묶음"><div class="머리">차분한 스타일</div><div class="스타일판">${칸들(모두.filter(x => !x.영상 && x.열쇠 !== '말씀 글판'))}</div></div>` : ''}
   <div class="묶음"><div class="머리">제목·내용${정보단추('설교내용')}</div>
     ${정보창('설교내용', TTS ? '영상마다 제목을 고르거나 직접 쓰고, 나레이션이 읽을 글을 고칠 수 있어요.' : '영상마다 제목을 고르거나 직접 쓰고, 필요 없는 문장을 뺄 수 있어요. 뺀 문장은 소리와 화면에서도 잘라내요.')}
     <div class="판">${줄}</div></div>
@@ -1609,7 +1645,7 @@ function 설교배경음칸(s) {
   <div class="묶음"><div class="머리">글자</div><div class="판">
     <button class="줄" data-act="제목열기"><span>제목 모양</span><span class="값"><span>${esc(제목요약글(s).replace(/^자동 · /, ''))}</span>${아이콘.다음}</span></button>
     <button class="줄" data-act="자막"><span>자막 모양</span><span class="값"><span>${esc(자막요약글(s))}</span>${아이콘.다음}</span></button>
-    <div class="줄"><span>자막 보이기</span>${스위치('켜기', s.자막표시, '자막 보이기', 'data-k="자막표시"')}</div></div></div>
+    ${제목계속줄(s)}<div class="줄"><span>자막 보이기</span>${스위치('켜기', s.자막표시, '자막 보이기', 'data-k="자막표시"')}</div></div></div>
   <div class="묶음"><div class="머리">화면</div><div class="판">${설교화면줄(s)}</div></div>
   <div class="묶음"><div class="머리">소리</div><div class="판">
     ${설교배경음칸(s)}</div></div>
@@ -1631,8 +1667,8 @@ function 설교배경음칸(s) {
 };
 후처리.설교내용 = v => { $$('textarea.글상자', v.el).forEach(t => 늘이기(t, true)); };
 화면.설교틀 = () => {
-  const s = 앱.폼.설정, 지금틀 = s.틀 || '꽉차게', 색 = 지금틀 === '창' || 지금틀 === '글씨만';
-  const 칸 = (앱.폼.c.틀 || []).map(([k, 이름]) => `<button class="스타일칸 설교칸" data-act="틀고름" data-n="${k}" aria-pressed="${k === 지금틀}"><img src="${설교바탕({ 틀: k, 틀색: s.틀색 })}" alt=""><span>${esc(이름)}</span></button>`).join('');
+  const s = 앱.폼.설정, 지금틀 = s.틀 || '꽉차게', 색 = 틀색있나(지금틀), 영상 = 설교영상인가();
+  const 칸 = (앱.폼.c.틀 || []).filter(x => x[0] === 지금틀 || (영상 ? x[0] !== '글씨만' : !x[2])).sort((a, b) => 영상 ? !!b[2] - !!a[2] : 0).map(([k, 이름]) => `<button class="스타일칸 설교칸" data-act="틀고름" data-n="${k}" aria-pressed="${k === 지금틀}"><img src="${설교바탕({ 틀: k, 틀색: s.틀색 })}" alt=""><span>${esc(이름)}</span></button>`).join('');
   return 막대('화면 틀', '뒤로') + `<div class="스타일판">${칸}</div>
     ${색 ? `<div class="묶음"><div class="머리">바탕색</div><div class="판"><div class="칸 좁"><div class="색들">${(앱.폼.c.틀색 || []).map(([k, c]) => `<button class="색" style="background:${c}" data-act="틀색고름" data-n="${k}" aria-pressed="${k === (s.틀색 || '밤')}" aria-label="${k}"></button>`).join('')}</div></div></div></div>` : ''}
     <div class="아래바"><button class="단추" data-act="뒤로">완료</button></div>`;
@@ -1657,9 +1693,9 @@ function 제목요약글(s) {
   if (t.방식 === '직접') return 제목줄글(t.줄).join(' ') || '직접 입력';
   return '자동' + (테 ? ' · ' + 테 : '');
 }
-const 테마이름표 = { 마트하울: '마트', 큰제목: '큰 제목', 감성손글씨: '감성 손글씨', 맛집손글씨: '맛집 손글씨', 깔끔: '깔끔', 꿀템: '꿀템', 미니멀: '미니멀', 예능팝: '예능 팝', 감성명조: '감성 명조', 설교명조: '큰 명조', 왼쪽명조: '왼쪽 명조', 큰글씨제목: '큰 글씨', 종이명조: '종이 명조', 창제목: '창 제목' };
+const 테마이름표 = { 마트하울: '마트', 큰제목: '큰 제목', 감성손글씨: '감성 손글씨', 맛집손글씨: '맛집 손글씨', 깔끔: '깔끔', 꿀템: '꿀템', 미니멀: '미니멀', 예능팝: '예능 팝', 감성명조: '감성 명조', 설교명조: '큰 명조', 왼쪽명조: '왼쪽 명조', 큰글씨제목: '큰 글씨', 종이명조: '종이 명조', 창제목: '창 제목', 노랑띠: '흰 · 노랑', 흰띠제목: '얇게 · 굵게', 명조띠: '명조 두 단', 담백제목: '담백', 큰흰제목: '꽉 찬 흰 글씨', 은혜제목: '빨강 흰 테', 형광제목: '형광펜', 무대제목: '굵은 흰 글씨', 강조상자: '빨간 상자', 고백제목: '손글씨 고백', 작은제목: '작은 제목', 포인트색: '끝말 색' };
 // 설교 화면에는 설교에 어울리는 것만, 다른 카테고리에는 설교 전용을 빼고 보인다(2026-12-23)
-const 설교제목들 = ['깔끔', '미니멀', '감성명조'], 설교자막들 = ['기본', '볼드', '블랙박스', '감성명조', '수트', '원티드', '고운돋움', '흰글씨'];
+const 설교제목들 = ['깔끔', '미니멀', '감성명조'], 설교자막들 = ['기본', '볼드', '블랙박스', '감성명조', '수트', '원티드', '고운돋움', '흰글씨', '손글씨'];
 function 설교거르기(목, 더, 지금값) {
   const 설 = !!앱.폼 && 앱.폼.c.이름 === '설교';
   return 목.filter(x => x.이름 === 지금값 || (설 ? x.설교 || 더.includes(x.이름) : !x.설교)).sort((a, b) => 설 ? !!b.설교 - !!a.설교 : 0);
@@ -2308,8 +2344,8 @@ function 제목미리(v, 움직임 = false) {
   const st = 제목합치기(v.t);
   let 줄, 흐림 = false;
   if (st.방식 === '직접' && v.t.줄 && v.t.줄.length) 줄 = v.t.줄;
-  else if (st.방식 === '직접') { 줄 = 제목칠하기(제목예시줄(v), st.테마); 흐림 = true; }
-  else 줄 = 제목칠하기(제목예시줄(v), st.테마);
+  else if (st.방식 === '직접') { 줄 = 제목칠하기(제목줄맞추기(제목예시줄(v), st.테마), st.테마); 흐림 = true; }
+  else 줄 = 제목칠하기(제목줄맞추기(제목예시줄(v), st.테마), st.테마);
   st.줄 = 줄;
   // '자리' = 아직 로고 없음 → 들어갈 자리만. 매장 이름이 없으면 엔진도 로고를 넣지 않으니, 직접 켰을 때만 자리 표시(2026-12-09)
   const 로고주소 = !st.로고 ? null : v.로고.상태 === '있음' ? 주소(v.로고.주소) : (매장이름(v) || v.t.로고 === true || (v.대상 === '폼' && ['쇼핑', '맛집'].includes(앱.폼.카테고리))) ? '자리' : null;   // '자리' = 아직 로고 없음 → 들어갈 자리만 표시
@@ -3306,6 +3342,15 @@ const 행동 = {
   틀고름: t => {
     const s = 앱.폼.설정, 새 = t.dataset.n, 전 = s.틀 || '꽉차게'; if (새 === 전) return;
     s.틀 = 새;
+    if (설교영상인가()) {            // 설교자 영상: 띠 색·자리가 틀마다 달라 그 틀을 쓰는 테마의 제목·자막을 같이 입힘(흰 띠에 흰 글씨가 되지 않게)
+      const 묶 = (앱.설정표.묶음 || []).filter(x => x.카테고리 === '설교').sort((p, q) => !!q.영상 - !!p.영상).find(x => (x.설정.틀 || '꽉차게') === 새);
+      if (묶) {
+        const 끔 = (s.제목글씨 || {}).방식 === '끔', 새값 = JSON.parse(JSON.stringify(묶.설정));
+        ['자막', '자막줄', '자막위치', '자막크기', '이름크기', '제목글씨', '틀색'].forEach(k => { s[k] = 새값[k]; });
+        s.제목계속 = !!새값.제목계속; delete s.자막색; if (끔) s.제목글씨.방식 = '끔'; 설교제목자리(s.제목글씨, 앱.폼);
+      }
+      다시그리기(); return;
+    }
     // 자막 높이와 종이용 진한 글씨·창 제목은 틀에 맞춰 같이 바꾼다(안 그러면 글씨가 안 보이거나 그림에 걸침)
     s.자막위치 = { 꽉차게: 1300, 은은하게: 1330, 영화: 1410, 종이: 1270, 창: 1390, 글씨만: 900 }[새] || s.자막위치;
     const 테 = (s.제목글씨 || {}).테마, 방 = (s.제목글씨 || {}).방식 || '자동';
