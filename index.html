@@ -104,7 +104,7 @@ input::placeholder,textarea::placeholder{color:var(--ph);opacity:1}
   border:none;background:none;width:100%;text-align:left;font-size:16px;font-weight:500;color:var(--fg)}
 button.줄{transition:background .15s}
 button.줄:active{background:var(--fill2)}
-.줄+.줄::before,.줄+.칸::before,.칸+.줄::before,.칸+.칸::before,.필드+.필드::before,.필드+.줄::before,.줄+.필드::before{content:"";position:absolute;left:18px;right:18px;top:0;border-top:1px solid var(--line)}
+.나레칸>div>.줄:first-child::before,.나레칸+.줄::before,.줄+.줄::before,.줄+.칸::before,.칸+.줄::before,.칸+.칸::before,.필드+.필드::before,.필드+.줄::before,.줄+.필드::before{content:"";position:absolute;left:18px;right:18px;top:0;border-top:1px solid var(--line)}
 .칸{display:flex;flex-direction:column;gap:12px;padding:16px 18px 18px;position:relative}
 .칸이름{font-size:16px;font-weight:500;display:flex;align-items:center}
 .칸머리{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:16px;font-weight:500;min-height:31px}
@@ -306,6 +306,8 @@ input[type=range].밀기::-moz-range-thumb{width:28px;height:28px;border:none;bo
 .세부줄>svg{flex-shrink:0;color:var(--sub2);transition:transform .28s var(--ease)}
 .세부줄[aria-expanded=true]>svg{transform:rotate(180deg)}
 .펼침.세부칸{margin-top:-16px}
+.펼침.나레칸{margin-top:0;opacity:0}
+.펼침.나레칸.열림{opacity:1}
 .세부칸>div{display:flex;flex-direction:column;gap:16px}
 .세부칸.열림>div{padding-top:16px}
 .후보줄 .글 small{color:var(--accentText);font-weight:600}
@@ -718,7 +720,7 @@ body.시트열림 #토스트{bottom:auto;top:calc(env(safe-area-inset-top) + 58p
 <script>
 'use strict';
 /* ════════════════ 기본 ════════════════ */
-const 화면버전 = '2026-12-23-앱2';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
+const 화면버전 = '2026-12-23-앱4';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
 const 고정페이지 = location.hostname.endsWith('github.io');
 const 안전주소 = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/;
 let API = 고정페이지 ? '' : location.origin;
@@ -1419,18 +1421,21 @@ function 새폼(카테고리, 편집 = null) {
   ${폼.편집 ? '' : `<div class="판" style="margin-top:6px"><button class="줄 세부줄" data-act="세부" aria-expanded="${열림}"><span class="글"><b>세부 설정</b><small id="세부요약">${esc(세부요약(폼))}</small></span>${아이콘.펼침}</button></div>`}
   <div class="펼침 세부칸${열림 ? ' 열림' : ''}" id="세부칸"><div>
   <div class="묶음"><div class="머리">영상</div><div class="판">
-    <div class="칸"><span class="칸이름">길이</span>${나눔('길이', 앱.설정표.길이.map(n => [n, n + '초']), s.길이)}</div>
+    <div class="칸"><span class="칸이름" style="display:flex;align-items:center">길이(초)${정보단추('길이')}</span>${나눔('길이', 앱.설정표.길이.map(n => [n, n || '자동']), s.길이)}</div>
     ${손글씨 ? '' : `<button class="줄" data-act="제목열기"><span>제목</span><span class="값"><span id="제목요약">${esc(제목요약글(s))}</span>${아이콘.다음}</span></button>
     <button class="줄" data-act="자막"><span>자막</span><span class="값"><span id="자막요약">${esc(자막요약글(s))}</span>${아이콘.다음}</span></button>
     <button class="줄" data-act="컷열기"><span>컷 편집 스타일</span><span class="값"><span id="컷요약">${esc(지금컷(s).이름)}</span>${아이콘.다음}</span></button>`}
-  </div></div>
+  </div>
+  ${정보창('길이', '자동으로 두면 올린 사진·영상의 양과 내용을 보고 15~60초 사이에서 가장 알맞은 길이를 정해요. 원하는 길이가 있으면 숫자를 골라 주세요.')}</div>
   <div class="묶음"><div class="머리">목소리</div><div class="판">
-    <button class="줄" data-act="목소리"><span>목소리</span><span class="값"><span>${esc(목.느낌 || s.목소리 || '')}</span>${아이콘.다음}</span></button>
-    <div class="칸"><span class="칸이름">말 빠르기${정보단추('말빠르기')}</span>${나눔('말빠르기', 말빠르기들, s.말빠르기 || 100)}</div>
     <div class="줄"><span>나레이션</span>${스위치('켜기', s.나레이션, '나레이션', 'data-k="나레이션"')}</div>
+    <div class="펼침 나레칸${s.나레이션 ? ' 열림' : ''}" id="나레칸" ${s.나레이션 ? '' : 'inert'}><div>
+      <button class="줄" data-act="목소리"><span>목소리</span><span class="값"><span>${esc(목.느낌 || s.목소리 || '')}</span>${아이콘.다음}</span></button>
+      <div class="칸"><span class="칸이름">말 빠르기${정보단추('말빠르기')}</span>${나눔('말빠르기', 말빠르기들, s.말빠르기 || 100)}</div>
+    </div></div>
     ${손글씨 ? '' : `<div class="줄"><span>말 자막</span>${스위치('켜기', s.자막표시, '말 자막', 'data-k="자막표시"')}</div>`}
   </div>
-  ${정보창('말빠르기', '나레이션을 읽는 빠르기예요. 대본은 그대로 두고 말만 천천히(또는 빠르게) 읽어서, 느리게 하면 영상이 그만큼 조금 길어져요(느리게는 약 15%). 자막은 말에 맞춰 저절로 맞춰져요. 고른 빠르기는 다음 영상에도 그대로 쓰고, 다 만든 뒤에도 검수 화면에서 들어 보고 바꿀 수 있어요. 목소리 고르는 화면의 ▶도 이 빠르기로 들려요.')}</div>
+  ${!s.나레이션 ? '' : 정보창('말빠르기', '나레이션을 읽는 빠르기예요. 대본은 그대로 두고 말만 천천히(또는 빠르게) 읽어서, 느리게 하면 영상이 그만큼 조금 길어져요(느리게는 약 15%). 자막은 말에 맞춰 저절로 맞춰져요. 고른 빠르기는 다음 영상에도 그대로 쓰고, 다 만든 뒤에도 검수 화면에서 들어 보고 바꿀 수 있어요. 목소리 고르는 화면의 ▶도 이 빠르기로 들려요.')}</div>
   <div class="묶음"><div class="머리">소리</div><div class="판">
     <div class="칸 배경음칸${s.배경음 ? '' : ' 꺼짐'}"><div class="칸머리"><span>배경음</span>${스위치('켜기', s.배경음, '배경음', 'data-k="배경음"')}</div>
       <div class="흐리게">${나눔('배경음모드', [['자동', '배경음 자동'], ['직접', '직접 적기']], s.배경음모드 === '직접' ? '직접' : '자동')}</div>
@@ -1453,7 +1458,7 @@ const 한마디예 = {
 };
 function 세부요약(폼) {
   const s = 폼.설정, 목 = (앱.설정표.목소리 || []).find(v => v.이름 === s.목소리) || {};
-  return [s.길이 + '초', s.나레이션 === false ? '나레이션 없음' : (목.느낌 || s.목소리), 폼.c.화면 === '손글씨' ? '' : 자막이름(s.자막) + ' 자막', s.배경음 ? '배경음' : ''].filter(Boolean).join(' · ');
+  return [s.길이 ? s.길이 + '초' : '길이 자동', s.나레이션 === false ? '나레이션 없음' : (목.느낌 || s.목소리), 폼.c.화면 === '손글씨' ? '' : 자막이름(s.자막) + ' 자막', s.배경음 ? '배경음' : ''].filter(Boolean).join(' · ');
 }
 function 링크칸(i, u) { return `<label class="필드"><span>참고 링크${i ? ' ' + (i + 1) : ''}</span><input type="url" inputmode="url" data-링크="${i}" value="${esc(u)}" placeholder="https://" autocapitalize="off" autocorrect="off"></label>`; }
 // 2026-12-11 설교: 첫 단계는 후보만(들어 보고·읽어 보고 고름) → 고른 것만 영상. 자막·목소리 등은 영상마다 '설정 바꾸기'에서
@@ -3118,11 +3123,16 @@ const 행동 = {
   켜기: t => {
     const k = t.dataset.k; 앱.폼.설정[k] = !앱.폼.설정[k]; 앱.폼.프리셋 = null;
     t.setAttribute('aria-checked', 앱.폼.설정[k]);
+    요약칠();
     if (k === '배경음') t.closest('.배경음칸').classList.toggle('꺼짐', !앱.폼.설정[k]);
+    if (k === '나레이션') {                     // 켤 때만 목소리·말 빠르기가 아래로 펼쳐짐(2026-12-23 사용자)
+      const 칸 = $('#나레칸'); if (칸) { 칸.classList.toggle('열림', !!앱.폼.설정[k]); 칸.inert = !앱.폼.설정[k]; }
+      if (!앱.폼.설정[k] && 앱.정보 === '말빠르기') { 앱.정보 = null; 다시그리기(); }
+    }
     if (k === '제휴광고') { const 칸 = t.closest('.광고칸'); 칸.classList.toggle('꺼짐', !앱.폼.설정[k]); $('.펼침', 칸).classList.toggle('열림', !!앱.폼.설정[k]); }
   },
   제휴종류: t => { 앱.폼.설정.제휴종류 = t.dataset.v; 앱.폼.프리셋 = null; 나눔칠(t); },
-  길이: t => { 앱.폼.설정.길이 = +t.dataset.v; 앱.폼.프리셋 = null; 나눔칠(t); },
+  길이: t => { 앱.폼.설정.길이 = +t.dataset.v; 앱.폼.프리셋 = null; 나눔칠(t); 요약칠(); },
   설교대상: t => { 앱.폼.설정.설교대상 = t.dataset.v; 앱.폼.프리셋 = null; 나눔칠(t); },
   설교클립수: t => { 앱.폼.설정.설교클립수 = +t.dataset.v; 앱.폼.프리셋 = null; 나눔칠(t); },
   설교목소리: t => { 지금().설교목소리 = t.dataset.v; 나눔칠(t); },
@@ -3355,6 +3365,7 @@ const 행동 = {
 async function 손님명령(몸, 글) {
   try { 앱.나 = await api('guests', { method: 'POST', body: 몸 }); 토스트(글); 다시그리기(); } catch (e) { 토스트(e.message); }
 }
+function 요약칠() { const el = $('#세부요약'); if (el) el.textContent = 세부요약(앱.폼); }     // 접힌 세부 설정 한 줄 요약을 바로 맞춤
 function 나눔칠(t) { const seg = t.closest('.seg'), 단추들 = $$('button', seg); seg.style.setProperty('--i', 단추들.indexOf(t)); 단추들.forEach(b => b.setAttribute('aria-pressed', b === t)); }
 async function 작업명령(무엇, 몸) {
   const v = 지금();
