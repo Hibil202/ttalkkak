@@ -1,15 +1,6 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<!-- Google tag (gtag.js) · GA4 G-KHGJPR4GH3 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-KHGJPR4GH3"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-KHGJPR4GH3');
-window.__GA4_STATIC = true;
-</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -79,9 +70,9 @@ input::placeholder,textarea::placeholder{color:var(--ph);opacity:1}
 #무대{position:fixed;inset:0;overflow:hidden;background:var(--bg)}
 .쪽{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;background:var(--bg);-webkit-overflow-scrolling:touch;
   overscroll-behavior-y:contain}
-.쪽.움직임{transition:transform .46s var(--ease);will-change:transform}   /* 움직이는 동안만(끝나면 입력칸이 보통 층에 있게 — 아이폰 키보드 자동완성) */
+.쪽.움직임{transition:transform .38s var(--ease);will-change:transform}   /* 움직이는 동안만(끝나면 입력칸이 보통 층에 있게 — 아이폰 키보드 자동완성) */
 .쪽 .안{max-width:600px;min-height:100%;margin:0 auto;padding:0 16px calc(env(safe-area-inset-bottom) + 20px);display:flex;flex-direction:column;gap:16px}
-.덮음{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .46s var(--ease);z-index:30}
+.덮음{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .38s var(--ease);z-index:30}
 
 /* ── 위 막대(반투명, 스크롤하면 얇은 선) */
 .바{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
@@ -171,7 +162,7 @@ input[type=range].밀기::-moz-range-thumb{width:28px;height:28px;border:none;bo
 .보조.빨{background:var(--redSoft);color:var(--red)}
 .보조.투명{background:transparent;box-shadow:none}
 .둘{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.아래바{position:sticky;bottom:0;z-index:15;margin:0 -16px;padding:12px 16px calc(env(safe-area-inset-bottom) + 14px);background:var(--bg)}
+.아래바{position:sticky;bottom:0;z-index:15;margin:0 -16px calc(-20px - env(safe-area-inset-bottom));padding:12px 16px calc(env(safe-area-inset-bottom) + 14px);background:var(--bg)}
 .아래바::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:22px;background:linear-gradient(to top,var(--bg),var(--bg0));pointer-events:none}   /* 2026-12-08: 위쪽이 투명해 안내 문구가 뒤 글씨와 겹치던 것 */
 .칩들{display:flex;gap:8px;flex-wrap:wrap}
 .칩{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:1px 16px 0;border-radius:999px;border:none;font-size:15px;font-weight:600;
@@ -250,6 +241,14 @@ input[type=range].밀기::-moz-range-thumb{width:28px;height:28px;border:none;bo
 .자료 .퍼{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 0 .7px;color:#fff;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .자료 .말{display:inline-flex;align-items:center;justify-content:center;height:20px;padding:0 8px;border-radius:10px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700;white-space:nowrap}
 .자료 .덮개[data-k="대기"]{background:rgba(0,0,0,.42)}
+/* 앱: 넘어오자마자 흐린 그림 → 올라가는 만큼 또렷하고 밝아짐 */
+.자료 .그림{filter:blur(calc((1 - var(--밝,1))*7px)) brightness(calc(.62 + var(--밝,1)*.38)) saturate(calc(.35 + var(--밝,1)*.65));transform:scale(calc(1.09 - var(--밝,1)*.09));transition:filter .45s linear,transform .45s linear}
+.자료:not(.진행) .그림{filter:none;transform:none}
+.자료 .그림.스밈{animation:스밈 .3s ease-out}
+@keyframes 스밈{from{opacity:0}to{opacity:1}}
+.자료 i.빈그림{display:block;width:100%;height:100%;filter:none;transform:none;background:linear-gradient(100deg,var(--fill) 30%,var(--fill2) 50%,var(--fill) 70%) 0 0/220% 100%;animation:빛 1.2s linear infinite}
+@keyframes 빛{to{background-position:-220% 0}}
+.자료.진행 .덮개{background:rgba(0,0,0,.16)}
 .자료 .끝표{position:absolute;left:6px;top:6px;z-index:2;width:22px;height:22px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.25);animation:커짐 .3s var(--ease)}
 .자료 .빼기{z-index:3}
 .자료 .영상표{z-index:2}
@@ -266,7 +265,7 @@ input[type=range].밀기::-moz-range-thumb{width:28px;height:28px;border:none;bo
 .올림판 .셈 span.파{background:var(--accentSoft);color:var(--accentText)}
 .올림판 .셈 span.초{background:var(--greenSoft);color:var(--green)}
 .올림판 .셈 span.빨{background:var(--redSoft);color:var(--red)}
-.올림판.끝 .윗줄{color:var(--green)}
+.올림판.끝 .윗줄,.올림판.끝 .윗줄 b{color:var(--green)}
 .올림판.끝 .막대 i{background:var(--green)}
 .올림줄{display:block;margin-top:4px;font-weight:600;font-variant-numeric:tabular-nums}
 .자료 .오류{position:absolute;inset:0;background:rgba(255,59,48,.78);color:#fff;font-size:11px;font-weight:600;line-height:1.3;padding:6px;display:flex;align-items:center;justify-content:center;text-align:center}
@@ -283,6 +282,33 @@ input[type=range].밀기::-moz-range-thumb{width:28px;height:28px;border:none;bo
 .더하기글 small{font-size:13px;font-weight:500;color:var(--sub3)}
 .고르기안내{font-size:13px;line-height:1.55;color:var(--sub);padding:0 4px;letter-spacing:-.02em}
 .고르기안내 b{font-weight:600;color:var(--fg)}
+
+.자료.진행 .영상표{display:none}          /* 올리는 동안엔 진행 글씨와 겹치지 않게 */
+.자료 .크게{position:absolute;inset:0;z-index:2;border:none;background:none;padding:0}
+.크게판{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,var(--검,1));opacity:0;transition:opacity .24s ease,background .2s}
+.크게판.켬{opacity:1}
+.크게줄{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.크게줄::-webkit-scrollbar{display:none}
+.크게칸{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;
+  padding:calc(env(safe-area-inset-top) + 56px) 0 calc(env(safe-area-inset-bottom) + 16px)}
+.크게칸 img,.크게칸 video{width:100%;height:100%;object-fit:contain;display:block}
+.크게말{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 40px);transform:translateX(-50%);display:flex;align-items:center;justify-content:center;height:36px;
+  padding:0 16px;border-radius:18px;background:rgba(40,40,44,.86);color:#fff;font-size:14px;font-weight:600;white-space:nowrap}
+.크게위{position:absolute;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 56px);padding:env(safe-area-inset-top) 12px 0;display:flex;align-items:center;justify-content:center;color:#fff}
+.크게닫기{position:absolute;left:12px;width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.16);color:#fff;display:flex;align-items:center;justify-content:center;padding:0}
+.크게닫기 svg{width:20px;height:20px}
+.크게수{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+/* 세부 설정 접기 */
+.세부줄{min-height:64px}
+.세부줄 .글{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 0}
+.세부줄 .글 b{font-size:16px;font-weight:600}
+.세부줄 .글 small{font-size:13px;font-weight:500;color:var(--sub3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.세부줄>svg{flex-shrink:0;color:var(--sub2);transition:transform .28s var(--ease)}
+.세부줄[aria-expanded=true]>svg{transform:rotate(180deg)}
+.펼침.세부칸{margin-top:-16px}
+.세부칸>div{display:flex;flex-direction:column;gap:16px}
+.세부칸.열림>div{padding-top:16px}
+.후보줄 .글 small{color:var(--accentText);font-weight:600}
 
 /* ── 목소리 */
 .목줄{display:flex;align-items:center;gap:12px;padding:0 14px;min-height:60px;position:relative}
@@ -506,7 +532,7 @@ input[type=range].밀기::-moz-range-thumb{width:28px;height:28px;border:none;bo
 .시트배경{position:fixed;inset:0;background:rgba(0,0,0,.32);opacity:0;transition:opacity .35s var(--ease);z-index:60}
 .시트배경.켬{opacity:1}
 .시트{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--sheet);border-radius:22px 22px 0 0;padding:8px 18px calc(env(safe-area-inset-bottom) + 18px);
-  transform:translateY(105%);transition:transform .45s var(--ease);max-width:600px;margin:0 auto;box-shadow:0 -10px 40px rgba(0,0,0,.15)}
+  transform:translateY(105%);transition:transform .38s var(--ease);max-width:600px;margin:0 auto;box-shadow:0 -10px 40px rgba(0,0,0,.15)}
 .시트.켬{transform:none}
 .시트 .손잡이{width:36px;height:5px;border-radius:3px;background:var(--fill);margin:0 auto 14px}
 .시트 h3{margin:0 0 14px;font-size:20px;font-weight:700;text-align:center}
@@ -515,10 +541,10 @@ input[type=range].밀기::-moz-range-thumb{width:28px;height:28px;border:none;bo
   display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;transition:all .35s var(--ease);pointer-events:none;white-space:nowrap}
 #토스트.켬{opacity:1;transform:translate(-50%,0) scale(1)}
 body.시트열림 #토스트{bottom:auto;top:calc(env(safe-area-inset-top) + 58px)}   /* 아래 시트 단추를 가리지 않게 */
-#끊김{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translate(-50%,-70px);z-index:70;transition:transform .4s var(--ease);
+#끊김{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translate(-50%,calc(-100% - env(safe-area-inset-top) - 40px));z-index:70;visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s;
   background:rgba(30,30,32,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#fff;border-radius:999px;height:34px;padding:1px 16px 0;
   display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:600}
-#끊김.켬{transform:translate(-50%,0)}
+#끊김.켬{transform:translate(-50%,0);visibility:visible;transition:transform .4s var(--ease)}
 .전체말{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:0 24px}
 .전체말 b{font-size:21px;font-weight:700}
 .전체말 span{font-size:15px;color:var(--sub);line-height:1.6}
@@ -692,7 +718,7 @@ body.시트열림 #토스트{bottom:auto;top:calc(env(safe-area-inset-top) + 58p
 <script>
 'use strict';
 /* ════════════════ 기본 ════════════════ */
-const 화면버전 = '2026-12-12-말고침';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
+const 화면버전 = '2026-12-23-앱';      // 서버(/api/config)의 화면버전과 다르면 옛 화면이라 한 번 새로 받는다
 const 고정페이지 = location.hostname.endsWith('github.io');
 const 안전주소 = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/;
 let API = 고정페이지 ? '' : location.origin;
@@ -852,7 +878,7 @@ function 무대띠맞추기(el) {
 function 무대배율(무대) { const r = 무대.getBoundingClientRect(); return 무대.offsetWidth ? r.width / 무대.offsetWidth : 1; }   // 작아진 미리보기에서 끌 때 손가락 거리 보정
 function 덮개(el) { let d = $(':scope > .덮음', el); if (!d) { d = document.createElement('div'); d.className = '덮음'; el.appendChild(d); } return d; }
 function 가기(이름, 값 = {}, 애니 = true) {
-  if (애니 && 쌓임.length && Date.now() - (가기.때 || 0) < 450) return 지금();   // 넘어가는 중에 또 누름(두 번 누름) → 무시
+  if (애니 && 쌓임.length && Date.now() - (가기.때 || 0) < 320) return 지금();   // 넘어가는 중에 또 누름(두 번 누름) → 무시
   if (애니) 가기.때 = Date.now();
   멈추기소리();
   const v = { 이름, ...값 }, 전 = 쌓임[쌓임.length - 1], el = 화면만들기(v);
@@ -869,13 +895,13 @@ function 가기(이름, 값 = {}, 애니 = true) {
   el.style.transform = 'translateX(0)';
   전.el.style.transform = 'translateX(-28%)';
   덮.style.opacity = '.12';
-  setTimeout(() => { el.classList.remove('움직임'); 전.el.classList.remove('움직임'); if (쌓임[쌓임.length - 1] === v) el.style.transform = ''; if (쌓임.includes(전) && 쌓임[쌓임.length - 1] !== 전) 전.el.style.visibility = 'hidden'; }, 480);
+  setTimeout(() => { el.classList.remove('움직임'); 전.el.classList.remove('움직임'); if (쌓임[쌓임.length - 1] === v) el.style.transform = ''; if (쌓임.includes(전) && 쌓임[쌓임.length - 1] !== 전) 전.el.style.visibility = 'hidden'; }, 400);
   return v;
 }
 function 뒤로(애니 = true) {
   멈추기소리();
   if (쌓임.length < 2) return;
-  if (애니 && Date.now() - (뒤로.때 || 0) < 350) return;
+  if (애니 && Date.now() - (뒤로.때 || 0) < 280) return;
   뒤로.때 = Date.now();
   const 위 = 쌓임.pop(), 아래 = 쌓임[쌓임.length - 1];
   if (위.이름 === '만들기') 초안지키기();
@@ -891,7 +917,7 @@ function 뒤로(애니 = true) {
   위.el.style.transform = 'translateX(100%)';
   아래.el.style.transform = 'translateX(0)';
   덮.style.opacity = '0';
-  setTimeout(() => { 위.el.remove(); 아래.el.classList.remove('움직임'); 아래.el.style.transform = ''; }, 480);
+  setTimeout(() => { 위.el.remove(); 아래.el.classList.remove('움직임'); 아래.el.style.transform = ''; }, 400);
   if (아래.이름 === '홈') { if (window.줄닫기) 줄닫기(); 홈새로(); }
 }
 function 맨처음으로() { 쌓임.splice(0).forEach(v => v.el.remove()); 가기('홈', {}, false); }
@@ -904,19 +930,33 @@ function 다시그리기(v = 지금(), 자리지킴 = true) {
   if (자리지킴) v.el.scrollTop = y;
   무대띠맞추기(v.el);
 }
-// 왼쪽 가장자리에서 오른쪽으로 쓸면 뒤로(손가락을 따라 움직임)
+// 화면 어디서나 오른쪽으로 쓸면 뒤로(손가락을 따라 움직임). 옆으로 넘기는 칸·밀기·끌기 화면에서는 왼쪽 가장자리에서만(2026-12-23)
+function 옆으로쓰는곳(el) {
+  if (!el || !el.closest) return false;
+  if (el.closest('input,textarea,video,.화면틀,.타임,.클립줄,.행') || 지금().이름 === '클립편집') return true;
+  for (let e = el; e && !e.classList.contains('쪽'); e = e.parentElement)
+    if (e.scrollWidth > e.clientWidth + 4 && /auto|scroll/.test(getComputedStyle(e).overflowX)) return true;
+  return false;
+}
 (function 가장자리쓸기() {
   let 시작 = null;
   document.addEventListener('touchstart', e => {
     if (쌓임.length < 2 || e.touches.length !== 1) return;
     const t = e.touches[0];
-    if (t.clientX > 24) return;
-    시작 = { x: t.clientX, y: t.clientY, 시: Date.now(), 움: false };
+    if (document.body.classList.contains('시트열림') || document.body.classList.contains('크게보는중')) return;
+    const 가장 = t.clientX <= 28;
+    if (!가장 && 옆으로쓰는곳(e.target)) return;
+    시작 = { x: t.clientX, y: t.clientY, 가장, 끝x: t.clientX, 끝시: Date.now(), 속: 0, 움: false };
   }, { passive: true });
   document.addEventListener('touchmove', e => {
     if (!시작) return;
     const t = e.touches[0], dx = t.clientX - 시작.x, dy = t.clientY - 시작.y;
-    if (!시작.움) { if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 6) { 시작 = null; return; } if (dx < 6) return; 시작.움 = true; }
+    if (!시작.움) {
+      if ((Math.abs(dy) > Math.abs(dx) * (시작.가장 ? 1 : .6) && Math.abs(dy) > 6) || dx < -8) { 시작 = null; return; }
+      if (dx < (시작.가장 ? 6 : 14)) return;
+      시작.움 = true; if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    }
+    const 이제 = Date.now(); if (이제 > 시작.끝시) { 시작.속 = (t.clientX - 시작.끝x) / (이제 - 시작.끝시); 시작.끝x = t.clientX; 시작.끝시 = 이제; }
     const p = Math.max(0, Math.min(1, dx / window.innerWidth)), 위 = 지금(), 아래 = 쌓임[쌓임.length - 2];
     아래.el.style.visibility = '';
     위.el.style.transform = `translateX(${p * 100}%)`;
@@ -928,14 +968,14 @@ function 다시그리기(v = 지금(), 자리지킴 = true) {
     덮개(아래.el).style.transition = '';
     위.el.classList.add('움직임'); 아래.el.classList.add('움직임');
     위.el.style.transform = 'translateX(0)'; 아래.el.style.transform = 'translateX(-28%)'; 덮개(아래.el).style.opacity = '.12';
-    setTimeout(() => { 위.el.classList.remove('움직임'); 아래.el.classList.remove('움직임'); if (지금() === 위) { 아래.el.style.visibility = 'hidden'; 위.el.style.transform = ''; } }, 480);
+    setTimeout(() => { 위.el.classList.remove('움직임'); 아래.el.classList.remove('움직임'); if (지금() === 위) { 아래.el.style.visibility = 'hidden'; 위.el.style.transform = ''; } }, 400);
   };
   document.addEventListener('touchend', e => {
     if (!시작) return;
-    const 움 = 시작.움, dx = e.changedTouches[0].clientX - 시작.x, 빠르기 = dx / Math.max(1, Date.now() - 시작.시);
+    const 움 = 시작.움, dx = e.changedTouches[0].clientX - 시작.x, 빠르기 = Date.now() - 시작.끝시 > 90 ? 0 : 시작.속;
     시작 = null;
     if (!움) return;
-    if (dx > window.innerWidth * .33 || 빠르기 > .45) { 덮개(쌓임[쌓임.length - 2].el).style.transition = ''; 뒤로.때 = 0; 뒤로(); }
+    if ((dx > window.innerWidth * .4 && 빠르기 > -.2) || 빠르기 > .4) { 덮개(쌓임[쌓임.length - 2].el).style.transition = ''; 뒤로.때 = 0; 뒤로(); }
     else 제자리();
   });
   document.addEventListener('touchcancel', () => { const 움 = 시작 && 시작.움; 시작 = null; if (움) 제자리(); });
@@ -1362,15 +1402,22 @@ function 새폼(카테고리, 편집 = null) {
   const 오른 = !폼.편집 && 폼내용있음(폼) ? '<button class="빨글" data-act="비우기" style="color:var(--blue)">비우기</button>' : '';
   const 안내 = (앱.나 || {}).시작안내 || '';
   if (c.이름 === '설교' && !폼.편집) return 설교만들기화면(폼, 자료, 글칸, 오른, 단추글, 막힘, 안내);
+  const 열림 = !!(폼.편집 || 폼.세부);          // 2026-12-23: 처음엔 사진 + 한마디 + 만들기만. 나머지는 '세부 설정'에 접어 둔다(고치기에서는 펼침)
   return 막대(폼.편집 ? '설정 고치기' : c.이름, 폼.편집 ? '검수' : '홈', 오른) + `
   <div class="묶음"><div class="머리">사진·영상${정보단추('자료')}<span class="오른" id="자료수">${자료수글()}</span></div>
-    ${폼.자료.length || 폼.편집 || !아이폰 ? '' : `<div class="고르기안내">영상은 아이폰이 한 번 준비한 뒤 넘어와요. <b>체크는 한 번만</b> 눌러 주세요.</div>`}
+    ${폼.자료.length || 폼.편집 || !아이폰 || 앱다리 ? '' : `<div class="고르기안내">영상은 아이폰이 한 번 준비한 뒤 넘어와요. <b>체크는 한 번만</b> 눌러 주세요.</div>`}
     ${정보창('자료', '개수·용량 제한 없이 올릴 수 있어요. 긴 영상은 좋은 부분만 골라 써요. 아이폰은 웹 앱에 영상을 넘기기 전에 한 번 다시 저장해요(아이폰 규칙이라 건너뛸 수 없어요). 사진 위 작은 동그라미가 다 차면 저절로 넘어와요. 해상도는 그대로고, 4K 영상은 몇 초~1분 걸릴 수 있어요.' + (폼.편집 ? ' 설정 고치기에서는 자료를 바꿀 수 없어요.' : ''))}
     <div class="자료줄" id="자료줄">${자료}</div>
     <div class="올림판" id="올림판" style="display:none"></div></div>
-  <div class="묶음"><div class="머리">내용</div><div class="판">${글칸}${링크}</div></div>
-  <div class="묶음"><div class="머리">설명${정보단추('설명')}<span class="오른">대본에 꼭 반영해요</span></div>${정보창('설명', '담고 싶은 내용·상황·말투를 마음껏 적어 주세요. 대본에 꼭 반영해요.')}
-    <div class="설명판"><textarea class="글상자" ${글속성} data-설명 rows="3" placeholder="담고 싶은 내용·상황·말투를 자유롭게">${esc(폼.설명)}</textarea></div></div>
+  <div class="묶음"><div class="머리">어떤 영상인가요?</div>
+    <div class="설명판"><textarea class="글상자" ${글속성} data-설명 rows="3" placeholder="${esc(한마디예[c.이름] || '담고 싶은 내용·상황·말투를 편하게 적어 주세요')}">${esc(폼.설명)}</textarea></div>
+    <div class="판">${글칸}${링크}</div></div>
+  ${광고 ? `<div class="묶음"><div class="판"><div class="칸 광고칸${s.제휴광고 ? '' : ' 꺼짐'}"><div class="칸머리"><span style="display:flex;align-items:center">광고 표시${정보단추('광고')}</span>${스위치('켜기', s.제휴광고, '광고 표시', 'data-k="제휴광고"')}</div>
+      <div class="펼침${s.제휴광고 ? ' 열림' : ''}"><div><div style="margin-top:12px">${나눔('제휴종류', [['쿠팡', '쿠팡 파트너스'], ['기타', '다른 제휴']], s.제휴종류 === '기타' ? '기타' : '쿠팡')}</div></div></div></div></div>
+    ${정보창('광고', '제휴 링크로 수수료를 받는 영상이면 켜 주세요. 영상 왼쪽 위에 \'광고 · 제휴 링크 포함\'이 붙고, 설명란 맨 위에 광고 문구가 들어가요(법으로 꼭 표시해야 해요). 쿠팡 파트너스를 고르면 쿠팡이 정한 문구 그대로 넣어요. 제휴 링크가 없으면 꺼 두세요.')}</div>` : ''}
+  ${프리셋 ? `<div class="묶음"><div class="머리">프리셋<span class="오른">자주 쓰는 설정을 한 번에</span></div><div class="칩들">${프리셋}</div></div>` : ''}
+  ${폼.편집 ? '' : `<div class="판" style="margin-top:6px"><button class="줄 세부줄" data-act="세부" aria-expanded="${열림}"><span class="글"><b>세부 설정</b><small id="세부요약">${esc(세부요약(폼))}</small></span>${아이콘.펼침}</button></div>`}
+  <div class="펼침 세부칸${열림 ? ' 열림' : ''}" id="세부칸"><div>
   <div class="묶음"><div class="머리">영상</div><div class="판">
     <div class="칸"><span class="칸이름">길이</span>${나눔('길이', 앱.설정표.길이.map(n => [n, n + '초']), s.길이)}</div>
     ${손글씨 ? '' : `<button class="줄" data-act="제목열기"><span>제목</span><span class="값"><span id="제목요약">${esc(제목요약글(s))}</span>${아이콘.다음}</span></button>
@@ -1394,12 +1441,20 @@ function 새폼(카테고리, 편집 = null) {
   ${정보창('효과', '사진이 가만히 있지 않게 천천히 확대·이동하고, 감정 문장에서 화면을 확 당기는 움직임이에요. 끄면 천천히 확대만 해요.')}
   ${정보창('효과음', '제품 이름·가격이 나올 때 \'팝\', 장면이 넘어갈 때 \'휙\'처럼 큰 순간에만 짧은 소리를 작게 넣어요. 영상 하나에 몇 번만 나와요.')}
   ${정보창('원래소리', '올린 영상에 담긴 소리(가게 소리, 말소리 등)를 나레이션 뒤에 작게 깔아요. 끄면 나레이션과 배경음만 나와요.')}</div>
-  ${광고 ? `<div class="묶음"><div class="머리">광고</div><div class="판"><div class="칸 광고칸${s.제휴광고 ? '' : ' 꺼짐'}"><div class="칸머리"><span style="display:flex;align-items:center">광고 표시${정보단추('광고')}</span>${스위치('켜기', s.제휴광고, '광고 표시', 'data-k="제휴광고"')}</div>
-      <div class="펼침${s.제휴광고 ? ' 열림' : ''}"><div><div style="margin-top:12px">${나눔('제휴종류', [['쿠팡', '쿠팡 파트너스'], ['기타', '다른 제휴']], s.제휴종류 === '기타' ? '기타' : '쿠팡')}</div></div></div></div></div>
-    ${정보창('광고', '제휴 링크로 수수료를 받는 영상이면 켜 주세요. 영상 왼쪽 위에 \'광고 · 제휴 링크 포함\'이 붙고, 설명란 맨 위에 광고 문구가 들어가요(법으로 꼭 표시해야 해요). 쿠팡 파트너스를 고르면 쿠팡이 정한 문구 그대로 넣어요. 제휴 링크가 없으면 꺼 두세요.')}</div>` : ''}
-  <div class="묶음"><div class="머리">프리셋<span class="오른">자주 쓰는 설정을 한 번에</span></div><div class="칩들">${프리셋}<button class="칩 점선" data-act="프리셋저장">+ 지금 설정 저장</button></div></div>
+  <div class="묶음"><div class="머리">프리셋<span class="오른">자주 쓰는 설정을 한 번에</span></div><div class="칩들"><button class="칩 점선" data-act="프리셋저장">+ 지금 설정 저장</button></div></div>
+  </div></div>
   <div class="아래바"><div class="시작안내" id="시작안내" style="${안내 && !폼.편집 ? 'margin:0 0 10px' : 'display:none'}">${esc(안내)}</div><button class="단추" id="변환단추" data-act="변환" ${막힘 ? 'disabled' : ''}>${esc(단추글)}</button></div>`;
 };
+const 한마디예 = {
+  쇼핑: '예: 서랍이 늘 엉망이었는데 이거 넣고 3초 만에 정리됐어요',
+  맛집: '예: 국물이 진하고 김치는 직접 담근 맛. 점심엔 줄 서요',
+  브이로그: '예: 비 오는 날 혼자 다녀온 카페, 조용하고 좋았어요',
+  노트: '예: 아침 10분만 바꿔도 하루가 달라진다는 이야기',
+};
+function 세부요약(폼) {
+  const s = 폼.설정, 목 = (앱.설정표.목소리 || []).find(v => v.이름 === s.목소리) || {};
+  return [s.길이 + '초', s.나레이션 === false ? '나레이션 없음' : (목.느낌 || s.목소리), 폼.c.화면 === '손글씨' ? '' : 자막이름(s.자막) + ' 자막', s.배경음 ? '배경음' : ''].filter(Boolean).join(' · ');
+}
 function 링크칸(i, u) { return `<label class="필드"><span>참고 링크${i ? ' ' + (i + 1) : ''}</span><input type="url" inputmode="url" data-링크="${i}" value="${esc(u)}" placeholder="https://" autocapitalize="off" autocorrect="off"></label>`; }
 // 2026-12-11 설교: 첫 단계는 후보만(들어 보고·읽어 보고 고름) → 고른 것만 영상. 자막·목소리 등은 영상마다 '설정 바꾸기'에서
 function 설교만들기화면(폼, 자료, 글칸, 오른, 단추글, 막힘, 안내) {
@@ -1541,7 +1596,7 @@ function 변환상태() {
   if (폼.준비) return ['불러오는 중', true];
   if (폼.자료.some(x => x.상태 === '오류')) return ['쓸 수 없는 자료를 빼 주세요', true];
   if (설교 && !폼.편집 && !폼.자료.some(x => x.영상 || x.소리 || x.원고)) return ['설교 영상·녹음·원고를 넣어 주세요', true];
-  return [폼.편집 ? '다시 만들기' : 설교 ? '후보 만들기' : '변환', false];
+  return [폼.편집 ? '다시 만들기' : 설교 ? '후보 만들기' : '영상 만들기', false];
 }
 후처리.만들기 = v => {
   $$('textarea.글상자', v.el).forEach(t => 늘이기(t, true));
@@ -1554,23 +1609,34 @@ function 변환상태() {
 };
 function 자료칸(x) {
   const 글칸 = (말) => `<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#E2F5F8;color:#0B8BA0;font-size:13px;font-weight:600">${말}<small style="font-weight:400;font-size:10px;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.이름 || '')}</small></div>`;
-  const 그림 = x.소리 ? 글칸('🎙 녹음') : x.원고 ? 글칸('📄 원고') : x.서버썸 ? `<img src="${esc(주소(x.서버썸))}" alt="">` : x.썸url ? `<img src="${x.썸url}" alt="">` :
+  const 그림 = x.앱 && !x.소리 && !x.원고 ? (x.썸url ? `<img class="그림" src="${x.썸url}" alt="">` : '<i class="그림 빈그림"></i>') : x.소리 ? 글칸('🎙 녹음') : x.원고 ? 글칸('📄 원고') : x.서버썸 ? `<img src="${esc(주소(x.서버썸))}" alt="">` : x.썸url ? `<img src="${x.썸url}" alt="">` :
     x.영상 ? `<video src="${x.url}#t=0.1" muted playsinline preload="metadata"></video>` : `<img src="${x.url}" alt="" onerror="this.style.opacity=0">`;
-  return `<div class="자료" id="자료_${x.lid}">${그림}${x.영상 ? `<span class="영상표">${아이콘.영상}영상</span>` : ''}${덮개글(x)}
+  return `<div class="자료${밝기(x) < 1 ? ' 진행' : ''}" id="자료_${x.lid}" style="--밝:${밝기(x)}">${그림}${x.영상 ? `<span class="영상표">${아이콘.영상}영상</span>` : ''}${덮개글(x)}
+    ${x.소리 || x.원고 ? '' : `<button class="크게" data-act="크게보기" data-lid="${x.lid}" aria-label="크게 보기"></button>`}
     ${x.고정 ? '' : `<button class="빼기" data-act="자료빼기" data-lid="${x.lid}" aria-label="빼기">${아이콘.엑스}</button>`}</div>`;
 }
 // 2026-11-28 사용자(여러 번): 작은 사진 위 동그라미만으로는 지금 올리는 중인지 티가 안 남 → 칸마다 글씨·퍼센트, 아래에 '몇 개 중 몇 개' 진행판
+// 0(막 넘어옴, 흐림) → 1(다 올라감, 또렷함). 아이폰에서 꺼내기 15% + 맥으로 올리기 85%
+function 밝기(x) {
+  if (x.고정 || x.상태 === '완료' || x.상태 === '오류') return 1;
+  const 꺼 = x.앱 ? (x.꺼냄 || 0) : 1, 올 = x.크기 ? Math.min(1, x.받음 / x.크기) : 0;
+  return +Math.min(.99, .15 * 꺼 + .85 * 올).toFixed(3);
+}
 function 칸상태(x) {
+  if (x.상태 === '준비') return '준비';
   if (x.상태 === '오류') return '오류';
   if (x.상태 === '대기') return '대기';
   if (x.상태 === '올리는중') return x.크기 && x.받음 >= x.크기 ? '확인' : '올림';
   if (x.상태 === '완료' && !x.고정) return '완료';
   return '';
 }
+// 폰에 있는 파일은 1초 안에 끝나고, 아이클라우드에만 있는 것은 내려받는 % 가 보인다
+function 준비글(x) { return x.꺼냄 > 0.01 && x.꺼냄 < 1 ? `꺼내는 중 ${Math.floor(x.꺼냄 * 100)}%` : '꺼내는 중'; }
 const 칸둘레 = 2 * Math.PI * 19;
 function 덮개글(x) {
   const k = 칸상태(x);
   if (k === '오류') return `<div class="오류" data-k="오류">${esc(x.오류 || '쓸 수 없음')}</div>`;
+  if (k === '준비') return `<div class="덮개" data-k="준비"><span class="돌이 흰"></span><span class="말">${준비글(x)}</span></div>`;
   if (k === '대기') return `<div class="덮개" data-k="대기"><span class="말">기다리는 중</span></div>`;
   if (k === '확인') return `<div class="덮개" data-k="확인"><span class="돌이 흰"></span><span class="말">맥에서 확인</span></div>`;
   if (k === '올림') {
@@ -1584,8 +1650,10 @@ function 자료새로() {
   if (!앱.폼) return;
   for (const x of 앱.폼.자료) {
     const el = document.getElementById('자료_' + x.lid); if (!el) continue;
-    const 지금칸 = $('[data-k]', el), k = 칸상태(x);
+    const 지금칸 = $('[data-k]', el), k = 칸상태(x), 밝 = 밝기(x);
+    el.style.setProperty('--밝', 밝); el.classList.toggle('진행', 밝 < 1);
     if (지금칸 && 지금칸.dataset.k === k) {
+      if (k === '준비') { const t = $('.말', 지금칸), 글 = 준비글(x); if (t && t.textContent !== 글) t.textContent = 글; }
       if (k === '올림') {
         const 퍼 = x.크기 ? Math.min(1, x.받음 / x.크기) : 0;
         const c = $('.값', 지금칸); if (c) c.style.strokeDashoffset = 칸둘레 * (1 - 퍼);
@@ -1600,6 +1668,68 @@ function 자료새로() {
   if (단추 && !단추.querySelector('.돌이')) { const [글, 막] = 변환상태(); 단추.textContent = 글; 단추.disabled = 막; }
   const 수 = document.getElementById('자료수'); if (수) 수.textContent = 자료수글();
   올림판새로();
+}
+// 2026-12-23 사용자: 눌러서 미리 보기 → 넣은 사진·영상을 화면 가득. 옆으로 넘기고, 아래로 쓸거나 바탕을 누르면 닫힌다
+function 크게보기(lid) {
+  const 볼 = 앱.폼.자료.filter(x => !x.소리 && !x.원고 && x.상태 !== '취소'), 처음 = Math.max(0, 볼.findIndex(x => x.lid === lid));
+  if (!볼.length || document.body.classList.contains('크게보는중')) return;
+  const 첫그림 = x => x.썸url || (x.서버썸 ? 주소(x.서버썸) : x.영상 ? '' : x.url) || '';
+  const 판 = document.createElement('div'); 판.className = '크게판';
+  판.innerHTML = `<div class="크게줄">${볼.map((x, i) => `<div class="크게칸" data-i="${i}">${첫그림(x) ? `<img src="${esc(첫그림(x))}" alt="">` : ''}</div>`).join('')}</div>
+    <div class="크게위"><button class="크게닫기" aria-label="닫기">${아이콘.엑스}</button><span class="크게수"></span></div>`;
+  document.body.append(판); document.body.classList.add('크게보는중');
+  const 줄 = $('.크게줄', 판), 수 = $('.크게수', 판); let 지금칸 = -1, 닫힘 = false;
+  줄.scrollLeft = 처음 * 줄.clientWidth;
+  requestAnimationFrame(() => 판.classList.add('켬'));
+  const 영상넣기 = (칸, src, i) => {
+    const 그 = $('img', 칸), v = document.createElement('video');
+    v.playsInline = true; v.controls = true; v.loop = true; if (그) v.poster = 그.src; v.src = src;
+    칸.replaceChildren(v); if (지금칸 === i) v.play().catch(() => {});
+  };
+  const 채우기 = async i => {
+    const x = 볼[i], 칸 = $$('.크게칸', 판)[i]; if (!칸 || 칸.dataset.채움) return; 칸.dataset.채움 = '1';
+    if (x.url) { if (x.영상) 영상넣기(칸, x.url, i); return; }
+    if (!x.올림id || x.상태 !== '완료') {
+      칸.dataset.채움 = '';
+      if (x.영상 && !$('.크게말', 칸)) 칸.insertAdjacentHTML('beforeend', '<span class="크게말">다 올라가면 영상으로 볼 수 있어요</span>');
+      return;
+    }
+    try {
+      const r = await api(`uploads/${x.올림id}/view`); if (닫힘) return;
+      if (r.영상) { 영상넣기(칸, 주소(r.영상), i); return; }
+      const 큰 = new Image(); 큰.onload = () => { const 그 = $('img', 칸); if (그) 그.src = 큰.src; }; 큰.src = 주소(r.그림);
+    } catch (e) { 칸.dataset.채움 = ''; }
+  };
+  const 자리 = () => {
+    const i = Math.max(0, Math.min(볼.length - 1, Math.round(줄.scrollLeft / Math.max(1, 줄.clientWidth))));
+    if (i === 지금칸) return;
+    지금칸 = i; 수.textContent = 볼.length > 1 ? `${i + 1} / ${볼.length}` : '';
+    $$('video', 판).forEach(v => { if (v.closest('.크게칸').dataset.i !== String(i)) v.pause(); else v.play().catch(() => {}); });
+    채우기(i);
+  };
+  줄.addEventListener('scroll', 자리, { passive: true }); 자리();
+  const 닫기 = () => {
+    if (닫힘) return; 닫힘 = true;
+    $$('video', 판).forEach(v => v.pause()); 판.classList.remove('켬'); document.body.classList.remove('크게보는중');
+    setTimeout(() => 판.remove(), 260);
+  };
+  판.addEventListener('click', e => { if (e.target.closest('.크게닫기') || !e.target.closest('video')) 닫기(); });
+  let s = null;
+  판.addEventListener('touchstart', e => { s = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, 움: false } : null; }, { passive: true });
+  판.addEventListener('touchmove', e => {
+    if (!s) return;
+    const dx = e.touches[0].clientX - s.x, dy = e.touches[0].clientY - s.y;
+    if (!s.움) { if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) { s = null; return; } if (dy < 10) return; s.움 = true; 줄.style.transition = 'none'; }
+    if (e.cancelable) e.preventDefault();
+    줄.style.transform = `translateY(${Math.max(0, dy)}px) scale(${Math.max(.8, 1 - Math.max(0, dy) / 1800)})`;
+    판.style.setProperty('--검', Math.max(.25, 1 - Math.max(0, dy) / 500));
+  }, { passive: false });
+  const 놓기 = e => {
+    const g = s; s = null; if (!g || !g.움) return;
+    if (e.changedTouches[0].clientY - g.y > 110) { 닫기(); return; }
+    줄.style.transition = 'transform .28s var(--ease)'; 줄.style.transform = ''; 판.style.setProperty('--검', 1);
+  };
+  판.addEventListener('touchend', 놓기); 판.addEventListener('touchcancel', 놓기);
 }
 function 크기글(b) { return b >= 1024 ** 3 ? (b / 1024 ** 3).toFixed(1) + 'GB' : Math.max(1, Math.round(b / 1024 ** 2)) + 'MB'; }
 function 남은시간글(초) { return 초 < 15 ? '곧 끝나요' : 초 < 60 ? `약 ${Math.ceil(초 / 10) * 10}초 남음` : `약 ${Math.round(초 / 60)}분 남음`; }
@@ -1625,11 +1755,11 @@ function 올림판새로() {
     return 올림판켬();
   }
   if (!xs.length) { 판.style.display = 'none'; return 올림판멈춤(); }
-  const 셈 = { 완료: 0, 올림: 0, 확인: 0, 대기: 0, 오류: 0 };
+  const 셈 = { 완료: 0, 올림: 0, 확인: 0, 대기: 0, 준비: 0, 오류: 0 };
   xs.forEach(x => { const k = 칸상태(x) || '완료'; 셈[k]++; });
   const 쓸것 = xs.filter(x => x.상태 !== '오류'), 합 = 쓸것.reduce((a, x) => a + (x.크기 || 0), 0),
     받 = 쓸것.reduce((a, x) => a + Math.min(x.받음 || 0, x.크기 || 0), 0);
-  const 전체 = 쓸것.length, 끝 = 셈.완료, 퍼 = 합 ? Math.floor(100 * 받 / 합) : 100;
+  const 전체 = 쓸것.length, 끝 = 셈.완료, 퍼 = 셈.준비 ? Math.floor(100 * 쓸것.reduce((a, x) => a + 밝기(x), 0) / Math.max(1, 전체)) : 합 ? Math.floor(100 * 받 / 합) : 100;
   판.style.display = '';
   if (끝 === 전체) {
     판.className = '올림판 끝';
@@ -1640,8 +1770,8 @@ function 올림판새로() {
   const 속도 = 올림속도(), 남은초 = 속도 ? (합 - 받) / 속도 + (셈.확인 + 셈.올림 + 셈.대기) * 2 : 0;
   판.className = '올림판';
   판.innerHTML = `<div class="윗줄"><span>${전체}개 중 ${끝}개 올라감</span><b>${퍼}%</b></div><div class="막대"><i style="width:${퍼}%"></i></div>
-    <div class="셈">${셈.올림 ? `<span class="파">지금 ${셈.올림}개 올리는 중</span>` : ''}${셈.확인 ? `<span class="파">${셈.확인}개 맥에서 확인 중</span>` : ''}${셈.대기 ? `<span>${셈.대기}개 기다림</span>` : ''}${끝 ? `<span class="초">${끝}개 끝</span>` : ''}${셈.오류 ? `<span class="빨">${셈.오류}개 쓸 수 없음</span>` : ''}</div>
-    <small>${전체 - 끝}개 남음 · ${크기글(받)} / ${크기글(합)}${속도 ? ' · ' + 남은시간글(남은초) : ''} · 변환을 먼저 눌러도 이어서 올려요</small>`;
+    <div class="셈">${셈.준비 ? `<span class="파">${셈.준비}개 꺼내는 중</span>` : ''}${셈.올림 ? `<span class="파">지금 ${셈.올림}개 올리는 중</span>` : ''}${셈.확인 ? `<span class="파">${셈.확인}개 맥에서 확인 중</span>` : ''}${셈.대기 ? `<span>${셈.대기}개 기다림</span>` : ''}${끝 ? `<span class="초">${끝}개 끝</span>` : ''}${셈.오류 ? `<span class="빨">${셈.오류}개 쓸 수 없음</span>` : ''}</div>
+    <small>${전체 - 끝}개 남음 · ${크기글(받)} / ${크기글(합)}${속도 ? ' · ' + 남은시간글(남은초) : ''}${앱다리 ? '<br>기다리지 않아도 돼요. 앱을 닫아도 계속 올라가요' : '<br>먼저 만들기를 눌러도 이어서 올려요'}</small>`;
   올림판켬();
 }
 let 올림판시계 = 0;
@@ -1663,6 +1793,45 @@ async function 화면깨워두기(켬) {
     if (!켬 && 깨움잠금) { await 깨움잠금.release(); 깨움잠금 = null; }
   } catch (e) { 깨움잠금 = null; }
 }
+/* ── 아이폰 앱 다리(2026-12-23): 사파리 웹 앱은 영상을 다 변환해야 사진첩이 닫힌다(WebKit). 앱에서는 사진첩이 바로 닫히고,
+   원본 그대로 여기 칸으로 넘어와 흐렸다가 밝아진다. 올리기는 아이폰이 맡아서 앱을 닫아도 이어진다 ── */
+const 앱다리 = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.ttalkkak;
+function 부탁(할일, 값 = {}) { if (앱다리) 앱다리.postMessage({ do: 할일, ...값 }); }
+function 진동(종류 = 'tap') { 부탁('haptic', { kind: 종류 }); }
+const 앱파일 = lid => (앱.폼 ? 앱.폼.자료 : []).find(x => x.lid === lid && x.앱) || 올리개.목록.find(x => x.lid === lid && x.앱);
+window.ttalkkakApp = e => {
+  if (e.t === 'saved') { 저장끝(e); return; }
+  if (e.t === 'picked') {
+    if (!앱.폼) return;
+    (e.items || []).forEach(i => {
+      const x = { 앱: true, lid: i.lid, 이름: i.name || (i.video ? '영상' : '사진'), 크기: 0, 종류: '', url: '', 영상: !!i.video, 소리: false, 원고: false, 올림id: null, 받음: 0, 꺼냄: 0, 상태: '준비', 오류: null };
+      앱.폼.자료.push(x); 올리개.목록.push(x);
+    });
+    진동('success'); 다시그리기();
+    requestAnimationFrame(() => { const 줄 = $('#자료줄', 지금().el); if (줄) 줄.scrollTo({ left: 줄.scrollWidth, behavior: 'smooth' }); });
+    return;
+  }
+  const x = 앱파일(e.lid); if (!x || x.상태 === '취소') return;
+  if (e.t === 'thumb') { const 처음 = !x.썸url; x.썸url = e.data; 앱썸넣기(x, 처음); return; }
+  if (e.t === 'prep') { if (x.상태 === '준비') x.꺼냄 = Math.max(x.꺼냄, e.p || 0); }
+  else if (e.t === 'ready') {
+    x.꺼냄 = 1; x.크기 = e.size; x.이름 = e.name; x.종류 = e.type; x.상태 = '올리는중';
+    x.소리 = /\.(m4a|mp3|wav|aac|caf|aiff|flac|ogg)$/i.test(e.name); x.원고 = /\.(txt|docx|md)$/i.test(e.name);
+    if (x.소리 || x.원고) { const el = document.getElementById('자료_' + x.lid); if (el) el.outerHTML = 자료칸(x); }
+  }
+  else if (e.t === 'id') x.올림id = e.id;
+  else if (e.t === 'up') { x.올림id = e.id || x.올림id; if (e.got > x.받음) { 올리개.보낸 += e.got - x.받음; x.받음 = e.got; } x.기다림 = false; }
+  else if (e.t === 'wait') x.기다림 = true;
+  else if (e.t === 'sent') { x.올림id = e.id || x.올림id; x.받음 = x.크기; x.기다림 = false; 올리개.확인(x).catch(() => {}); }
+  else if (e.t === 'fail') { x.상태 = '오류'; x.오류 = e.msg; 진동('error'); }
+  자료새로();
+};
+function 앱썸넣기(x, 처음) {
+  const el = document.getElementById('자료_' + x.lid); if (!el || x.소리 || x.원고) return;
+  const 옛 = $('.그림', el); if (!옛) return;
+  if (옛.tagName === 'IMG') { 옛.src = x.썸url; return; }
+  옛.outerHTML = `<img class="그림${처음 ? ' 스밈' : ''}" src="${x.썸url}" alt="">`;
+}
 const 올리개 = {
   도는수: 0, 최대: 2, 목록: [], 보낸: 0, 표본: [],
   넣기(file) {
@@ -1675,7 +1844,7 @@ const 올리개 = {
     앱.폼.자료.push(x); this.목록.push(x);
     return x;
   },
-  남음() { return this.목록.filter(y => y.상태 === '대기' || y.상태 === '올리는중'); },
+  남음() { return this.목록.filter(y => !y.앱 && (y.상태 === '대기' || y.상태 === '올리는중')); },
   돌기() {
     화면깨워두기(this.남음().length > 0);
     while (this.도는수 < this.최대) {
@@ -1720,6 +1889,7 @@ const 올리개 = {
   },
 };
 async function 썸바꾸기(x) {
+  if (x.앱) { if (x.썸url) return; }
   const el = document.getElementById('자료_' + x.lid), img = el && $('img', el);
   if (!x.영상 && img && img.naturalWidth > 0) return;
   try {
@@ -2117,7 +2287,10 @@ function 진행화면(j) {
   if (j.상태 === 'failed') 글 = `<div class="알림글 빨 짧게"><b>만들지 못했어요</b>${esc(j.실패 || j.표시)}</div>`;
   if (j.상태 === 'stopped') 글 = `<div class="알림글 짧게">다시 시작하면 멈춘 단계부터 이어서 해요.</div>`;
   const o = j.올림, 여기서올림 = !!o && 여기서올리나(j);
-  if (j.상태 === 'uploading') 글 = 여기서올림
+  if (j.상태 === 'uploading' && 앱다리) 글 = 여기서올림
+    ? `<div class="알림글 연 짧게"><b>앱을 닫아도 계속 올라가요</b>다 올라가면 맥이 알아서 이어서 만들어요.<span class="올림줄" id="올림줄">${esc(올림줄글(j))}</span></div>`
+    : `<div class="알림글 연 짧게"><b>올리던 것을 이어서 올리고 있어요</b>오래 그대로면 올라온 ${o ? o.다 : 0}개만으로 만들 수 있어요.</div>`;
+  else if (j.상태 === 'uploading') 글 = 여기서올림
     ? `<div class="알림글 연 짧게"><b>다 올라갈 때까지만 열어 두세요</b>다 올라가면 홈으로 나가거나 앱을 닫아도 맥이 알아서 만들어요.<span class="올림줄" id="올림줄">${esc(올림줄글(j))}</span></div>`
     : `<div class="알림글 짧게"><b>올리기가 멈췄어요</b>앱을 닫으면 올리던 사진·영상을 이어서 올릴 수 없어요. 다 올라온 ${o ? o.다 : 0}개만으로 만들 수 있어요.</div>`;
   const 올라온것만 = o && !여기서올림 && o.다 > 0 && ['uploading', 'failed'].includes(j.상태);
@@ -2147,13 +2320,18 @@ function 검수화면(j) {
     <div class="고칠줄"><textarea class="글상자" ${글속성} id="고칠점" rows="1" placeholder="고칠 점 적기 (예: 첫 문장 더 짧게)"></textarea><button class="보조" data-act="고쳐다시">다시 만들기</button></div>
     <div class="아래바" style="margin-top:auto"><button class="단추" data-act="좋아요">좋아요 · 고화질로 만들기</button></div>`;
 }
+// 2026-12-23: Claude 가 점수를 매긴 다른 제목들(업로드할 때 골라 쓰기)
+function 제목후보들(u) { return (u.제목후보 || []).filter(x => x.제목 && x.제목 !== u.제목); }
+function 제목후보글(u) {
+  return 제목후보들(u).map(x => `<div class="복사줄 후보줄"><div class="글"><small>${esc([x.각도, x.이유].filter(Boolean).join(' · '))}</small><span>${esc(x.제목)}</span></div><button class="복사단추" data-act="글복사" data-글="${esc(x.제목)}" aria-label="이 제목 복사">${아이콘.복사}</button></div>`).join('');
+}
 function 완성화면(j) {
   const u = j.업로드 || {};
   const 줄 = (이름, 글, k) => `<div class="복사줄"><div class="글"><small>${이름}</small><span>${esc(글)}</span></div><button class="복사단추" data-act="복사" data-k="${k}" aria-label="${이름} 복사">${아이콘.복사}</button></div>`;
   return 막대('완성', '홈', '<button class="빨글" data-act="지우기">삭제</button>') + `<div class="영상틀 맞춤" style="height:min(44dvh,500px)"><video src="${esc(주소(j.결과.고화질 || j.결과.저화질))}" controls playsinline preload="metadata" poster="${esc(주소(j.결과.썸네일 || j.썸))}"></video></div>
     <div class="둘"><button class="단추" data-act="영상저장">영상 저장</button><button class="보조" data-act="썸네일저장">썸네일 저장</button></div>
     <div class="묶음"><div class="머리">업로드 정보<span class="오른">눌러서 복사</span></div>
-      <div class="판">${줄('제목', u.제목 || '', '제목')}${줄('설명', u.설명 || '', '설명')}${줄('태그', (u.태그 || []).join(', '), '태그')}${u.고정댓글 ? 줄('고정 댓글', u.고정댓글, '고정댓글') : ''}</div></div>
+      <div class="판">${줄('제목', u.제목 || '', '제목')}${제목후보들(u).length ? `<button class="줄" data-act="제목후보"><span>다른 제목 ${제목후보들(u).length}개</span>${아이콘.다음}</button>` : ''}${줄('설명', u.설명 || '', '설명')}${줄('태그', (u.태그 || []).join(', '), '태그')}${u.고정댓글 ? 줄('고정 댓글', u.고정댓글, '고정댓글') : ''}</div></div>
     <div class="묶음"><div class="머리">고치기</div><div class="판">${말빠르기행(j)}${자막고치기단추(j) ? `<button class="줄" data-act="자막편집"><span>자막 고치기</span>${아이콘.다음}</button>` : ''}${j.클립편집 ? `<button class="줄" data-act="클립편집"><span>클립 순서·길이 바꾸기</span>${아이콘.다음}</button>` : ''}<button class="줄" data-act="설정고치기"><span>설정 바꾸고 다시 만들기</span>${아이콘.다음}</button></div></div>`;
 }
 // 2026-12-11 주인이 보는 다른 사람의 완성본: 보기·저장·복사만(삭제·고치기 없음)
@@ -2209,6 +2387,7 @@ async function 작업새로(v, 강제 = false) {
     if (!전 || 강제) { v.보임 = null; 다시그리기(v, !!전); 진행애니(v); return; }
     if (전.상태 === j.상태 && ['running', 'queued', 'uploading'].includes(j.상태) && (전.단계 || []).length === (j.단계 || []).length) { 진행패치(v, j); return; }
     if (전.상태 === j.상태 && ['review', 'done'].includes(j.상태)) return;
+    if (['review', 'done'].includes(j.상태)) 진동('success');
     v.보임 = null; 다시그리기(v, true); 진행애니(v);
   } catch (e) { if (e.코드 === 404) { 토스트('없는 작업이에요'); 맨처음으로(); } }
 }
@@ -2712,7 +2891,8 @@ function 말에맞추기(v) {             // 모자라거나 남는 시간을 �
   const 알림가능 = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
   const 홈화면 = 홈화면앱();
   let 알림줄;
-  if (!알림가능 && 아이폰 && !홈화면) 알림줄 = `<div class="줄"><span>알림</span><span class="값"><span>홈 화면 앱에서 켜기</span>${정보단추('알림')}</span></div>`;
+  if (앱다리) 알림줄 = `<div class="줄"><span>완성 알림</span><span class="값"><span>홈 화면 딸깍이 보내요</span>${정보단추('알림')}</span></div>`;
+  else if (!알림가능 && 아이폰 && !홈화면) 알림줄 = `<div class="줄"><span>알림</span><span class="값"><span>홈 화면 앱에서 켜기</span>${정보단추('알림')}</span></div>`;
   else if (!알림가능) 알림줄 = `<div class="줄"><span>알림</span><span class="값"><span>이 브라우저는 안 돼요</span></span></div>`;
   else 알림줄 = `<div class="줄"><span>알림</span>${스위치('알림', 앱.알림켬, '알림')}</div>` + (앱.알림켬 ? `<button class="줄" data-act="시험알림"><span style="color:var(--blue)">시험 알림 보내기</span></button>` : '');
   const 프리셋 = 앱.프리셋.length ? 앱.프리셋.map(p => `<div class="줄"><span>${esc(p.이름)}${p.카테고리 ? `<small style="color:var(--sub);font-size:13px;margin-left:8px">${esc(p.카테고리)}</small>` : ''}</span><button class="듣기" data-act="프리셋지우기" data-n="${esc(p.이름)}" aria-label="지우기" style="width:30px;height:30px;color:var(--red)">${아이콘.엑스}</button></div>`).join('')
@@ -2737,7 +2917,7 @@ function 말에맞추기(v) {             // 모자라거나 남는 시간을 �
   return 막대('설정', '홈') + `
     <div class="묶음"><div class="머리">화면</div><div class="판"><div class="칸">${나눔('테마', [['자동', '자동'], ['밝게', '밝게'], ['어둡게', '어둡게']], localStorage.getItem('딸깍테마') || '자동')}</div></div>
       <div class="설명글">자동은 아이폰 설정(밝게·어둡게)을 따라가요</div></div>
-    <div class="묶음"><div class="판">${알림줄}</div>${정보창('알림', '사파리 아래 공유 단추 → \'홈 화면에 추가\'로 딸깍을 추가한 뒤, 홈 화면의 딸깍에서 알림을 켤 수 있어요.')}</div>
+    <div class="묶음"><div class="판">${알림줄}</div>${정보창('알림', 앱다리 ? '완성 알림은 전에 홈 화면에 추가해 둔 웹 딸깍이 보내요(무료 개발 계정 앱은 알림을 직접 받을 수 없어요). 웹 딸깍을 지우지 말고 폴더에 넣어 두세요.' : '사파리 아래 공유 단추 → \'홈 화면에 추가\'로 딸깍을 추가한 뒤, 홈 화면의 딸깍에서 알림을 켤 수 있어요.')}</div>
     ${나.주인 ? `<div class="묶음"><div class="머리">맥</div><div class="판">
       <div class="줄"><span>맥 깨워 두기</span><span style="display:flex;align-items:center;gap:2px">${정보단추('깨움')}${스위치('맥설정', s.맥깨움, '맥 깨워 두기', 'data-k="맥깨움"')}</span></div>
       <div class="줄"><span>지난 작업 정리</span><span style="display:flex;align-items:center;gap:2px">${정보단추('정리')}${스위치('맥설정', s.정리, '지난 작업 정리', 'data-k="정리"')}</span></div>
@@ -2784,7 +2964,7 @@ function 시트(제목, 안, 확인글, 확인) {
   document.body.append(배, 창); document.body.classList.add('시트열림');
   requestAnimationFrame(() => { 배.classList.add('켬'); 창.classList.add('켬'); const i = $('input', 창); if (i) setTimeout(() => i.focus(), 380); });
   const 닫기 = () => { 배.classList.remove('켬'); 창.classList.remove('켬'); document.body.classList.remove('시트열림'); setTimeout(() => { 배.remove(); 창.remove(); }, 460); };
-  배.onclick = 닫기; $('[data-닫기]', 창).onclick = 닫기;
+  배.onclick = 닫기; $('[data-닫기]', 창).onclick = 닫기; 시트끌기(배, 창);
   $('[data-확인]', 창).onclick = async () => { if (await 확인(창) !== false) 닫기(); };
 }
 
@@ -2797,7 +2977,38 @@ function 시트띄우기(안) {
   document.body.append(배, 창); document.body.classList.add('시트열림');
   requestAnimationFrame(() => { 배.classList.add('켬'); 창.classList.add('켬'); });
   const 닫기 = () => { 배.classList.remove('켬'); 창.classList.remove('켬'); document.body.classList.remove('시트열림'); setTimeout(() => { 배.parentNode && 배.parentNode.removeChild(배); 창.parentNode && 창.parentNode.removeChild(창); }, 460); };
+  시트끌기(배, 창);
   return { 배, 창, 닫기 };
+}
+// 2026-12-23: 손잡이뿐 아니라 창 아무 데나 잡고 끌어내리면 닫힌다(안쪽 목록은 맨 위까지 올라왔을 때만)
+function 시트끌기(배, 창) {
+  let s = null;
+  창.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1 || e.target.closest('input,textarea')) return;
+    const 목 = e.target.closest('.목록'), t = e.touches[0];
+    s = { y: t.clientY, x: t.clientX, 목, 움: false, 끝y: t.clientY, 끝시: Date.now(), 속: 0, 내린: 0 };
+  }, { passive: true });
+  창.addEventListener('touchmove', e => {
+    if (!s) return;
+    const t = e.touches[0], dy = t.clientY - s.y;
+    if (!s.움) {
+      if (Math.abs(t.clientX - s.x) > Math.abs(dy) && Math.abs(t.clientX - s.x) > 8) { s = null; return; }
+      if (dy < -6 || (s.목 && s.목.scrollTop > 0)) { s = null; return; }
+      if (dy < 7) return;
+      s.움 = true; s.y = t.clientY; 창.style.transition = 배.style.transition = 'none';
+    }
+    if (e.cancelable) e.preventDefault();
+    const 이제 = Date.now(); s.내린 = Math.max(0, t.clientY - s.y);
+    if (이제 > s.끝시) { s.속 = (t.clientY - s.끝y) / (이제 - s.끝시); s.끝y = t.clientY; s.끝시 = 이제; }
+    창.style.transform = 'translateY(' + s.내린 + 'px)'; 배.style.opacity = String(Math.max(0, 1 - s.내린 / 창.offsetHeight));
+  }, { passive: false });
+  const 놓기 = () => {
+    const g = s; s = null; if (!g || !g.움) return;
+    const 속 = Date.now() - g.끝시 > 90 ? 0 : g.속;
+    창.style.transition = 배.style.transition = ''; 창.offsetWidth; 창.style.transform = ''; 배.style.opacity = '';
+    if (g.내린 > 창.offsetHeight * .32 || 속 > .5) 배.click();
+  };
+  창.addEventListener('touchend', 놓기); 창.addEventListener('touchcancel', 놓기);
 }
 function 고르기시트(제목, 글, 단추들) {
   return new Promise(res => {
@@ -2859,6 +3070,7 @@ const 행동 = {
     앱.폼 = 초안 || 새폼(t.dataset.c); 앱.정보 = null;
     const v = 가기('만들기');
     if (초안 && v && v.이름 === '만들기') setTimeout(() => 토스트('만들던 내용을 그대로 보여 드려요'), 350);
+    else if (앱다리 && 앱.폼.c.자료필요 && 앱.폼.c.이름 !== '설교') setTimeout(() => { if (지금() === v) 행동.자료더하기(); }, 400);      // 앱: 바로 사진부터 고르게
   },
   비우기: async () => {
     if (!(await 확인시트('처음부터 다시 쓸까요?', '적은 내용과 고른 사진·영상을 모두 지워요.', '비우기'))) return;
@@ -2882,11 +3094,19 @@ const 행동 = {
     try { await api('jobs/' + t.dataset.id, { method: 'DELETE' }); 토스트('삭제했어요'); } catch (e) { 토스트(e.message); }
     await 홈새로();
   },
-  자료더하기: () => { 고르는중 = Date.now(); const f = $('#파일고르기');
+  자료더하기: () => {
+    if (앱다리) { 부탁('pick', { kind: 앱.폼 && 앱.폼.c.이름 === '설교' ? 'sermon' : 'media', key: 키, api: API }); return; }
+    고르는중 = Date.now(); const f = $('#파일고르기');
     f.accept = 앱.폼 && 앱.폼.c.이름 === '설교' ? 'image/*,video/*,audio/*,.m4a,.mp3,.wav,.aac,.txt,.docx' : 'image/*,video/*'; f.click(); },
+  크게보기: t => 크게보기(t.dataset.lid),
+  세부: t => {
+    const 폼 = 앱.폼; 폼.세부 = !폼.세부;
+    t.setAttribute('aria-expanded', 폼.세부); $('#세부칸', 지금().el).classList.toggle('열림', 폼.세부); $('#세부요약', 지금().el).textContent = 세부요약(폼);
+  },
   자료빼기: t => {
     const i = 앱.폼.자료.findIndex(x => x.lid === t.dataset.lid); if (i < 0) return;
     const x = 앱.폼.자료[i]; x.상태 = '취소';
+    if (x.앱) 부탁('cancel', { lid: x.lid });
     if (x.올림id) api('uploads/' + x.올림id, { method: 'DELETE' }).catch(() => {});
     if (x.url) URL.revokeObjectURL(x.url);
     const el = document.getElementById('자료_' + x.lid);
@@ -2993,7 +3213,7 @@ const 행동 = {
     const u = j.업로드 || {};
     if (!u.제목) { 토스트('아직 제목·설명이 없어요'); return; }
     const 줄 = (이름, 글, k) => `<div class="복사줄"><div class="글"><small>${이름}</small><span>${esc(글)}</span></div><button class="복사단추" data-act="복사" data-k="${k}" aria-label="${이름} 복사">${아이콘.복사}</button></div>`;
-    목록시트('제목·설명', `${j.결과.썸네일 ? `<img class="썸미리" src="${esc(주소(j.결과.썸네일))}" alt="썸네일">` : ''}<div class="판">${줄('제목', u.제목, '제목')}${줄('설명', u.설명 || '', '설명')}${줄('태그', (u.태그 || []).join(', '), '태그')}${u.고정댓글 ? 줄('고정 댓글', u.고정댓글, '고정댓글') : ''}</div>
+    목록시트('제목·설명', `${j.결과.썸네일 ? `<img class="썸미리" src="${esc(주소(j.결과.썸네일))}" alt="썸네일">` : ''}<div class="판">${줄('제목', u.제목, '제목')}${제목후보글(u)}${줄('설명', u.설명 || '', '설명')}${줄('태그', (u.태그 || []).join(', '), '태그')}${u.고정댓글 ? 줄('고정 댓글', u.고정댓글, '고정댓글') : ''}</div>
       <div class="설명글" style="text-align:center;margin-top:10px">마음에 안 들면 아래 '고칠 점'에 적어 다시 만들 수 있어요</div>`);
   },
   숫자보기: () => {
@@ -3105,6 +3325,8 @@ const 행동 = {
     if (!(await 확인시트('삭제할까요?', `'${esc(j.제목)}'을 맥의 휴지통으로 옮겨요.`, '삭제'))) return;
     try { await api('jobs/' + j.id, { method: 'DELETE' }); 뒤로(); 토스트('삭제했어요'); } catch (e) { 토스트(e.message); }
   },
+  제목후보: () => { const u = (지금().자료 || {}).업로드 || {}; 목록시트('다른 제목', `<div class="안글" style="margin:0 4px 12px">유튜브에 올릴 때 마음에 드는 제목을 복사해 쓰세요.</div><div class="판">${제목후보글(u)}</div>`); },
+  글복사: async t => { try { await navigator.clipboard.writeText(t.getAttribute('data-글')); 토스트('제목을 복사했어요'); } catch (e) { 토스트('복사하지 못했어요'); } },
   복사: async t => {
     const u = (지금().자료 || {}).업로드 || {}, 글 = t.dataset.k === '태그' ? (u.태그 || []).join(', ') : (u[t.dataset.k] || '');
     try { await navigator.clipboard.writeText(글); 토스트('복사했어요'); } catch (e) { 토스트('복사하지 못했어요'); }
@@ -3120,7 +3342,7 @@ const 행동 = {
   썸네일저장: t => 저장하기(t, '썸네일', 'image/jpeg'),
   알림: async () => { try { if (앱.알림켬) await 알림끄기(); else await 알림켜기(); } catch (e) { 토스트('알림을 켜지 못했어요'); 오류보내기('알림: ' + e.message); } 다시그리기(); },
   시험알림: async () => { try { await api('push/test', { method: 'POST' }); 토스트('보냈어요. 곧 알림이 와요'); } catch (e) { 토스트(e.message); } },
-  테마: t => { localStorage.setItem('딸깍테마', t.dataset.v); 테마적용(); 나눔칠(t); if (navigator.standalone) setTimeout(() => location.reload(), 300); },   // 홈 화면 앱은 막대 색을 열 때만 읽음 → 한 번 다시 열어 노치까지 맞춤
+  테마: t => { localStorage.setItem('딸깍테마', t.dataset.v); 테마적용(); 앱테마(); 나눔칠(t); if (navigator.standalone) setTimeout(() => location.reload(), 300); },   // 홈 화면 앱은 막대 색을 열 때만 읽음 → 한 번 다시 열어 노치까지 맞춤
   맥설정: async t => {
     const k = t.dataset.k, 새 = !(앱.나.설정 || {})[k];
     t.setAttribute('aria-checked', 새);
@@ -3141,6 +3363,7 @@ function 받기열기(u) {
   const w = window.open(u, '_blank');          // 홈 화면 앱에서는 '완료' 단추가 있는 사파리 창으로 열린다
   if (!w && !홈화면앱()) location.href = u;
 }
+function 저장끝(e) { if (저장끝.칸) { 저장끝.칸.textContent = 저장끝.글; 저장끝.칸 = null; } 토스트(e.msg); }
 async function 저장하기(t, 종류, 형식) {
   const v0 = 지금();
   if (v0.받은때 && Date.now() - v0.받은때 > 12 * 3600e3) await 작업새로(v0, true);   // 오래된 주소면 새로 받아서
@@ -3148,6 +3371,12 @@ async function 저장하기(t, 종류, 형식) {
   const 키이름 = (종류 === '고화질' && !j.결과.고화질) ? '저화질' : 종류;
   const 파일주소 = 주소(j.결과[키이름]), 파일이름 = j.결과[키이름 + '이름'] || ('딸깍.' + (형식 === 'video/mp4' ? 'mp4' : 'jpg'));
   if (!파일주소) return;
+  if (앱다리) {                                         // 앱: 공유 창 없이 사진첩에 바로
+    const 칸 = t.querySelector('[data-글곳]') || t; if (저장끝.칸) return;
+    저장끝.칸 = 칸; 저장끝.글 = 칸.textContent; 칸.innerHTML = '<span class="돌이 작게"></span>';
+    부탁('save', { url: 파일주소, kind: 형식 === 'video/mp4' ? 'video' : 'image', name: 파일이름.replace(/\.\w+$/, '') });
+    return;
+  }
   const 미리 = 저장중[파일주소];
   if (미리 && 미리.파일) { try { await navigator.share({ files: [미리.파일] }); } catch (e) { if (e.name !== 'AbortError') 받기열기(파일주소 + '&dl=1'); } return; }
   if (!navigator.canShare) { 받기열기(파일주소 + '&dl=1'); return; }
@@ -3304,7 +3533,7 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-act]');
   if (!t || t.disabled) return;
   const f = 행동[t.dataset.act];
-  if (f) { e.preventDefault(); f(t, e); }
+  if (f) { e.preventDefault(); if (앱다리) 진동(t.closest('.seg') || t.classList.contains('sw') || t.classList.contains('칩') ? 'select' : 'tap'); f(t, e); }
 });
 document.addEventListener('input', e => {
   const t = e.target, 폼 = 앱.폼, v = 지금();
@@ -3354,6 +3583,7 @@ window.addEventListener('resize', () => { const v = 지금(); if (!v) return; if
 /* ════════════════ 시작 ════════════════ */
 async function 프리셋받기() { try { 앱.프리셋 = (await api('presets')).프리셋; } catch (e) { 앱.프리셋 = []; } }
 function 한쪽(안) { $('#무대').innerHTML = `<section class="쪽"><div class="안">${안}</div></section>`; }
+function 앱테마() { const t = localStorage.getItem('딸깍테마'); 부탁('theme', { mode: t === '밝게' ? 'light' : t === '어둡게' ? 'dark' : 'auto' }); }
 function 키없음() {
   한쪽(`<div class="전체말"><b>키가 없는 주소예요</b><span>처음 받은 전체 링크로 다시 열어 주세요.<br>링크를 붙여 넣어도 돼요.</span>
     <input id="링크칸" class="입력" type="url" placeholder="받은 링크" style="margin-top:12px;max-width:340px">
@@ -3408,12 +3638,13 @@ async function 시작() {
   for (let n = 0; ; n++) {
     try { const [설정표, 나] = await Promise.all([api('config'), api('me')]); 앱.설정표 = 설정표; 앱.설정표때 = Date.now(); 앱.나 = 나; break; }
     catch (e) {
-      if (e.코드 === 401) { localStorage.removeItem('딸깍키'); 키없음(); return; }
+      if (e.코드 === 401) { localStorage.removeItem('딸깍키'); 부탁('forget'); 키없음(); return; }
       한쪽('<div class="전체말"><b>맥이 잠들어 있어요</b><span>맥이 깨어나면 저절로 다시 연결돼요</span></div>');
       끊김표시(false); await 쉼(Math.min(15000, 3000 + n * 2000));
     }
   }
   if (옛화면이면새로(앱.설정표)) return;
+  부탁('hello', { key: 키, api: API }); 앱테마();
   await Promise.all([홈새로(), 프리셋받기()]);
   $('#무대').innerHTML = '';
   가기('홈', {}, false);
